@@ -37,13 +37,7 @@ When something is wrong, the portal shows a **prompt** that explains the rule an
 
 ## Run it
 
-Open `OCR_Simulation_Start_Here.html` in a browser. Or serve the folder:
-
-```powershell
-python -m http.server 8765 --bind 127.0.0.1
-```
-
-Then visit `http://localhost:8765/`.
+Try it live: https://sujanakoirala2012.github.io/nepal-company-registration-simulator/".
 
 ## Files
 
@@ -69,7 +63,7 @@ Phases pass data to each other through `ocr_core.js` (local storage key `ocr_sim
 
 ## Credits
 
-Conceived by Sujana Koirala. Built together with Claude (Anthropic). The screens were rebuilt from the OCR portal training videos (2024).
+Conceived by Sujana Koirala. The screens were rebuilt from the OCR portal training videos (2024).
 
 ## Status
 
