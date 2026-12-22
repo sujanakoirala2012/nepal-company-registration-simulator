@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Company Registration Simulator: Phase 3</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#4a4a4a;--line:#cfd6e0;--bg:#fff;--soft:#f3f5f9;--navy:#12306a;--blue:#1d4ea8;--green:#1b7a3d;--red:#b3261e;--amber:#fff4d6;--amberline:#e0b84a;--fs:18px}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.banner{background:var(--amber);border-bottom:1px solid var(--amberline);padding:.4rem 1rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.banner b{color:#6b4a00}.banner .tools{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.banner button{border:1px solid #b08a1f;background:#fff;border-radius:6px;padding:.15rem .6rem;font-size:.8rem}
+.banner a{color:#6b4a00;font-size:.8rem;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 22rem;min-height:calc(100vh - 2.4rem)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.portal{border-right:1px solid var(--line);min-width:0}
+.coach{background:var(--soft);padding:1rem;overflow:auto;max-height:calc(100vh - 2.4rem);position:sticky;top:0}
+@media(max-width:1000px){.coach{position:static;max-height:none;border-top:1px solid var(--line)}}
+.coach h2{font-size:1rem;margin:.2rem 0 .4rem;color:var(--navy)}
+.coach .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin-bottom:.8rem;font-size:.9rem}
+.coach .task{border-left:4px solid var(--blue)}
+.coach ul{margin:.3rem 0 0 1.1rem;padding:0}
+.steps{list-style:none;margin:0!important;padding:0}
+.steps li{display:flex;gap:.5rem;align-items:flex-start;padding:.12rem 0;font-size:.82rem;color:var(--muted)}
+.steps li .dot{flex:0 0 1.05rem;height:1.05rem;border-radius:50%;border:2px solid var(--line);margin-top:.15rem;background:#fff}
+.steps li.done{color:var(--ink)}.steps li.done .dot{background:var(--green);border-color:var(--green)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now .dot{border-color:var(--blue);background:#dbe7ff}
+.fb{border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.88rem}
+.fb.bad{background:#fdeceb;border:1px solid #efb5b1}.fb.good{background:#e8f5ec;border:1px solid #a9d6b7}.fb.info{background:#e9f0fd;border:1px solid #b6caf0}
+.fb b{display:block;margin-bottom:.1rem}.law{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.hintbtn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:6px;padding:.25rem .7rem}
+.sumbox td,.sumbox th{font-size:.8rem;padding:.15rem .3rem;border:0;text-align:left;vertical-align:top;background:none}
+.ptop{background:var(--navy);color:#fff;display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem;flex-wrap:wrap}
+.ptop .logo{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.ptop .nav{display:flex;gap:1.2rem;margin-left:1.5rem;font-size:.85rem;opacity:.9}
+.ptop .right{margin-left:auto;display:flex;gap:.8rem;align-items:center;font-size:.85rem}
+.ptop button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:.15rem .6rem}
+.crest{width:2rem;height:2rem}
+.pbody{padding:1.2rem 1.6rem 3rem;max-width:62rem;margin:0 auto}
+h1.pt{font-size:1.15rem;margin:.2rem 0 .8rem;color:var(--navy)}
+h3.sec{font-size:1rem;margin:.2rem 0 .5rem;color:var(--navy)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;background:#fff;margin-bottom:1rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.6rem 0 .2rem}
+input[type=text],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;padding:.5rem .6rem;border:1px solid #aab4c3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input[readonly]{background:#eef0f4}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db9ee;border-color:var(--blue)}
+.err{color:var(--red);font-size:.8rem;min-height:.9rem}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:.45rem 1.05rem;font-weight:600}
+.btn.sec{background:#fff;color:var(--blue)}.btn.green{background:var(--green);border-color:var(--green)}.btn.grey{background:#e6e9ef;color:#333;border-color:#c5cad4}
+.btn.sm{padding:.15rem .6rem;font-size:.8rem}.btn[disabled]{opacity:.45;cursor:not-allowed}
+a.btn{display:inline-block;text-decoration:none}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}.row>*{flex:1 1 11rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
+.stepper{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.78rem}
+.stepper span{border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted);background:#fff}
+.stepper span.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}.stepper span.ok{background:#e8f5ec;border-color:#a9d6b7;color:#1b6a35}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+h1.pt,.modal h3,.usercard,.fb,.pick,.toast,.warn,.ob{overflow-wrap:anywhere}
+@media(min-width:700px){td,th{overflow-wrap:anywhere}}
+.panel,.modal{overflow-x:auto}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;border:1px solid}
+.badge.draft{background:#fff1d6;border-color:#e0a82b;color:#7a5200}.badge.sub{background:#e0ecff;border-color:#8fb0ee;color:#1d4ea8}
+.badge.ok{background:#dff3e5;border-color:#7fc596;color:#1b6a35}.badge.no{background:#fdeceb;border-color:#e8a29d;color:#9b1c14}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:.8rem}
+.tabs button{border:0;background:none;padding:.3rem .8rem;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.toast{position:fixed;top:3.2rem;right:1rem;background:#fff;border:1px solid #9ad0ab;border-left:5px solid var(--green);border-radius:8px;padding:.6rem .9rem;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:80;max-width:20rem;font-size:.9rem}
+.toast.bad{border-color:#efb5b1;border-left-color:var(--red)}
+.overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:1rem}
+.modal{background:#fff;border-radius:10px;max-width:34rem;width:100%;max-height:92vh;overflow:auto;padding:1.1rem 1.3rem;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal.wide{max-width:52rem}.modal.c{text-align:center}.modal h3{margin:.2rem 0 .5rem;color:var(--navy)}
+.acts{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.9rem}.modal.c .acts{justify-content:center}
+.frow{display:flex;gap:.4rem;align-items:center;margin:.25rem 0}
+.filelist .pick{display:block;flex:1;text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:.4rem .7rem}
+.filelist .pick:hover{border-color:var(--blue);background:#f5f8ff}
+.doc{border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;background:#fffefb;font-family:"Times New Roman",serif;font-size:.9rem}
+.doc h4{text-align:center;margin:.2rem 0 .6rem}.doc .wm{text-align:center;color:var(--red);font-size:.75rem;font-family:"Segoe UI",sans-serif}
+.docpre{white-space:pre-wrap;font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif;font-size:.9rem;line-height:1.7;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;background:#fffefb;max-height:46vh;overflow:auto}
+.ph{background:#ffe9a8;border-radius:3px;padding:0 .1rem}
+.warn{background:var(--amber);border:1px solid var(--amberline);border-radius:8px;padding:.5rem .8rem;font-size:.85rem;margin:.5rem 0}
+.evt{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;background:#fff}
+.ob{border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:.4rem 0;display:flex;gap:.7rem;align-items:flex-start}
+.ob.late{border-color:#efb5b1;background:#fdf6f5}.ob .meta{font-size:.78rem;color:var(--muted)}
+.small{font-size:.8rem;color:var(--muted)}.red{color:var(--red)}
+.welcome{text-align:center;padding:.6rem 0}.welcome h1{font-size:1.5rem;margin:.3rem 0;color:var(--navy)}
+.usercard{border-left:5px solid var(--blue);background:var(--soft);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+.final h2{color:var(--navy)}.final ul{padding-left:1.2rem}
+.empty{text-align:center;padding:2rem 1rem;color:var(--muted)}
+@media print{.coach,.banner{display:none}.layout{display:block}}
+</style>
+<script src="ocr_core.js"></script>
+<script src="docgen.js"></script>
+</head>
+<body>
+<div class="banner" role="note">
+  <span><b>Practice simulation, Phase 3.</b> Not the real OCR portal. Type made-up practice details. Nothing leaves your browser.</span>
+  <span class="tools"><a href="OCR_Simulation_Start_Here.html">Home</a><a href="generator.html" target="_blank" rel="noopener">Document Studio</a><span>Text:</span><button id="fsDown" type="button" aria-label="Smaller text">A-</button><button id="fsUp" type="button" aria-label="Larger text">A+</button><button id="resetBtn" type="button">Restart</button></span>
+</div>
+<div class="layout"><main class="portal" id="portal" aria-live="polite"></main><aside class="coach" id="coach" aria-label="Coach panel"></aside></div>
+<div id="layer"></div>
+<script>
+"use strict";
+/* ============ SIMULATION SETTINGS (CHECK = read from a low-resolution video, not confirmed against the live portal) ============ */
+const DEC_BY=["Committee (board) meeting","Annual general meeting","Special general meeting","Written agreement"];
+const BOARD=DEC_BY[0],WRIT=DEC_BY[3];
+/* obligations shown in Initial Update, step 2. days = no-fine period counted from the registration date.
+   15 days (directors, auditor) and 3 months (office) are confirmed by several guides. 7 days items are as shown in the video (CHECK) */
+const OBS=[
+  {id:"alloc",t:"Share allotment details",days:7,src:"as shown in the video"},
+  {id:"dir",t:"Details of directors and company secretary, and notice of changes",days:15,src:"confirmed by several guides"},
+  {id:"aud",t:"Appointment of auditor and notice of it",days:15,src:"confirmed by several guides"},
+  {id:"rights",t:"Information on rights in shareholders' shares",days:7,src:"as shown in the video"}
+];
+const OFFICE_DAYS=90; // 3 months, handled in Phase 4
+const MAX_TERM=4; // CHECK: the Act caps a director's term at four years
+/* Document types the portal slots accept. Generated documents and practice files share these kind ids. */
+const IU_SLOTS=[
+  {id:"bm",t:"Board decision (minutes of the first meeting)",req:1,ok:["boardfirst"]},
+  {id:"aud",t:"Auditor appointment information",req:0,ok:["audappt","agm"]},
+  {id:"src",t:"Source of investment form",req:0,ok:["src"]},
+  {id:"appr",t:"Approval letter of a concerned body",req:0,ok:["appr"]},
+  {id:"appl",t:"Application",req:0,ok:["ocr"]},
+  {id:"oth",t:"Other",req:0,ok:["*"]}
+];
+const SA_SLOTS=[{id:"sad",t:"Board decision on share allotment",req:1,ok:["sad"]},{id:"oth",t:"Other",req:0,ok:["*"]}];
+/* Documents built in this file (OCRDocs has no kind for them) */
+const LOCAL_KINDS={
+  boardfirst:{label:"Board decision minute (first meeting)",file:"First_board_meeting_minute"},
+  audappt:{label:"Auditor appointment letter",file:"Auditor_appointment_letter"},
+  sad:{label:"Share allotment decision",file:"Share_allotment_decision"}
+};
+const PRACTICE_KINDS=[["boardfirst","Board decision minutes (first meeting)"],["audappt","Auditor appointment letter"],["src","Source of investment form"],["sad","Share allotment decision"],["appr","Approval letter of a concerned body"],["ocr","Application or cover letter to the OCR"],["agm","AGM minute"],["board","Board minute (annual accounts and AGM call)"],["sec51","Section 51 register of shares"],["app","Application for incorporation"],["moa","Memorandum of Association"],["aoa","Articles of Association"],["cit","Citizenship copy"],["lease","Office lease agreement"],["other","Other document"]];
+const PROG=["Open Post-registration activities","Start the application","Initial Update step 1: decision, auditor","Initial Update step 2: obligations","Initial Update step 3: documents","Share allotment step 1: payments","Share allotment step 2: share numbers","Share allotment steps 3 and 4: directors, decision, registers","Submit the application","OCR review and approval","Signed documents","Hand-off to Phase 4"];
+
+/* ============ HELPERS ============ */
+let S,OV=null;
+const $=s=>document.querySelector(s);
+const esc=OCR.esc;
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function fmt(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function parseISO(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||""));if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return(d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:null;}
+function num(v){const t=String(v==null?"":v).replace(/[, ]/g,"");return t===""?NaN:Number(t);}
+function norm(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim();}
+const inr=n=>"Rs. "+Number(n).toLocaleString("en-IN");
+const F=n=>S.F[n]===undefined?"":S.F[n];
+function pn(p){return p.en||p.ne;}
+function pname(p){return p.ne||p.en;}
+function kindLabel(k){const f=PRACTICE_KINDS.find(x=>x[0]===k);if(f)return f[1];return(OCRDocs.KINDS[k]&&OCRDocs.KINDS[k].label)||String(k||"Document");}
+
+/* what the learner typed in earlier phases */
+function readCtx(){
+  const s=OCR.get(),p1=s.p1||{},p2=s.p2||{},cap=p2.capital||{};
+  const people=(p2.people||[]).map(p=>({nid:String(p.nid||"").trim(),en:String(p.en||"").trim(),ne:String(p.ne||"").trim(),shares:Number(p.shares)||0,isDirector:!!p.isDirector}));
+  return{en:String(p1.companyNameEn||"").trim(),ne:String(p1.companyNameNe||"").trim(),regNo:String(p2.regNo||"").trim(),regISO:String(p2.regDateISO||"").slice(0,10),
+    rate:Number(cap.rate)||0,issued:Number(cap.issued)||0,paid:Number(cap.paid)||0,paidGiven:cap.paid!==undefined&&cap.paid!==null&&String(cap.paid)!=="",auth:cap.auth,
+    people,bodCount:Number(p2.bodCount)||0,username:p1.username||"",typeLabel:p1.typeLabel||""};
+}
+function ctxGaps(c){const g=[];
+  if(!c.en)g.push("Company name in English");
+  if(!c.ne)g.push("Company name in Nepali");
+  if(!c.regNo)g.push("Registration number");
+  if(!parseISO(c.regISO))g.push("Registration date");
+  if(!(c.rate>0))g.push("Face value per share");
+  if(!(c.issued>0))g.push("Issued capital");
+  if(!c.paidGiven)g.push("Paid-up capital");
+  if(!c.people.length||c.people.some(p=>!(p.en||p.ne)||!(p.shares>0)||!p.nid))g.push("Shareholders with ID number and shares");
+  return g;}
+function fresh(){
+  const c=readCtx(),gaps=ctxGaps(c);
+  const reg=parseISO(c.regISO)||new Date();reg.setHours(0,0,0,0);
+  const dirs={};c.people.forEach(p=>{dirs[p.nid]=p.isDirector;});
+  const F0={pkEn:c.en,pkNe:c.ne,pkRegNo:c.regNo,pkRegDate:parseISO(c.regISO)?c.regISO:"",pkRate:c.rate?String(c.rate):"",pkIssued:c.issued?String(c.issued):"",pkPaid:c.paidGiven?String(c.paid):"",pkAuth:(c.auth!==undefined&&c.auth!==null&&String(c.auth)!=="")?String(c.auth):""};
+  return{ctx:c,gaps,screen:gaps.length?"pickup":"dash",day:3,prog:0,F:F0,errs:{},reg,
+    pk:{rows:c.people.length?c.people.map(p=>({nid:p.nid,en:p.en,ne:p.ne,shares:p.shares?String(p.shares):"",dir:p.isDirector})):[{nid:"",en:"",ne:"",shares:"",dir:false}]},
+    app:"none",tab:"Draft",
+    iu:{step:1,done:false,ob:{alloc:1,dir:1,aud:1,rights:1},ups:{}},
+    sa:{step:1,done:false,rows:c.people.map(p=>({nid:p.nid,alloc:null,paid:null,unpaid:null,forf:0,reason:"",ok:false})),rng:{},dirs,dirOK:false,gen:{reg:0,dir:0},ups:{}},
+    events:{iu:"UNVERIFIED",sa:"UNVERIFIED"},
+    prompts:[],feedback:[],toast:null,hintShown:"",notes:[]};}
+const simToday=()=>addDays(S.reg,S.day);
+const regStr=()=>fmt(S.reg);
+const coName=()=>S.ctx.en+(S.ctx.ne?" ("+S.ctx.ne+")":"");
+const solo=()=>S.ctx.people.length===1;
+function prog(n){if(n>S.prog)S.prog=n;}
+function addPrompt(kind,title,explain,law){
+  if(!S.prompts.some(p=>p.title===title&&p.explain===explain))S.prompts.push({kind,title,explain,law:law||""});}
+function bad(title,explain,law){addPrompt("bad",title,explain,law);S.feedback.unshift({kind:"bad",title,explain,law});renderCoach();}
+function good(title,explain,law){S.feedback.unshift({kind:"good",title,explain,law});}
+function info(title,explain,law){addPrompt("info",title,explain,law);S.feedback.unshift({kind:"info",title,explain,law});}
+function toast(msg,isbad){S.toast={msg,isbad};renderLayer();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;renderLayer();},3200);}
+function renderLayer(){$("#layer").innerHTML=(OV?renderOverlay():"")+(S.toast?`<div class="toast ${S.toast.isbad?"bad":""}" role="status">${esc(S.toast.msg)}</div>`:"");}
+function inp(n,l,o){o=o||{};const e=S.errs[n];return `<div><label for="f_${n}">${l}${o.opt?' <span class="small">(optional)</span>':""}</label><input id="f_${n}" data-f="${n}" type="${o.t||"text"}" value="${esc(F(n))}" ${o.ro?"readonly":""} ${o.ph?`placeholder="${esc(o.ph)}"`:""} ${o.min?`min="${o.min}"`:""} ${o.max?`max="${o.max}"`:""} autocomplete="off"><div class="err">${e?esc(e):""}</div></div>`;}
+function chrome(){return `<div class="ptop"><div class="logo"><svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 5v11c0 9-6 15-15 18C11 34 5 28 5 19V8z" fill="#fff" stroke="#9db9ee" stroke-width="2"/><path d="M12 24l6-9 4 6 3-4 5 7z" fill="#12306a"/></svg><span>OCR Online Portal <small style="opacity:.8">(practice simulation)</small></span></div><div class="nav"><span>Dashboard</span><span>My payments</span><span>Documents</span></div><div class="right"><button type="button" data-act="notes">Notifications${S.notes.some(n=>!n.read)?" (new)":""}</button><span>${esc(S.ctx.username||"Signed in")}</span></div></div>`;}
+
+/* ============ DOCUMENTS (generated from the learner's own entries) ============ */
+function V(v,label,miss){if(v!==undefined&&v!==null&&String(v).trim()!=="")return String(v).trim();miss.push(label);return "["+label+"]";}
+function ndate(v,label,miss){return v?(OCRDocs.ne(v)+" (ई.सं.)"):V("",label,miss);}
+function dirPeople(){return S.ctx.people.filter(p=>S.sa.dirs[p.nid]);}
+/* OCRDocs lists every empty field of its document family. Keep only the ones that show in this document's text. */
+function relMissing(d){return d.missing.filter(l=>d.text.indexOf("["+l+"]")>=0||(l==="शेयरधनीको नाम"&&/\[(शेयरधनी )?नाम/.test(d.text)));}
+function localDoc(kind){
+  const m=OCRDocs.model(),miss=[],ne=OCRDocs.ne,grp=OCRDocs.grp;
+  const cName=V(m.cNe,"कम्पनीको नाम",miss),rNo=V(m.regNo,"प्रा.लि.नं.",miss),addr=V(m.addr,"रजिष्टर्ड कार्यालय ठेगाना",miss);
+  const so=solo(),dirs=dirPeople();
+  const att=(dirs.length?dirs:[{ne:"",en:""}]).map((p,i)=>ne(i+1)+". "+V(pname(p),"संचालकको नाम",miss)+" — "+(so?"एकल शेयरधनी":"संचालक")+"     __________________").join("\n");
+  const signer=(dirs.length?dirs:[{ne:"",en:""}])[0];
+  let text="";
+  if(kind==="boardfirst"||kind==="audappt"){
+    const dt=ndate(S.F.iuDate,"निर्णय मिति",miss);
+    const aud=V(m.auditor||S.F.audName,"लेखापरीक्षकको नाम",miss),mem=V(S.F.audMem,"सदस्यता नं.",miss),cop=V(S.F.audCop,"COP नं.",miss),pan=V(S.F.audPan,"PAN नं.",miss);
+    if(kind==="boardfirst"){
+      const n0=so?"२":"३"; /* a one-person minute has no attendance list, so its decisions are item २ */
+      const sec=S.F.secName?"   "+n0+".२ "+S.F.secName.trim()+" लाई मिति "+ndate(S.F.secDate,"नियुक्ति मिति",miss)+" देखि कम्पनी सचिवमा नियुक्त गर्ने निर्णय गरियो ।\n":"";
+      const nxt=n0+(S.F.secName?".३":".२");
+      text=so
+       ?cName+" को\nएकल शेयरधनीको लिखित निर्णय (पहिलो निर्णय)\nप्रा.लि.नं. "+rNo+"\n\n१. मिति "+dt+" गते रजिष्टर्ड कार्यालय ("+addr+") मा एकल शेयरधनीले लिखित निर्णय गरी निम्न निर्णय अभिलेख गरियो ।\n२. निर्णयहरु :\n   २.१ "+aud+" (सदस्यता नं. "+mem+", COP नं. "+cop+", PAN नं. "+pan+") लाई कम्पनीको लेखापरीक्षकमा नियुक्त गर्ने निर्णय गरियो ।\n"+sec+"   "+nxt+" कम्पनी दर्ता भएको मितिले १५ दिनभित्र सञ्चालक तथा लेखापरीक्षकको विवरण कम्पनी रजिष्ट्रारको कार्यालयमा अद्यावधिक गर्ने निर्णय गरियो ।\n\nएकल शेयरधनीको दस्तखत : ______________________\n"+V(pname(signer),"शेयरधनीको नाम",miss)
+       :cName+" को\nसंचालक समितिको पहिलो बैठकको निर्णय विवरण (माइन्यूट)\nप्रा.लि.नं. "+rNo+"\n\n१. मिति "+dt+" गते रजिष्टर्ड कार्यालय ("+addr+") मा संचालक समितिको पहिलो बैठक बसी निर्णय अभिलेख गरियो ।\n२. उपस्थिति :\n"+att+"\n३. प्रस्ताव तथा निर्णयहरु :\n   ३.१ "+aud+" (सदस्यता नं. "+mem+", COP नं. "+cop+", PAN नं. "+pan+") लाई कम्पनीको लेखापरीक्षकमा नियुक्त गर्ने निर्णय गरियो ।\n"+sec+"   "+nxt+" कम्पनी दर्ता भएको मितिले १५ दिनभित्र सञ्चालक तथा लेखापरीक्षकको विवरण कम्पनी रजिष्ट्रारको कार्यालयमा अद्यावधिक गर्ने निर्णय गरियो ।\n४. बैठक समापन : अध्यक्षज्यूले बैठक विसर्जन भएको घोषणा गर्नुभयो ।";
+    }else{
+      text="श्री "+aud+" ज्यू,\n(सदस्यता नं. "+mem+", COP नं. "+cop+", PAN नं. "+pan+")\n\nविषय : लेखापरीक्षक नियुक्त गरिएको सम्बन्धमा ।\n\nमहोदय,\n\nयस "+cName+" (प्रा.लि.नं. "+rNo+") को मिति "+dt+" को "+(so?"एकल शेयरधनीको लिखित निर्णय":"संचालक समितिको निर्णय")+" बमोजिम कम्पनी ऐन, २०६३ अनुसार तपाईंलाई कम्पनीको लेखापरीक्षकमा नियुक्त गरिएको व्यहोरा जानकारीका लागि अनुरोध गर्दछु ।\n\nभवदीय,\n______________________\n"+V(pname(signer),"संचालकको नाम",miss)+"\n"+cName;
+    }
+  }else if(kind==="sad"){
+    const dt=ndate(S.F.saDate,"निर्णय मिति",miss);
+    let totSh=0,totPaid=0,totUnpaid=0,allOk=S.sa.rows.every(r=>r.ok);
+    const lines=S.ctx.people.map((p,i)=>{const r=S.sa.rows.find(x=>x.nid===p.nid),g=S.sa.rng[p.nid];
+      if(!r||!r.ok){return ne(i+1)+". "+V(pname(p),"शेयरधनीको नाम",miss)+" — [शेयर बाँडफाँड विवरण]";}
+      totSh+=r.alloc;totPaid+=r.paid;totUnpaid+=r.unpaid;
+      return ne(i+1)+". "+V(pname(p),"शेयरधनीको नाम",miss)+" — "+ne(grp(r.alloc))+" थान"+(g?" (शेयर नं. "+ne(g.from)+" देखि "+ne(g.to)+" सम्म)":" ([शेयर नं.])")+", चुक्ता रु. "+ne(grp(r.paid))+"/-, बाँकी रु. "+ne(grp(r.unpaid))+"/-"+(r.forf>0?", जफत गरिएको शेयर "+ne(grp(r.forf))+" थान ("+(has(r.reason)?r.reason.trim():V("","जफतको कारण",miss))+")":"");});
+    if(!allOk)miss.push("शेयर बाँडफाँड विवरण");
+    if(S.ctx.people.some(p=>!S.sa.rng[p.nid]))miss.push("शेयर नं.");
+    const body=so?"१. मिति "+dt+" गते रजिष्टर्ड कार्यालय ("+addr+") मा एकल शेयरधनीले लिखित निर्णय गरी निर्णय अभिलेख गरियो ।\n":"१. मिति "+dt+" गते रजिष्टर्ड कार्यालय ("+addr+") मा संचालक समितिको बैठक बसी निर्णय अभिलेख गरियो ।\n२. उपस्थिति :\n"+att+"\n";
+    text=cName+" को\n"+(so?"एकल शेयरधनीको लिखित निर्णय":"संचालक समितिको बैठकको निर्णय विवरण (माइन्यूट)")+"\n(शेयर बाँडफाँड सम्बन्धी)\nप्रा.लि.नं. "+rNo+"\n\n"+body+(so?"२":"३")+". निर्णय : कम्पनीको जारी पूँजी रु. "+(has(m.issued)?ne(grp(m.issued)):V("","जारी पूँजी",miss))+"/- (प्रतिशेयर अंकित मूल्य रु. "+(has(m.face)?ne(m.face):V("","अंकित मूल्य",miss))+"/-) अन्तर्गत तपसिल बमोजिम शेयर बाँडफाँड गर्ने निर्णय गरियो :\n"+lines.join("\n")+"\n\n   जम्मा बाँडफाँड शेयर : "+(allOk?ne(grp(totSh))+" थान":"[जम्मा शेयर]")+"\n   जम्मा चुक्ता रकम : "+(allOk?"रु. "+ne(grp(totPaid))+"/-":"[जम्मा चुक्ता]")+"\n   जम्मा बाँकी रकम : "+(allOk?"रु. "+ne(grp(totUnpaid))+"/-":"[जम्मा बाँकी]")+"\n\nप्रमाणित गर्ने : ______________________\n"+V(pname(signer),"संचालकको नाम",miss);
+  }
+  const uniq=miss.filter((x,i)=>miss.indexOf(x)===i);
+  return{kind,label:LOCAL_KINDS[kind].label,text,missing:uniq};
+}
+function has(v){return v!==undefined&&v!==null&&String(v).trim()!=="";}
+function getDoc(k){
+  if(LOCAL_KINDS[k])return localDoc(k);
+  const d=OCRDocs.generate(k);
+  return{kind:k,label:d.label,text:d.text,missing:relMissing(d)};}
+function docFile(k){return LOCAL_KINDS[k]?LOCAL_KINDS[k].file:OCRDocs.KINDS[k].file;}
+function saveBlob(content,filename,type){
+  const blob=new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+function dlDoc(k,fmtName){
+  if(!LOCAL_KINDS[k]){OCRDocs.download(k,fmtName);return;}
+  const d=localDoc(k),base=LOCAL_KINDS[k].file;
+  if(fmtName==="txt")saveBlob(d.text,base+".txt","text/plain;charset=utf-8");
+  else saveBlob('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:\'Noto Sans Devanagari\',\'Mangal\',sans-serif;white-space:pre-wrap;line-height:1.7;">'+esc(d.text)+"</body></html>",base+".doc","application/msword;charset=utf-8");}
+function addDoc(k){
+  const d=getDoc(k);
+  if(!LOCAL_KINDS[k])OCRDocs.addToFiles(k);
+  return OCR.addFile({name:docFile(k)+".pdf",kind:k,source:"generated",complete:d.missing.length===0,missing:d.missing});}
+/* the tray flag can be out of date if the learner filled fields in the Document Studio since: check the document as it is now */
+function trayEmpty(f){return(LOCAL_KINDS[f.kind]||OCRDocs.KINDS[f.kind])?getDoc(f.kind).missing.length>0:f.complete===false;}
+function trayHas(k){return(OCR.get().files||[]).some(f=>f.kind===k&&f.source==="generated");}
+function docCards(kinds){return `<div class="cards">${kinds.map(k=>{const d=getDoc(k);return `<div class="panel" style="margin:0"><p><b>${esc(d.label)}</b></p><p>${d.missing.length?'<span class="badge draft">has empty fields</span>':'<span class="badge ok">no empty fields</span>'} ${trayHas(k)?'<span class="badge sub">in My files</span>':""}</p><button class="btn sec sm" type="button" data-act="docOpen" data-k="${k}">Preview and download</button></div>`;}).join("")}</div>`;}
+
+/* ============ SCREENS ============ */
+function scrPickup(){
+  const rows=S.pk.rows;
+  return chrome()+`<div class="pbody"><h1 class="pt">Pick up from here</h1><div class="panel"><p>This phase needs a few facts from your earlier phases, and some are missing. Type them now. They are saved in this browser only.</p><p class="small">Missing: ${esc(S.gaps.join(", "))}.</p>
+  <div class="row">${inp("pkEn","Company name in English")}${inp("pkNe","Company name in Nepali")}</div>
+  <div class="row">${inp("pkRegNo","Registration number")}${inp("pkRegDate","Registration date",{t:"date",max:iso(new Date())})}</div>
+  <div class="row">${inp("pkRate","Face value per share (Rs.)")}${inp("pkAuth","Authorised capital (Rs.)",{opt:1})}${inp("pkIssued","Issued capital (Rs.)")}${inp("pkPaid","Paid-up capital (Rs.)")}</div>
+  <h3 class="sec" style="margin-top:1rem">Shareholders</h3>
+  <table><thead><tr><th>Name (English)</th><th>Name (Nepali)</th><th>ID no.</th><th>Shares</th><th>Director</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><input type="text" data-pk="${i}.en" value="${esc(r.en)}" aria-label="Name in English"></td><td><input type="text" data-pk="${i}.ne" value="${esc(r.ne)}" aria-label="Name in Nepali"></td><td><input type="text" data-pk="${i}.nid" value="${esc(r.nid)}" aria-label="ID number"></td><td><input type="text" data-pk="${i}.shares" value="${esc(r.shares)}" aria-label="Shares"></td><td><input type="checkbox" data-pkdir="${i}" ${r.dir?"checked":""} aria-label="Director"></td><td><button class="btn grey sm" type="button" data-act="pkDel" data-i="${i}" ${rows.length<2?"disabled":""}>Remove</button></td></tr>`).join("")}</tbody></table>
+  <div class="err">${esc(S.errs.pkRows||"")}</div>
+  <p><button class="btn sec sm" type="button" data-act="pkAdd">Add a shareholder</button></p>
+  <p style="margin-top:1rem"><button class="btn" type="button" data-act="pkSave">Save and continue</button></p></div></div>`;}
+function scrDash(){
+  const c=S.ctx,ap=S.app==="approved";
+  return chrome()+`<div class="pbody"><div class="welcome"><h1>Welcome to Office of the Company Registrar</h1></div>
+  <div class="usercard"><b>${esc(c.en)}</b>${c.ne?" ("+esc(c.ne)+")":""}<br><span class="small">Registration No.: ${esc(c.regNo)} | Registered: ${regStr()} | Simulated clock: day ${S.day} since registration${c.typeLabel?" | "+esc(c.typeLabel):""}</span></div>
+  <div class="cards"><div class="panel"><p><b>Name Reservation</b> <span class="badge ok">APPROVED</span></p><p class="small">Reserved name registered.</p></div>
+  <div class="panel"><p><b>Company Registration</b> <span class="badge ok">APPROVED</span></p><p class="small">Your company is registered.</p></div>
+  <div class="panel"><p><b>Post-registration activities</b> ${ap?'<span class="badge ok">APPROVED</span>':S.app!=="none"?`<span class="badge ${S.app==="draft"?"draft":"sub"}">${S.app.toUpperCase()}</span>`:""}</p><p class="small">After registration the company must update its records with the OCR: initial update and share allotment.</p><button class="btn sec" type="button" data-act="openPR">${S.app==="none"?"Get Started":"Open"}</button></div>
+  ${ap?`<div class="panel"><p><b>Three-month update</b> <span class="badge draft">DUE</span></p><p class="small">The registered office address update is due within three months of incorporation.</p><button class="btn" type="button" data-act="toPhase4">Get Started</button></div><div class="panel"><p><b>Signed documents</b></p><p class="small">Letter and registers.</p><button class="btn sec" type="button" data-act="signedDocs">Open</button></div>`:""}
+  </div></div>`;}
+function scrPR(){
+  const lists={Draft:S.app==="draft"?[1]:[],Submitted:S.app==="submitted"?[1]:[],Approved:S.app==="approved"?[1]:[],Rejected:[]};
+  const rows=lists[S.tab];
+  const bdg={draft:"draft",submitted:"sub",approved:"ok"}[S.app];
+  const body=rows.length?`<div class="evt" style="max-width:26rem"><p class="small">${esc(fmt(simToday()))}</p><p><b>Application No. SIM-PR-0001</b> <span class="badge ${bdg}">${S.app.toUpperCase()}</span></p><p class="small">Initial Update, Share Allotment</p><button class="btn sec sm" type="button" data-act="openApp">Open</button></div>`
+   :(S.app==="none"&&S.tab==="Draft"?`<div class="empty"><p><b>Update your company information</b></p><p class="small">Keep your records accurate and up to date: your company details, ownership structure and shareholders.</p><button class="btn" type="button" data-act="startApp">Start now</button></div>`:`<div class="empty">No information yet.</div>`);
+  return chrome()+`<div class="pbody"><h1 class="pt">Post-registration activities <button class="btn sec sm" type="button" data-act="back2dash" style="float:right">Back</button></h1><div class="tabs">${["Draft","Submitted","Approved","Rejected"].map(t=>`<button type="button" data-act="tab" data-t="${t}" class="${S.tab===t?"on":""}">${t}</button>`).join("")}</div>${body}</div>`;}
+function evtCard(k,t,d){const done=S[k].done,st=S.events[k];
+  const bd=S.app!=="draft"?`<span class="badge ${st==="VERIFIED"?"ok":"sub"}">${st}</span>`:(done?'<span class="badge ok">READY</span>':'<span class="badge draft">INCOMPLETE</span>');
+  return `<div class="evt"><p><b>${t}</b> ${bd}</p><p class="small">${d}</p>${S.app==="draft"?`<button class="btn sec sm" type="button" data-act="openEvt" data-k="${k}">${done?"Edit":"Open"}</button> <button class="btn grey sm" type="button" data-act="delEvt" data-k="${k}">Delete</button>`:""}</div>`;}
+function scrApp(){
+  const late=lateList();
+  const fine=S.app==="draft"&&S.iu.done?(late.length?`<span class="red">Fine applies (amount not modelled here)</span>`:"Rs. 0"):"-";
+  return chrome()+`<div class="pbody"><h1 class="pt">Application No. SIM-PR-0001 <span class="badge ${S.app==="draft"?"draft":S.app==="submitted"?"sub":"ok"}">${S.app.toUpperCase()}</span> <button class="btn sec sm" type="button" data-act="openPR" style="float:right">Back</button></h1>
+  <div class="cards">${evtCard("iu","Initial Update","Initial company information: decision, auditor and start-up obligations.")}${evtCard("sa","Share Allotment","Who paid for their shares, share numbers, registers.")}</div>
+  <div class="panel" style="margin-top:1rem"><p><b>Total fine / revenue:</b> ${fine}</p>${late.length&&S.app==="draft"?`<p class="small red">Late: ${late.map(l=>esc(l.t)).join("; ")}.</p>`:""}
+  ${S.app==="draft"?`<button class="btn green" type="button" data-act="submitApp">Submit application</button>`:`<p class="small">${S.app==="submitted"?"Your application is with the OCR. Use the OCR desk in the coach panel.":"Approved."}</p>`}</div></div>`;}
+function lateList(){return OBS.filter(o=>S.iu.ob[o.id]&&S.day>o.days);}
+function stepper(arr,n){return `<div class="stepper">${arr.map((t,i)=>`<span class="${i+1===n?"on":i+1<n?"ok":""}">${i+1}. ${t}</span>`).join("")}</div>`;}
+function upRow(slots,ups,w){return `<table><thead><tr><th>#</th><th>Document type</th><th>Size</th><th>File</th><th>File required?</th><th>Action</th></tr></thead><tbody>${slots.map((s,i)=>`<tr><td>${i+1}</td><td>${s.t}</td><td>PDF, 5 MB</td><td>${ups[s.id]?`<span class="badge ok">${esc(ups[s.id])}</span>`:'<span class="badge no">N/A</span>'}</td><td>${s.req?"Yes":"No"}</td><td><button class="btn sec sm" type="button" data-act="upSlot" data-s="${s.id}" data-w="${w}">${ups[s.id]?"Replace":"Upload"}</button>${ups[s.id]?` <button class="btn grey sm" type="button" data-act="upClear" data-s="${s.id}" data-w="${w}">Remove</button>`:""}</td></tr>`).join("")}</tbody></table>`;}
+function navBtns(n,last,w){return `<p style="margin-top:1rem"><button class="btn grey" type="button" data-act="openApp">Cancel</button> ${n>1?`<button class="btn grey" type="button" data-act="prev" data-w="${w}">Previous</button> `:""}<button class="btn" type="button" data-act="next" data-w="${w}">${last?"Save event":"Next"}</button></p>`;}
+function scrIU(){
+  const n=S.iu.step;let b="";
+  if(n===1)b=`<h3 class="sec">Decision details</h3><label>Decision by</label><div>${DEC_BY.map(x=>`<button type="button" class="btn ${F("iuBy")===x?"":"sec"} sm" data-act="iuBy" data-v="${esc(x)}" style="margin:.15rem">${esc(x)}</button>`).join("")}</div><div class="err">${esc(S.errs.iuBy||"")}</div>
+   <div class="row">${inp("iuDate","Decision date",{t:"date",min:iso(S.reg),max:iso(simToday())})}${inp("fiscalYear","First fiscal year, B.S. (not a portal field; used in your generated minutes)",{opt:1,ph:"YYYY/YY"})}</div>
+   <h3 class="sec" style="margin-top:1rem">Auditor details</h3><p class="small">You tick the auditor obligation on the next page and cannot untick it, so enter all four fields.</p><div class="row">${inp("audName","Full name")}${inp("audMem","Membership no.")}${inp("audCop","COP no.")}${inp("audPan","Auditor PAN",{ph:"9 digits"})}</div>
+   <h3 class="sec" style="margin-top:1rem">Company secretary <span class="small">(optional)</span></h3><div class="row">${inp("secName","Full name",{opt:1})}${inp("secDate","Appointment date",{t:"date",opt:1,min:iso(S.reg),max:iso(simToday())})}</div>`;
+  if(n===2){
+   b=`<h3 class="sec">Start-up obligations for this update</h3><p class="small">Each item has a no-fine period counted from the registration date. After it ends, fines start. Decision date: ${esc(F("iuDate")||"-")}. Registration date: ${regStr()}.</p>
+   ${OBS.map(o=>{const dl=addDays(S.reg,o.days),lt=S.day>o.days;return `<div class="ob ${lt&&S.iu.ob[o.id]?"late":""}"><input type="checkbox" data-ob="${o.id}" ${S.iu.ob[o.id]?"checked":""} aria-label="${esc(o.t)}"><div><b>${o.t}</b><div class="meta">No-fine period: ${o.days} days (${o.src}) | Fine starts after: ${fmt(dl)} | ${lt?'<span class="red">Fine period reached</span>':`Days left: ${Math.max(0,o.days-S.day)}`}</div></div></div>`}).join("")}
+   <div class="ob" style="opacity:.8"><input type="checkbox" disabled aria-label="Registered office address"><div><b>Registered office address details after registration</b><div class="meta">No-fine period: 3 months. Fine starts after: ${fmt(addDays(S.reg,OFFICE_DAYS))}. Not part of this update. You do this in Phase 4 (Three-month update).</div></div></div>`;}
+  if(n===3)b=`<h3 class="sec">Generate the documents the portal asks for</h3><p class="small">The documents are written in Nepali from what you typed. Preview, download, then add them to My files and attach them below. An AGM minute can also stand as auditor appointment information.</p>${docCards(["boardfirst","audappt","ocr","agm"])}<p class="small"><a href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a> to fill empty fields such as dates, the OCR representative and the AGM details.</p><h3 class="sec" style="margin-top:1rem">Required documents</h3>${upRow(IU_SLOTS,S.iu.ups,"iu")}`;
+  return chrome()+`<div class="pbody"><h1 class="pt">Initial Update | ${esc(coName())} <span class="small">Step ${n} of 3</span></h1>${stepper(["Decision","Obligations","Documents"],n)}<div class="panel">${b}</div>${navBtns(n,n===3,"iu")}</div>`;}
+function saRows(){return S.sa.rows.map(r=>({r,p:S.ctx.people.find(x=>x.nid===r.nid)}));}
+function allotTotal(){return S.sa.rows.reduce((a,r)=>a+(r.ok?r.alloc:0),0);}
+function scrSA(){
+  const n=S.sa.step;let b="";const c=S.ctx;
+  if(n===1){const paid=S.sa.rows.reduce((a,r)=>a+(r.paid||0),0),tot=allotTotal();
+   b=`<h3 class="sec">Shareholders' payments</h3><p class="small">For each shareholder, type the shares allotted and how much has been paid. If a shareholder's shares were forfeited, record that too. Face value per share: ${inr(c.rate)}. Issued capital: ${inr(c.issued)}. Paid-up capital: ${inr(c.paid)}.</p><table><thead><tr><th>Shareholder</th><th>ID no.</th><th>Subscribed</th><th>Allotted</th><th>Forfeited</th><th>Amount paid</th><th>Amount unpaid</th><th>Action</th></tr></thead><tbody>${saRows().map(({r,p},i)=>`<tr><td>${esc(pn(p))}</td><td>${esc(p.nid)}</td><td>${p.shares}</td><td>${r.ok?r.alloc:"-"}</td><td>${r.ok?r.forf:"-"}</td><td>${r.ok?inr(r.paid):"-"}</td><td>${r.ok?inr(r.unpaid):"-"}</td><td><button class="btn sec sm" type="button" data-act="shEdit" data-i="${i}">${r.ok?"Edit":"Update"}</button></td></tr>`).join("")}</tbody></table><p class="small">Total allotted ${tot}. Total paid ${inr(paid)}. Total unpaid ${inr(S.sa.rows.reduce((a,r)=>a+(r.ok?r.unpaid:0),0))}.</p>`;}
+  if(n===2){const tot=allotTotal();
+   b=`<h3 class="sec">Share numbers</h3><p class="small">Give each shareholder a range of share numbers. Ranges must not overlap and must cover all ${tot} allotted shares (numbers 1 to ${tot}).</p><table><thead><tr><th>Shareholder</th><th>Shares</th><th>From share no.</th><th>To share no.</th><th>Action</th></tr></thead><tbody>${saRows().map(({r,p},i)=>{const g=S.sa.rng[p.nid];return `<tr><td>${esc(pn(p))}</td><td>${r.alloc}</td><td>${g?g.from:"-"}</td><td>${g?g.to:"-"}</td><td><button class="btn sec sm" type="button" data-act="rngEdit" data-i="${i}">${g?"Edit":"Set"}</button></td></tr>`}).join("")}</tbody></table>`;}
+  if(n===3){
+   b=`<h3 class="sec">Board of directors</h3><p class="small">Tick who is a director and type each term in years (1 to ${MAX_TERM}).${c.bodCount?" In Phase 2 you set the board size at "+c.bodCount+".":""}</p><table><thead><tr><th>Director?</th><th>Name</th><th>Term (years)</th><th>Independent director</th></tr></thead><tbody>${c.people.map((p,i)=>{const on=S.sa.dirs[p.nid];return `<tr><td><input type="checkbox" data-dir="${esc(p.nid)}" ${on?"checked":""} aria-label="Director: ${esc(pn(p))}"></td><td>${esc(pn(p))}</td><td>${on?`<input type="text" data-f="dterm_${i}" value="${esc(F("dterm_"+i))}" aria-label="Term in years" style="max-width:6rem">`:"-"}<div class="err">${esc(S.errs["dterm_"+i]||"")}</div></td><td>${on?`<select data-f="dind_${i}" aria-label="Independent director"><option value="">Choose Option...</option>${["No","Yes"].map(x=>`<option ${F("dind_"+i)===x?"selected":""}>${x}</option>`).join("")}</select>`:"-"}</td></tr>`}).join("")}</tbody></table><div class="err">${esc(S.errs.dirs||"")}</div><label style="display:flex;gap:.5rem;align-items:center;color:var(--ink)"><input type="checkbox" data-dirok="1" ${S.sa.dirOK?"checked":""}> I confirm the directors' details are correct.</label>
+   <h3 class="sec" style="margin-top:1rem">Decision details</h3><label>Decision by</label><div>${DEC_BY.map(x=>`<button type="button" class="btn ${F("saBy")===x?"":"sec"} sm" data-act="saBy" data-v="${esc(x)}" style="margin:.15rem">${esc(x)}</button>`).join("")}</div><div class="err">${esc(S.errs.saBy||"")}</div><div class="row">${inp("saDate","Decision date",{t:"date",min:iso(S.reg),max:iso(simToday())})}</div>${inp("saRem","Remarks",{opt:1})}`;}
+  if(n===4){const c2=(k,t)=>`<div class="panel" style="margin:0"><p><b>${t}</b> ${S.sa.gen[k]?'<span class="badge ok">previewed</span>':""}</p><button class="btn sec sm" type="button" data-act="genPrev" data-k="${k}">Preview</button> <button class="btn sec sm" type="button" data-act="genDl" data-k="${k}">Download</button></div>`;
+   b=`<h3 class="sec">Registers the portal writes from your entries</h3><p class="small">Preview both.</p><div class="cards">${c2("reg","Register of shareholders")}${c2("dir","Register of directors")}</div>
+   <h3 class="sec" style="margin-top:1rem">Generate your own documents</h3><p class="small">The share allotment decision is required. The Section 51 register of shares can go in Other.</p>${docCards(["sad","sec51"])}<p class="small"><a href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a> to fill empty fields.</p>
+   <h3 class="sec" style="margin-top:1rem">Required documents</h3>${upRow(SA_SLOTS,S.sa.ups,"sa")}`;}
+  return chrome()+`<div class="pbody"><h1 class="pt">Share Allotment | ${esc(coName())} <span class="small">Step ${n} of 4</span></h1>${stepper(["Payments","Share numbers","Directors and decision","Registers and documents"],n)}<div class="panel">${b}</div>${navBtns(n,n===4,"sa")}</div>`;}
+function scrDone(){
+  const ps=S.prompts;
+  const list=ps.length?`<ul>${ps.map(m=>`<li><b>${esc(m.title)}</b> ${esc(m.explain)}${m.law?` <span class="small">${esc(m.law)}</span>`:""}</li>`).join("")}</ul>`:"<p>The portal raised no prompts. Your entries matched every rule.</p>";
+  return chrome()+`<div class="pbody final"><div class="panel"><h2>Phase 3 complete</h2><p>You filed the company's first update with the OCR: who decided, who audits, who paid for which shares, and which share numbers each person holds. Next is Phase 4: the three-month update of the registered office address.</p>
+  <p style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn" href="OCR_Simulation_Phase4_Three_Month_Update.html">Continue to Phase 4</a><a class="btn sec" href="OCR_Simulation_Start_Here.html">Home</a><button class="btn sec" type="button" data-act="restart">Run it again</button></p>
+  <h3>What the portal flagged and why</h3>${list}
+  <h3>Take-away points</h3><ul><li>Registration starts the clock. Several filings have a no-fine period that begins on the registration date.</li><li>Directors and auditor notices have a 15 day window. The registered office address has three months.</li><li>Paid-up capital is what shareholders have actually paid. The rest of the issued shares is unpaid and can be called later.</li><li>Every share has a number. Ranges must not overlap and must cover all the shares.</li><li>The shareholders' register and the directors' register are company records. Keep them current.</li><li>The first decisions are taken by the board (or by the sole shareholder in writing in a one-person company). Your documents must match the entries you made.</li><li>Share transfers later must be reported to the OCR. The approval message says so.</li></ul></div></div>`;}
+
+/* ============ OVERLAYS ============ */
+const ov=(h,c)=>`<div class="overlay" data-act="ovbg"><div class="modal ${c||""}" role="dialog" aria-modal="true">${h}</div></div>`;
+function genHtml(k){const wm=`<div class="wm">PRACTICE COPY. NOT A LEGAL DOCUMENT.</div>`,co=esc(coName());
+ if(k==="reg"||k==="sreg")return `<div class="doc">${wm}<h4>Register of shareholders of ${co}</h4><table><tr><th>Shareholder</th><th>Shares</th><th>Share nos.</th><th>Paid</th><th>Unpaid</th></tr>${saRows().map(({r,p})=>{const g=S.sa.rng[p.nid]||{from:"-",to:"-"};return `<tr><td>${esc(pn(p))}</td><td>${r.ok?r.alloc:"-"}</td><td>${g.from} to ${g.to}</td><td>${r.ok?inr(r.paid):"-"}</td><td>${r.ok?inr(r.unpaid):"-"}</td></tr>`}).join("")}</table></div>`;
+ if(k==="dir"||k==="sdir")return `<div class="doc">${wm}<h4>Register of directors of ${co}</h4><table><tr><th>Director</th><th>Term</th></tr>${S.ctx.people.map((p,i)=>S.sa.dirs[p.nid]?`<tr><td>${esc(pn(p))}</td><td>${esc(F("dterm_"+i))} ${num(F("dterm_"+i))===1?"year":"years"}</td></tr>`:"").join("")}</table></div>`;
+ if(k==="letter")return `<div class="doc">${wm}<h4>Post-registration approval letter</h4><p>The initial update and the share allotment of ${co} have been recorded. Please inform the OCR whenever the share ownership changes.</p></div>`;
+ return "";}
+function renderOverlay(){
+  if(!OV)return"";
+  if(OV.type==="notes"){const l=S.notes.length?S.notes.map(n=>`<div class="fb info"><b>${esc(n.t)}</b>${esc(n.b)}</div>`).join(""):'<p class="small">No notifications yet.</p>';return ov(`<h3>Notifications</h3>${l}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`);}
+  if(OV.type==="file"){
+    const files=OCR.get().files||[];
+    const list=files.length?files.map(f=>`<div class="frow"><button type="button" class="pick" data-act="filePick" data-id="${esc(f.id)}">${esc(f.name)} <span class="small">(${esc(kindLabel(f.kind))}, ${f.source==="generated"?"generated":"practice"}${f.source==="generated"&&trayEmpty(f)?", has empty fields":""})</span></button><button type="button" class="btn grey sm" data-act="fileDel" data-id="${esc(f.id)}">Remove</button></div>`).join(""):'<p class="small">My files is empty. Generate a document or add a practice file below.</p>';
+    return ov(`<h3>Choose a file to attach</h3><p class="small">This is your My files tray. Pick the right one for the slot.</p><div class="filelist">${list}</div>
+     <h3 style="margin-top:1rem">Add a practice file</h3><p class="small">Choose what the file is. You can pick a file from your computer too. Only its name is used. Nothing is read or sent.</p>
+     <label for="f_pfKind">Document type</label><select id="f_pfKind" data-f="pfKind"><option value="">Choose Option...</option>${PRACTICE_KINDS.map(k=>`<option value="${k[0]}" ${F("pfKind")===k[0]?"selected":""}>${esc(k[1])}</option>`).join("")}</select>
+     <label for="pfFile">File from your computer (optional, PDF)</label><input id="pfFile" type="file" data-pf="1" accept="application/pdf,.pdf"><div class="small" id="pfShown">${F("pfName")?"Chosen: "+esc(F("pfName")):""}</div>
+     <label for="f_pfOwner">Whose citizenship copy (only for citizenship copies)</label><select id="f_pfOwner" data-f="pfOwner"><option value="">Choose Option...</option>${S.ctx.people.map(p=>`<option value="${esc(p.nid)}" ${F("pfOwner")===p.nid?"selected":""}>${esc(pn(p))}</option>`).join("")}</select>
+     <div class="acts"><button class="btn sec" type="button" data-act="pfAdd">Add to My files</button><button class="btn grey" type="button" data-act="closeOv">Cancel</button></div>`);}
+  if(OV.type==="shEdit"){const r=S.sa.rows[OV.i],p=S.ctx.people.find(x=>x.nid===r.nid);return ov(`<h3>Edit shareholder: ${esc(pn(p))}</h3><div class="row"><div><label>Subscribed (Phase 2)</label><input type="text" readonly value="${p.shares}"></div>${inp("shAlloc","Shares allotted")}${inp("shForf","Shares forfeited",{opt:1})}</div><div class="row">${inp("shPaid","Amount paid (Rs.)")}${inp("shUnpaid","Amount unpaid (Rs.)")}</div>${inp("shReason","Reason for forfeiture",{opt:1})}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="shSave">Save</button></div>`);}
+  if(OV.type==="rng"){const r=S.sa.rows[OV.i],p=S.ctx.people.find(x=>x.nid===r.nid);return ov(`<h3>Share numbers: ${esc(pn(p))}</h3><p class="small">${r.alloc} shares.</p><div class="row">${inp("rgFrom","From share no.")}${inp("rgTo","To share no.")}</div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="rngSave">Save</button></div>`);}
+  if(OV.type==="gen")return ov(`<h3>${OV.title}</h3>${genHtml(OV.k)}<div class="acts"><button class="btn sec" type="button" data-act="genDl" data-k="${OV.k}">Download</button><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");
+  if(OV.type==="doc"){const d=getDoc(OV.k);
+    return ov(`<h3>${esc(d.label)}</h3>${d.missing.length?`<div class="warn"><b>Empty fields:</b> ${d.missing.map(esc).join(" | ")} (shown as highlighted placeholders). Fill them in the Document Studio, or the portal will flag the document as incomplete when you attach it.</div>`:'<p class="small">No empty fields.</p>'}<div class="docpre">${OCRDocs.highlight(d.text)}</div>
+     <p class="small">Practice draft. Check every clause against the Companies Act, 2063 and the current OCR forms before any real filing.</p>
+     <div class="acts"><a class="btn grey" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a><button class="btn sec" type="button" data-act="docDl" data-k="${OV.k}" data-f="doc">Download .DOC</button><button class="btn sec" type="button" data-act="docDl" data-k="${OV.k}" data-f="txt">Download .TXT</button><button class="btn green" type="button" data-act="docAdd" data-k="${OV.k}">Add to My files</button><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");}
+  if(OV.type==="subConf")return ov(`<div style="font-size:2rem">&#8505;&#65039;</div><h3>Confirmation!</h3><p>Are you sure you want to submit the application? You cannot change it after you confirm.</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="subOk">Confirm</button></div>`,"c");
+  if(OV.type==="docs")return ov(`<h3>Signed documents</h3><table><thead><tr><th>Document</th><th>File</th><th></th></tr></thead><tbody>${[["Letter documents","letter.pdf","letter"],["Register of directors","sanchalak_register.pdf","sdir"],["Register of shareholders","share_register.pdf","sreg"]].map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td><button class="btn sec sm" type="button" data-act="docView" data-k="${d[2]}">View</button></td></tr>`).join("")}</tbody></table><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");
+  if(OV.type==="view")return ov(`<h3>Document viewer</h3>${genHtml(OV.k)}<div class="acts"><button class="btn grey" type="button" data-act="docsBack">Back</button></div>`,"wide");
+  return"";}
+
+/* ============ COACH ============ */
+const TASK={pickup:()=>"Type the missing facts, then save.",dash:()=>S.app==="approved"?"Open the signed documents, then start the three-month update.":"Open Post-registration activities.",pr:()=>S.app==="none"?"Click Start now.":"Open the application.",app:()=>S.app==="draft"?"Complete both events, then submit the application.":"Wait for the OCR, then check your documents.",iu:()=>"Initial Update, step "+S.iu.step+" of 3.",sa:()=>"Share Allotment, step "+S.sa.step+" of 4.",done:()=>"Phase 3 complete."};
+const HINT={
+  pickup:()=>"Shares times face value must not be more than the issued capital. Paid-up capital cannot be more than issued capital.",
+  dash:()=>"Click Get Started on Post-registration activities.",
+  pr:()=>"Click Start now to open the application.",
+  app:()=>"Open Initial Update first, then Share Allotment. Both must be ready before you submit.",
+  iu1:()=>solo()?"Your company has one shareholder, so there is no board. The decision is the sole shareholder's written decision. Pick a date from the registration date to today. Fill all four auditor fields. The auditor cannot be one of your own shareholders.":"The first decisions of a new company, such as appointing the auditor, are taken by the board at its first meeting. Pick a date from the registration date to today. Fill all four auditor fields. The auditor cannot be one of your own shareholders or directors.",
+  iu2:()=>"Keep every obligation ticked. The office address is not part of this update. Try another day in the simulated clock to see what filing late looks like.",
+  iu3:()=>"Generate the first board minute above, add it to My files, then attach it. Other documents are optional. A document that still has empty fields will be flagged.",
+  sa1:()=>`Paid plus unpaid must equal shares allotted times the face value (${inr(S.ctx.rate)}). Allotted shares should match what each person subscribed. The total paid must equal your paid-up capital of ${inr(S.ctx.paid)}.`,
+  sa2:()=>"Start at 1. Give each person a block with exactly as many numbers as shares allotted. No gaps, no overlaps, nothing above the total allotted.",
+  sa3:()=>"Tick who is a director and give a term in years. Count them against the board size you chose in Phase 2. Then choose who decided the allotment and the date.",
+  sa4:()=>"Preview both registers. Generate the share allotment decision, add it to My files and attach it."};
+function hintKey(){return S.screen==="iu"?"iu"+S.iu.step:S.screen==="sa"?"sa"+S.sa.step:S.screen;}
+function renderCoach(){
+  const c=S.ctx,key=S.screen;
+  const ocr=(S.app==="submitted"&&["app","pr","dash"].includes(S.screen))?`<div class="card"><b>OCR desk</b><p class="small" style="margin:.2rem 0">In real life you wait. Here, you decide when the OCR acts.</p><button type="button" class="btn" data-act="ocrAct">Let the OCR review</button></div>`:"";
+  const clock=(S.app==="draft"||S.app==="none")&&S.screen!=="pickup"?`<div class="card"><b>Simulated clock</b><p class="small" style="margin:.2rem 0">Choose how many days after registration you file. A later day shows what lateness looks like.</p><select id="dayPick" data-day="1">${[3,10,20,45].map(d=>`<option value="${d}" ${S.day===d?"selected":""}>Day ${d}</option>`).join("")}</select></div>`:"";
+  const steps=PROG.map((t,i)=>`<li class="${i<S.prog?"done":i===S.prog?"now":""}"><span class="dot"></span><span>${i+1}. ${esc(t)}</span></li>`).join("");
+  const fb=S.feedback.slice(0,4).map(f=>`<div class="fb ${f.kind}"><b>${esc(f.title)}</b>${esc(f.explain)}${f.law?`<div class="law">${esc(f.law)}</div>`:""}</div>`).join("");
+  const sh=c.people.map(p=>{const g=S.sa.rng[p.nid];return `<tr><td>${esc(pn(p))}</td><td>${p.shares} sh</td><td>${g?g.from+" to "+g.to:"-"}</td></tr>`;}).join("");
+  const sum=S.screen==="pickup"?`<div class="card"><h2>Pick up from here</h2><p style="margin:.2rem 0">You opened this phase without finishing the earlier ones. Type only the facts it needs. Nothing is made up for you.</p></div>`
+   :`<div class="card"><h2>Your practice company</h2><p style="margin:.2rem 0"><b>${esc(c.en)}</b> is registered. File its first update with the OCR. The entries you made in earlier phases are used for every check.</p>
+   <table class="sumbox"><tr><td>Registered</td><td>${regStr()}, clock day ${S.day} (today ${esc(fmt(simToday()))})</td></tr><tr><td>Capital</td><td>Issued ${inr(c.issued)}, paid-up ${inr(c.paid)}, face value ${inr(c.rate)}</td></tr></table>
+   <table class="sumbox"><tr><th>Shareholder</th><th>Shares</th><th>Share nos.</th></tr>${sh}</table></div>`;
+  $("#coach").innerHTML=`${sum}
+   <div class="card task"><h2>Your task now</h2><p style="margin:.2rem 0">${esc((TASK[key]||TASK.dash)())}</p><button type="button" class="hintbtn" data-act="hint">Show a hint</button><div class="small" style="margin-top:.4rem">${S.hintShown?esc(S.hintShown):""}</div></div>
+   ${clock}${ocr}${fb?`<div class="card"><h2>Prompts</h2>${fb}</div>`:""}<div class="card"><h2>Progress</h2><ul class="steps">${steps}</ul></div>`;
+}
+
+/* ============ RENDER ============ */
+function render(){const fn={pickup:scrPickup,dash:scrDash,pr:scrPR,app:scrApp,iu:scrIU,sa:scrSA,done:scrDone}[S.screen]||scrDash;$("#portal").innerHTML=fn();renderLayer();renderCoach();}
+function go(s){S.screen=s;S.errs={};S.hintShown="";OV=null;render();window.scrollTo(0,0);}
+function fail(title,explain,law){bad(title,explain,law);render();return false;}
+function dateOK(d,key){if(d<iso(S.reg)||d>iso(simToday())){S.errs[key]="Date must be between registration and today";return false;}return true;}
+function fyOK(v){const m=/^(\d{4})\/(\d{2})$/.exec(v);if(!m)return false;const a=+m[1],b=+m[2];return a>=2070&&a<=2120&&b===(a+1)%100;}
+const NAME_RE=/^[A-Za-z\u00C0-\u024F\u0900-\u0965\u0970-\u097F][A-Za-z\u00C0-\u024F\u0900-\u0965\u0970-\u097F.'\u2019\- ]*$/; /* Latin or Devanagari letters, dot, apostrophe, hyphen, space (no digits) */
+function isPerson(name){const n=norm(name);return S.ctx.people.some(p=>norm(p.en)===n||norm(p.ne)===n);}
+
+/* ============ VALIDATION ============ */
+function vIU(n){S.errs={};
+ if(n===1){
+  const by=F("iuBy"),d=F("iuDate"),a={name:F("audName").trim(),mem:F("audMem").trim(),cop:F("audCop").trim(),pan:F("audPan").trim()};
+  if(!by)S.errs.iuBy="Choose who made the decision";
+  if(!d)S.errs.iuDate="Required";
+  const keys={name:"audName",mem:"audMem",cop:"audCop",pan:"audPan"};let aMiss=false;
+  Object.keys(keys).forEach(k=>{if(!a[k]){S.errs[keys[k]]="Required";aMiss=true;}});
+  if(!by||!d||aMiss)return fail("Decision or auditor details are incomplete.","Say who made the decision and on what date. Fill all four auditor fields. You tick the auditor obligation on the next page and cannot untick it, so the portal needs the auditor's full details now.");
+  if(solo()&&by!==WRIT){S.errs.iuBy="A one-person company has no board";return fail("A one-person company has no board.","Your company has one shareholder, so there is no board or general meeting. The first decisions are the sole shareholder's written decision. Choose Written agreement.");}
+  if(!solo()&&by!==BOARD){S.errs.iuBy="Choose the board";return fail("Wrong decision body.","The first decisions of a new company, such as appointing the auditor, are taken by the board at its first meeting. A general meeting or a written agreement is not the right body when the company has more than one shareholder.");}
+  if(!dateOK(d,"iuDate"))return fail("Decision date is not possible.","A decision cannot be dated before the company existed ("+regStr()+"), or after today in the simulated clock ("+fmt(simToday())+").");
+  if(!NAME_RE.test(a.name)||a.name.length<3){S.errs.audName="Enter the auditor's full name";return fail("The auditor's name looks wrong.","Type the auditor's full name in letters. It must be a real person, for example the name on the membership card.");}
+  if(isPerson(a.name)){S.errs.audName="The auditor cannot be your own shareholder or director";return fail("The auditor is also one of your shareholders.","An auditor checks the company's accounts on behalf of the owners, so the person must be independent. You listed the same name as a shareholder in Phase 2. Pick someone else.","Companies Act, 2063, section 112 on who cannot be an auditor (CHECK the current text).");}
+  if(!/^[A-Za-z0-9][A-Za-z0-9\-\/ ]{1,}$/.test(a.mem)){S.errs.audMem="Check the membership number";return fail("The membership number looks wrong.","Use letters, numbers, dash or slash only, for example the number on the institute's membership card.");}
+  if(!/^[A-Za-z0-9][A-Za-z0-9\-\/ ]{1,}$/.test(a.cop)){S.errs.audCop="Check the COP number";return fail("The COP number looks wrong.","Use letters, numbers, dash or slash only. COP is the certificate of practice number.");}
+  if(!/^\d{9}$/.test(a.pan)){S.errs.audPan="PAN must be exactly 9 digits";return fail("The auditor's PAN is not valid.","A Nepali PAN has exactly 9 digits. Check for spaces, letters or a missing digit.");}
+  const fy=F("fiscalYear").trim();
+  if(fy&&!fyOK(fy)){S.errs.fiscalYear="Use the form 2082/83";return fail("The fiscal year is not in the right form.","Write the Nepali fiscal year as four digits, a slash, then the last two digits of the next year, for example 2082/83.");}
+  const sn=F("secName").trim(),sd=F("secDate");
+  if(sn||sd){
+   if(!sn||!sd){if(!sn)S.errs.secName="Required with a date";if(!sd)S.errs.secDate="Required with a name";return fail("Company secretary details are incomplete.","If you add a company secretary, give both the name and the appointment date.");}
+   if(!NAME_RE.test(sn)||sn.length<3){S.errs.secName="Enter the full name";return fail("The secretary's name looks wrong.","Type the secretary's full name in letters.");}
+   if(!dateOK(sd,"secDate"))return fail("Secretary appointment date is not possible.","The appointment cannot be before the company existed ("+regStr()+"), or after today in the simulated clock ("+fmt(simToday())+").");}
+ }
+ if(n===2){const miss=OBS.filter(o=>!S.iu.ob[o.id]);if(miss.length)return fail("An obligation was unticked: "+miss[0].t,"These are start-up duties that arise automatically on registration. You cannot opt out of them.");
+  const late=lateList();if(late.length)info("You are filing late.","The fine period has been reached for: "+late.map(l=>l.t).join("; ")+". Fines start after the no-fine period, counted from the registration date. The amount is set by the Act and is not modelled here.");}
+ if(n===3){if(!S.iu.ups.bm)return fail("The board decision is missing.","The decision minute is the one required document. It is the proof of what the board (or the sole shareholder) resolved. Generate it above, add it to My files and attach it.");}
+ return true;}
+function vSA(n){S.errs={};const c=S.ctx;
+ if(n===1){
+  if(S.sa.rows.some(r=>!r.ok))return fail("Not every shareholder is updated.","Record the payment for every shareholder in the list.");
+  const tot=allotTotal(),paid=S.sa.rows.reduce((a,r)=>a+r.paid,0);
+  if(tot*c.rate>c.issued)return fail("Allotted shares are more than the issued capital.",`You allotted ${tot} shares at ${inr(c.rate)}, which is ${inr(tot*c.rate)}. The company's issued capital is ${inr(c.issued)}. A company cannot allot more than it has issued. The subscribed shares come from your Phase 2 entries, so correct them there.`);
+  if(paid!==c.paid)return fail("Total paid does not match paid-up capital.",`The company's paid-up capital is ${inr(c.paid)}. The shareholders' payments add up to ${inr(paid)}. They must be the same figure.`);
+  if(tot*c.rate<c.issued)info("Part of the issued capital is not allotted.",`Issued capital is ${inr(c.issued)} but the allotted shares come to ${inr(tot*c.rate)}. That is allowed here, but check you meant to leave some shares unallotted.`);}
+ if(n===2){if(c.people.some(p=>!S.sa.rng[p.nid]))return fail("Share numbers are missing.","Give each shareholder a range of share numbers.");
+  const tot=allotTotal(),rs=c.people.map(p=>S.sa.rng[p.nid]).sort((a,b)=>a.from-b.from);let next=1,okc=true;rs.forEach(g=>{if(g.from!==next)okc=false;next=g.to+1;});
+  if(!okc||next-1!==tot)return fail("The share numbers do not run continuously.",`The ranges must start at 1, follow on from each other with no gaps, and end at ${tot}.`);}
+ if(n===3){
+  const dirs=c.people.filter(p=>S.sa.dirs[p.nid]);
+  if(!dirs.length){S.errs.dirs="Tick at least one director";return fail("No director is selected.","A company needs at least one director. Tick the people who sit on the board.");}
+  if(c.bodCount>0&&dirs.length!==c.bodCount){S.errs.dirs="Board size in Phase 2 was "+c.bodCount;return fail("Directors do not match your board size.",`In Phase 2 you set the board at ${c.bodCount}. You have ticked ${dirs.length}. Fix the ticks, or go back to Phase 2 if the board size was a mistake.`);}
+  let termBad=false;const bt=OCRDocs.model().boardTerm;
+  c.people.forEach((p,i)=>{if(!S.sa.dirs[p.nid])return;const t=num(F("dterm_"+i));if(!(Number.isInteger(t)&&t>=1&&t<=MAX_TERM)){S.errs["dterm_"+i]="Whole years, 1 to "+MAX_TERM;termBad=true;}});
+  if(termBad)return fail("A director's term is not valid.",`Type the term in whole years, from 1 to ${MAX_TERM}. A longer term is not allowed.`,"CHECK: the Act caps a director's term at four years.");
+  if(bt&&c.people.some((p,i)=>S.sa.dirs[p.nid]&&num(F("dterm_"+i))!==Number(bt))){c.people.forEach((p,i)=>{if(S.sa.dirs[p.nid]&&num(F("dterm_"+i))!==Number(bt))S.errs["dterm_"+i]="Your Articles say "+bt+" years";});return fail("The term does not match your Articles.",`In the Document Studio you set the board term at ${bt} years. The register of directors should show the same term.`);}
+  if(!S.sa.dirOK)return fail("Directors not confirmed.","Tick the confirmation after checking the directors' details.");
+  const by=F("saBy"),d=F("saDate");if(!by||!d){S.errs.saBy=by?"":"Choose one";S.errs.saDate=d?"":"Required";return fail("Decision details are incomplete.","Say who decided the share allotment and on what date.");}
+  if(solo()&&by!==WRIT){S.errs.saBy="A one-person company has no board";return fail("A one-person company has no board.","Your company has one shareholder. The sole shareholder allots the shares by written decision. Choose Written agreement.");}
+  if(!solo()&&by!==BOARD){S.errs.saBy="Choose the board";return fail("Wrong decision body.","The board allots the shares. A general meeting or a written agreement is not the right body when the company has more than one shareholder.");}
+  if(!dateOK(d,"saDate"))return fail("Decision date is not possible.","A decision cannot be dated before the company existed ("+regStr()+"), or after today in the simulated clock ("+fmt(simToday())+").");}
+ if(n===4){if(!(S.sa.gen.reg&&S.sa.gen.dir))return fail("You have not previewed both registers.","Preview the register of shareholders and the register of directors and check them.");if(!S.sa.ups.sad)return fail("The share allotment decision is missing.","Generate the share allotment decision, add it to My files and attach it. It is the board's decision on the allotment.");}
+ return true;}
+
+/* ============ STORE WRITES ============ */
+function allotmentsOut(){return S.ctx.people.map(p=>{const r=S.sa.rows.find(x=>x.nid===p.nid),g=S.sa.rng[p.nid];return{nid:p.nid,name:pn(p),shares:r&&r.ok?r.alloc:p.shares,fromNo:g?g.from:null,toNo:g?g.to:null,paid:r&&r.ok?r.paid:null,unpaid:r&&r.ok?r.unpaid:null,forfeited:r&&r.ok?r.forf:0};});}
+function directorsOut(){return S.ctx.people.map((p,i)=>S.sa.dirs[p.nid]?{nid:p.nid,name:pn(p),term:num(F("dterm_"+i)),independent:F("dind_"+i)||""}:null).filter(Boolean);}
+function saveP3(w,n){
+  if(w==="iu"&&n===1)OCR.patch("p3",{auditor:F("audName").trim(),auditorDetails:{name:F("audName").trim(),mem:F("audMem").trim(),cop:F("audCop").trim(),pan:F("audPan").trim()},decisionDate:F("iuDate"),decisionBy:F("iuBy"),fiscalYear:F("fiscalYear").trim(),secretary:{name:F("secName").trim(),date:F("secDate")}});
+  if(w==="sa"&&(n===1||n===2))OCR.patch("p3",{allotments:allotmentsOut()});
+  if(w==="sa"&&n===3)OCR.patch("p3",{directors:directorsOut(),shareDecisionDate:F("saDate"),shareDecisionBy:F("saBy")});
+  if(w==="sa"&&n===4)OCR.patch("p3",{registers:[{kind:"shareholders",title:"Register of shareholders",previewed:true},{kind:"directors",title:"Register of directors",previewed:true}].concat((OCR.get().files||[]).filter(f=>f.kind==="sec51"&&f.source==="generated").map(f=>({kind:"sec51",title:f.name,previewed:true})))});}
+
+/* ============ ACTIONS ============ */
+function fileCheck(w,slotId,f){
+  const slots=w==="iu"?IU_SLOTS:SA_SLOTS,s=slots.find(x=>x.id===slotId);
+  if(!(s.ok.indexOf("*")>=0||s.ok.indexOf(f.kind)>=0)){
+    let extra="";
+    if(f.kind==="board"&&slotId==="bm")extra=" The annual accounts minute approves the accounts and calls the AGM. The first meeting minute records who was appointed auditor.";
+    return{t:"Wrong document for this slot: "+f.name,m:`"${f.name}" is filed as: ${kindLabel(f.kind)}. The slot "${s.t}" needs: ${s.ok.map(kindLabel).join(" or ")}.`+extra};}
+  if(f.kind==="cit"&&f.ownerNid&&!S.ctx.people.some(p=>p.nid===f.ownerNid))return{t:"That citizenship copy does not belong to a shareholder of this company: "+f.name,m:"Attach only the citizenship copies of the people named in your own registration."};
+  if(f.source==="generated"&&(LOCAL_KINDS[f.kind]||(OCRDocs.KINDS[f.kind]))){
+    const d=getDoc(f.kind);
+    if(d.missing.length)return{t:"The document still has empty fields: "+f.name,m:"These fields are empty ("+d.missing.join(" | ")+"). The OCR would send it back. Complete them in the Document Studio (or in your earlier entries), then add the document to My files again."};
+    OCR.addFile({id:f.id,name:f.name,complete:true,missing:[]});}
+  return null;}
+const A={
+  hint(){S.hintShown=(HINT[hintKey()]||HINT.dash)();renderCoach();},
+  closeOv(){OV=null;render();},
+  ovbg(el,ev){if(ev.target===el){OV=null;render();}},
+  notes(){S.notes.forEach(n=>n.read=true);OV={type:"notes"};render();},
+  back2dash(){go("dash");},
+  openPR(){prog(1);go("pr");},
+  tab(el){S.tab=el.dataset.t;render();},
+  startApp(){S.app="draft";prog(2);toast("Application created successfully !!");go("app");},
+  openApp(){go("app");},
+  openEvt(el){go(el.dataset.k);},
+  delEvt(el){bad("Do not delete the events.","Both the Initial Update and the Share Allotment must be filed. Open the event and complete it instead.");},
+  iuBy(el){S.F.iuBy=el.dataset.v;render();},
+  saBy(el){S.F.saBy=el.dataset.v;render();},
+  prev(el){const w=el.dataset.w;S[w].step=Math.max(1,S[w].step-1);S.errs={};render();},
+  next(el){const w=el.dataset.w,n=S[w].step,last=(w==="iu"&&n===3)||(w==="sa"&&n===4);
+   if(!(w==="iu"?vIU(n):vSA(n)))return;
+   saveP3(w,n);
+   if(last){S[w].done=true;S[w].step=1;toast("Event saved successfully !!");const both=S.iu.done&&S.sa.done;if(w==="iu")prog(5);else prog(8);if(both)prog(8);go("app");return;}
+   S[w].step=n+1;
+   if(w==="iu"){prog(2+n);} else {prog(5+n>7?7:5+n);}
+   render();window.scrollTo(0,0);},
+  shEdit(el){const i=+el.dataset.i,r=S.sa.rows[i];["shAlloc","shForf","shPaid","shUnpaid","shReason"].forEach(k=>delete S.F[k]);if(r.ok){S.F.shAlloc=String(r.alloc);S.F.shForf=String(r.forf);S.F.shPaid=String(r.paid);S.F.shUnpaid=String(r.unpaid);S.F.shReason=r.reason;}S.errs={};OV={type:"shEdit",i};render();},
+  shSave(){const i=OV.i,r=S.sa.rows[i],p=S.ctx.people.find(x=>x.nid===r.nid),c=S.ctx;
+   const al=num(F("shAlloc")),f=F("shForf").trim()===""?0:num(F("shForf")),pd=num(F("shPaid")),up=num(F("shUnpaid"));S.errs={};
+   if(isNaN(al)||isNaN(pd)||isNaN(up)||isNaN(f)){S.errs.shAlloc=isNaN(al)?"Required":"";S.errs.shPaid=isNaN(pd)?"Required":"";S.errs.shUnpaid=isNaN(up)?"Required":"";bad("Amounts are missing or are not numbers.","Enter the shares allotted and the paid and unpaid amounts as plain numbers.");renderLayer();return;}
+   if(!Number.isInteger(al)||al<=0||!Number.isInteger(f)||f<0||pd<0||up<0){
+    if(!Number.isInteger(al)||al<=0)S.errs.shAlloc="Whole shares above zero";
+    if(!Number.isInteger(f)||f<0)S.errs.shForf="Whole shares, zero or more";
+    if(pd<0)S.errs.shPaid="Cannot be negative";
+    if(up<0)S.errs.shUnpaid="Cannot be negative";
+    bad("The figures are not valid.","Shares are whole numbers above zero. Forfeited shares, paid and unpaid cannot be negative.");renderLayer();return;}
+   if(f>al){S.errs.shForf="More than allotted";bad("Forfeited shares are more than the shares allotted.","You cannot forfeit more shares than the shareholder holds.");renderLayer();return;}
+   if(al!==p.shares){S.errs.shAlloc="Subscribed "+p.shares;bad("Shares allotted do not match what was subscribed.",`${pn(p)} subscribed for ${p.shares} shares in the registration. The first allotment gives each subscriber the shares they subscribed for.`);renderLayer();return;}
+   const total=al*c.rate;
+   if(pd+up!==total){S.errs.shUnpaid="Paid plus unpaid must equal "+inr(total);bad("Paid plus unpaid does not equal the share value.",`${al} shares at ${inr(c.rate)} is ${inr(total)}. What was paid plus what is unpaid must add up to that.`);renderLayer();return;}
+   if(f>0&&!F("shReason").trim()){S.errs.shReason="A reason is needed";bad("Forfeiture needs a reason.","If shares are forfeited the portal asks why.");renderLayer();return;}
+   if(f>0&&up===0){S.errs.shForf="Nothing is unpaid";bad("Shares can only be forfeited for unpaid money.","This shareholder owes nothing, so there is no unpaid call to forfeit shares for. Set forfeited shares to 0 or correct the unpaid amount.");renderLayer();return;}
+   if(f>0)info("Forfeiture is a serious step.","Shares are forfeited only after a call on the unpaid amount was made and not met. Make sure that is what happened in your practice case.");
+   Object.assign(r,{alloc:al,paid:pd,unpaid:up,forf:f,reason:F("shReason"),ok:true});OV=null;toast("Shareholder updated successfully !!");render();},
+  rngEdit(el){const i=+el.dataset.i,p=S.ctx.people.find(x=>x.nid===S.sa.rows[i].nid),g=S.sa.rng[p.nid];delete S.F.rgFrom;delete S.F.rgTo;if(g){S.F.rgFrom=String(g.from);S.F.rgTo=String(g.to);}S.errs={};OV={type:"rng",i};render();},
+  rngSave(){const i=OV.i,r=S.sa.rows[i],p=S.ctx.people.find(x=>x.nid===r.nid),a=num(F("rgFrom")),b=num(F("rgTo"));S.errs={};const tot=allotTotal();
+   if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b>tot||b<a){S.errs.rgTo="Enter a valid range between 1 and "+tot;bad("The share number range is not valid.",`Share numbers run from 1 to ${tot}, the total allotted. The start must not be after the end.`);renderLayer();return;}
+   if(b-a+1!==r.alloc){S.errs.rgTo=`The range must hold ${r.alloc} shares`;bad("The range does not match the shares held.",`${pn(p)} holds ${r.alloc} shares, so the range must contain exactly ${r.alloc} numbers.`);renderLayer();return;}
+   const clash=S.ctx.people.find(q=>q!==p&&S.sa.rng[q.nid]&&!(b<S.sa.rng[q.nid].from||a>S.sa.rng[q.nid].to));
+   if(clash){S.errs.rgFrom="Overlaps "+pn(clash);bad("Share numbers overlap.",`Your range overlaps ${pn(clash)}'s. Each share number belongs to one shareholder only.`);renderLayer();return;}
+   S.sa.rng[p.nid]={from:a,to:b};OV=null;toast("Share numbers saved successfully !!");render();},
+  upSlot(el){OV={type:"file",slot:el.dataset.s,w:el.dataset.w};renderLayer();},
+  upClear(el){delete S[el.dataset.w].ups[el.dataset.s];render();},
+  fileDel(el){OCR.removeFile(el.dataset.id);renderLayer();},
+  filePick(el){const f=(OCR.get().files||[]).find(x=>x.id===el.dataset.id);if(!f)return;const {slot,w}=OV;const m=fileCheck(w,slot,f);OV=null;
+   if(m){bad(m.t,m.m);render();return;}
+   S[w].ups[slot]=f.name;toast("Document uploaded successfully !!");render();},
+  pfAdd(){const k=F("pfKind");
+   if(!k){bad("Choose what the file is.","Pick a document type first. The portal checks the type against the slot.");renderLayer();return;}
+   const nm=F("pfName");
+   if(nm&&!/\.pdf$/i.test(nm)){bad("The portal takes PDF files only.","The file you picked is not a PDF. Convert it to PDF (up to 5 MB) and try again.");renderLayer();return;}
+   const o={name:nm||(kindLabel(k).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")+".pdf"),kind:k,source:"practice"};
+   if(k==="cit"&&F("pfOwner"))o.ownerNid=F("pfOwner");
+   OCR.addFile(o);["pfKind","pfName","pfOwner"].forEach(x=>delete S.F[x]);toast("Added to My files.");renderLayer();},
+  docOpen(el){OV={type:"doc",k:el.dataset.k};renderLayer();},
+  docDl(el){dlDoc(el.dataset.k,el.dataset.f);},
+  docAdd(el){const f=addDoc(el.dataset.k);render();toast("Added to My files: "+f.name);},
+  genPrev(el){const k=el.dataset.k;S.sa.gen[k]=1;OV={type:"gen",k,title:k==="reg"?"Register of shareholders":"Register of directors"};render();},
+  genDl(el){const k=el.dataset.k;S.sa.gen[k.replace(/^s/,"")]=1;const txt=genHtml(k).replace(/<[^>]+>/g," ").replace(/\s+/g," ");try{const b=new Blob([txt],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=k+"_practice_copy.txt";document.body.appendChild(a);a.click();a.remove();}catch(e){}toast("Document downloaded.");render();},
+  submitApp(){if(!S.iu.done||!S.sa.done)return void fail("Not every event is complete.","Complete the Initial Update and the Share Allotment before you submit the application.");
+   /* the simulated clock can be moved back after an event was saved: a saved date must not be after "today" */
+   const t=iso(simToday()),lateIU=[F("iuDate"),F("secDate")].some(d=>d&&d>t),lateSA=!!F("saDate")&&F("saDate")>t;
+   if(lateIU||lateSA){if(lateIU)S.iu.done=false;if(lateSA)S.sa.done=false;return void fail("A decision date is after today on the simulated clock.","The clock is now at "+fmt(simToday())+", but a saved date is later than that. A decision cannot be dated in the future. Open the event marked incomplete and correct the date, or move the clock forward.");}
+   OV={type:"subConf"};render();},
+  subOk(){OV=null;S.app="submitted";prog(9);OCR.patch("p3",{filedDay:S.day,lateItems:lateList().map(l=>l.t)});toast("Post-registration application submitted successfully !!");go("app");},
+  ocrAct(){S.app="approved";S.events={iu:"VERIFIED",sa:"VERIFIED"};prog(10);
+   S.notes.push({t:"Your payment application was approved.",b:"No fee was due for this application.",read:false},{t:"Your post-registration application was approved.",b:"The initial update is recorded.",read:false},{t:"Your share allotment application was approved.",b:"This event can change during the life of the company. Please inform the OCR whenever your share transfer changes.",read:false},{t:"Your initial update application was approved.",b:"Your company details are now on record.",read:false});
+   const late=lateList();
+   if(late.length)bad("The application was filed late.",late.map(l=>l.t).join("; ")+". Fines start after the no-fine period. Try the Day 3 clock to see an on-time filing.");
+   else good("Approved with no fine.","You filed within every no-fine period, so the total fine was Rs 0.","");
+   go("dash");},
+  signedDocs(){OV={type:"docs"};prog(11);render();},
+  docView(el){OV={type:"view",k:el.dataset.k};render();},
+  docsBack(){OV={type:"docs"};render();},
+  toPhase4(){prog(12);OCR.patch("p3",{completedISO:new Date().toISOString()});OCR.markDone(3);go("done");},
+  restart(){OCR.resetFrom(3);S=fresh();OV=null;render();window.scrollTo(0,0);},
+  pkAdd(){S.pk.rows.push({nid:"",en:"",ne:"",shares:"",dir:false});render();},
+  pkDel(el){if(S.pk.rows.length>1){S.pk.rows.splice(+el.dataset.i,1);render();}},
+  pkSave(){
+   const e={};S.errs=e;
+   const en=F("pkEn").trim(),ne=F("pkNe").trim(),rn=F("pkRegNo").trim(),rd=F("pkRegDate"),rate=num(F("pkRate")),iss=num(F("pkIssued")),pd=num(F("pkPaid")),au=F("pkAuth").trim()===""?null:num(F("pkAuth"));
+   if(!en)e.pkEn="Required";if(!ne)e.pkNe="Required";if(!rn)e.pkRegNo="Required";
+   if(!parseISO(rd))e.pkRegDate="Required";else if(rd>iso(new Date()))e.pkRegDate="A company cannot be registered in the future";
+   if(!(rate>0))e.pkRate="Enter a number above zero";
+   if(!(iss>0))e.pkIssued="Enter a number above zero";
+   if(isNaN(pd)||pd<0)e.pkPaid="Enter a number, zero or more";
+   if(rate>0&&iss>0&&iss%rate!==0)e.pkIssued="Must be a whole number of shares at the face value";
+   if(iss>0&&pd>iss)e.pkPaid="Paid-up capital cannot be more than issued capital";
+   if(au!==null&&(isNaN(au)||au<iss))e.pkAuth="Authorised capital cannot be less than issued capital";
+   let rowsErr="";const seen={};let sh=0,dc=0;
+   S.pk.rows.forEach((r,i)=>{const s=num(r.shares);
+     if(!(r.en.trim()||r.ne.trim())||!r.nid.trim()||!(Number.isInteger(s)&&s>0))rowsErr=rowsErr||"Row "+(i+1)+": give a name, an ID number and shares (whole number above zero).";
+     if(seen[r.nid.trim()])rowsErr=rowsErr||"Row "+(i+1)+": that ID number is used twice.";seen[r.nid.trim()]=1;
+     if(s>0)sh+=s;if(r.dir)dc++;});
+   if(!rowsErr&&rate>0&&iss>0&&sh*rate>iss)rowsErr="The shares add up to more than the issued capital allows ("+(iss/rate)+" shares).";
+   if(!rowsErr&&rate>0&&pd>sh*rate)rowsErr="Paid-up capital ("+inr(pd)+") is more than the shares listed are worth ("+inr(sh*rate)+"). Add the missing shares or lower the paid-up capital.";
+   if(!rowsErr&&dc<1)rowsErr="Tick at least one director.";
+   if(rowsErr)e.pkRows=rowsErr;
+   if(Object.keys(e).length)return void fail("Some facts are missing or wrong.","Fix the fields marked in red. The same rules apply as in the registration: whole shares, paid-up not above issued, shares not above issued capital.");
+   const old=OCR.get(),op=(old.p2&&old.p2.people)||[],oc=(old.p2&&old.p2.capital)||{};
+   const capital=Object.assign({},oc,{issued:iss,paid:pd,rate:rate});if(au!==null)capital.auth=au;
+   /* keep the other Phase 2 details of a person by matching the ID number, not the row position (rows can be removed) */
+   const people=S.pk.rows.map(r=>Object.assign({},op.find(x=>String(x.nid||"").trim()===r.nid.trim())||{},{nid:r.nid.trim(),en:r.en.trim(),ne:r.ne.trim(),shares:num(r.shares),isDirector:!!r.dir}));
+   OCR.patch("p1",{companyNameEn:en,companyNameNe:ne});
+   const p2={regNo:rn,regDateISO:rd,capital,people};
+   if(!(old.p2&&Number(old.p2.bodCount)>0)||Number(old.p2.bodCount)>people.length)p2.bodCount=dc; /* an old board size that the listed people cannot fill would block the directors step */
+   if(!(old.p2&&old.p2.regDate))p2.regDate=rd;
+   OCR.patch("p2",p2);
+   const day=S.day,keepP=S.prompts;S=fresh();S.prompts=keepP;S.day=day;OV=null;toast("Saved. Now file the first update.");render();window.scrollTo(0,0);}
+};
+document.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;if(a==="ovbg"&&ev.target!==el)return;if(A[a])A[a](el,ev);});
+document.addEventListener("input",ev=>{const t=ev.target;
+ if(t.dataset.pk){const p=t.dataset.pk.split("."),r=S.pk.rows[+p[0]];if(r)r[p[1]]=t.value;return;}
+ if(t.dataset.f)S.F[t.dataset.f]=t.value;});
+document.addEventListener("change",ev=>{const t=ev.target;
+ if(t.dataset.pkdir){const r=S.pk.rows[+t.dataset.pkdir];if(r)r.dir=t.checked;return;}
+ if(t.dataset.pf){const nm=t.files&&t.files[0]?t.files[0].name:"";S.F.pfName=nm;const sp=document.getElementById("pfShown");if(sp)sp.textContent=nm?"Chosen: "+nm:"";return;}
+ if(t.dataset.ob){S.iu.ob[t.dataset.ob]=t.checked?1:0;render();return;}
+ if(t.dataset.dir){S.sa.dirs[t.dataset.dir]=t.checked;render();return;}
+ if(t.dataset.dirok){S.sa.dirOK=t.checked;return;}
+ if(t.dataset.day){S.day=+t.value;render();return;}
+ if(t.dataset.f)S.F[t.dataset.f]=t.value;});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&OV){OV=null;render();}});
+$("#resetBtn").addEventListener("click",()=>{if(confirm("Restart Phase 3? Your Phase 3 and Phase 4 entries will be cleared."))A.restart();});
+let fs=18;$("#fsUp").addEventListener("click",()=>{fs=Math.min(26,fs+2);document.documentElement.style.setProperty("--fs",fs+"px");});
+$("#fsDown").addEventListener("click",()=>{fs=Math.max(14,fs-2);document.documentElement.style.setProperty("--fs",fs+"px");});
+S=fresh();render();
+</script>
+</body>
+</html>

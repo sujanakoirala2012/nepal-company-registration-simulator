@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Company Registration Simulator: Phase 4</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#4a4a4a;--line:#cfd6e0;--bg:#fff;--soft:#f3f5f9;--navy:#12306a;--blue:#1d4ea8;--green:#1b7a3d;--red:#b3261e;--amber:#fff4d6;--amberline:#e0b84a;--fs:18px}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.banner{background:var(--amber);border-bottom:1px solid var(--amberline);padding:.4rem 1rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.banner b{color:#6b4a00}.banner .tools{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.banner button,.banner a.tb{border:1px solid #b08a1f;background:#fff;border-radius:6px;padding:.15rem .6rem;font-size:.8rem;color:var(--ink);text-decoration:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 22rem;min-height:calc(100vh - 2.4rem)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.portal{border-right:1px solid var(--line);min-width:0}
+.coach{background:var(--soft);padding:1rem;overflow:auto;max-height:calc(100vh - 2.4rem);position:sticky;top:0}
+@media(max-width:1000px){.coach{position:static;max-height:none;border-top:1px solid var(--line)}}
+.coach h2{font-size:1rem;margin:.2rem 0 .4rem;color:var(--navy)}
+.coach .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin-bottom:.8rem;font-size:.9rem}
+.coach .task{border-left:4px solid var(--blue)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:.5rem;align-items:flex-start;padding:.12rem 0;font-size:.82rem;color:var(--muted)}
+.steps li .dot{flex:0 0 1.05rem;height:1.05rem;border-radius:50%;border:2px solid var(--line);margin-top:.15rem;background:#fff}
+.steps li.done{color:var(--ink)}.steps li.done .dot{background:var(--green);border-color:var(--green)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now .dot{border-color:var(--blue);background:#dbe7ff}
+.fb{border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.88rem}
+.fb.bad{background:#fdeceb;border:1px solid #efb5b1}.fb.good{background:#e8f5ec;border:1px solid #a9d6b7}.fb.info{background:#e9f0fd;border:1px solid #b6caf0}
+.fb b{display:block;margin-bottom:.1rem}.law{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.hintbtn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:6px;padding:.25rem .7rem}
+.kv td,.kv th{font-size:.8rem;padding:.15rem .3rem;border:0;text-align:left;vertical-align:top;background:none}
+.ptop{background:var(--navy);color:#fff;display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem;flex-wrap:wrap}
+.ptop .logo{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.ptop .nav{display:flex;gap:1.2rem;margin-left:1.5rem;font-size:.85rem}
+.ptop .nav button{border:0;padding:0;opacity:.9;background:transparent;color:#fff}
+.ptop .right{margin-left:auto;display:flex;gap:.8rem;align-items:center;font-size:.85rem}
+.ptop button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:.15rem .6rem}
+.crest{width:2rem;height:2rem}
+.pbody{padding:1.2rem 1.6rem 3rem;max-width:62rem;margin:0 auto}
+h1.pt{font-size:1.15rem;margin:.2rem 0 .8rem;color:var(--navy)}
+h3.sec{font-size:1rem;margin:.2rem 0 .5rem;color:var(--navy)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;background:#fff;margin-bottom:1rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.6rem 0 .2rem}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:.5rem .6rem;border:1px solid #aab4c3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db9ee;border-color:var(--blue)}
+.err{color:var(--red);font-size:.8rem;min-height:.9rem}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:.45rem 1.05rem;font-weight:600;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--blue)}.btn.green{background:var(--green);border-color:var(--green)}.btn.grey{background:#e6e9ef;color:#333;border-color:#c5cad4}
+.btn.sm{padding:.15rem .6rem;font-size:.8rem}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}.row>*{flex:1 1 11rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}
+.stepper{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.78rem}
+.stepper span{border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted);background:#fff}
+.stepper span.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}.stepper span.ok{background:#e8f5ec;border-color:#a9d6b7;color:#1b6a35}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+td.fn{overflow-wrap:anywhere;word-break:break-all;min-width:7rem}
+.tw{overflow-x:auto}
+th{background:var(--soft);color:var(--navy)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;border:1px solid}
+.badge.draft{background:#fff1d6;border-color:#e0a82b;color:#7a5200}.badge.sub{background:#e0ecff;border-color:#8fb0ee;color:#1d4ea8}
+.badge.ok{background:#dff3e5;border-color:#7fc596;color:#1b6a35}.badge.no{background:#fdeceb;border-color:#e8a29d;color:#9b1c14}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:.8rem}
+.tabs button{border:0;background:none;padding:.3rem .8rem;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.colgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem}
+.col{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:.7rem}
+.col h4{margin:0 0 .5rem;font-size:.8rem;color:var(--navy);letter-spacing:.03em}
+.toast{position:fixed;top:3.2rem;right:1rem;background:#fff;border:1px solid #9ad0ab;border-left:5px solid var(--green);border-radius:8px;padding:.6rem .9rem;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:80;max-width:20rem;font-size:.9rem}
+.overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:1rem}
+.modal{background:#fff;border-radius:10px;max-width:34rem;width:100%;max-height:92vh;overflow:auto;padding:1.1rem 1.3rem;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal.wide{max-width:52rem}.modal.c{text-align:center}.modal h3{margin:.2rem 0 .5rem;color:var(--navy)}
+.acts{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.9rem}.modal.c .acts{justify-content:center}
+.filelist button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:.4rem .7rem;margin:.25rem 0}
+.filelist button:hover{border-color:var(--blue);background:#f5f8ff}
+.doc{border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;background:#fffefb;font-family:"Times New Roman",serif;font-size:.9rem}
+.doc h4{text-align:center;margin:.2rem 0 .6rem}.doc .wm{text-align:center;color:var(--red);font-size:.75rem;font-family:"Segoe UI",sans-serif}
+.doc.pre{white-space:pre-wrap;font-family:"Noto Sans Devanagari","Mangal","Times New Roman",serif;line-height:1.7}
+.ph{background:#fff1d6;border-bottom:1px dashed #b08a1f;padding:0 .1rem}
+.evt{border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;background:#fff}
+.small{font-size:.8rem;color:var(--muted)}.red{color:var(--red)}
+.welcome{text-align:center;padding:.6rem 0}.welcome h1{font-size:1.5rem;margin:.3rem 0;color:var(--navy)}
+.usercard{border-left:5px solid var(--blue);background:var(--soft);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+.alertbox{border:1px solid #efb5b1;background:#fdf6f5;border-radius:8px;padding:.5rem .8rem;font-size:.85rem;margin:.6rem 0}
+.alertbox.note{background:#e9f0fd;border-color:#b6caf0}
+.okbox{border:1px solid #a9d6b7;background:#e8f5ec;border-radius:8px;padding:.6rem .9rem;margin:.6rem 0;cursor:pointer}
+.empty{text-align:center;padding:1.5rem 1rem;color:var(--muted)}
+.final h2{color:var(--navy)}.final ul{padding-left:1.2rem}
+.linkrow{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+@media print{.coach,.banner{display:none}.layout{display:block}}
+</style>
+<script src="ocr_core.js"></script>
+<script src="docgen.js"></script>
+</head>
+<body>
+<div class="banner" role="note">
+  <span><b>Practice simulation, Phase 4.</b> Not the real OCR portal. Type made-up practice details. Nothing leaves your browser.</span>
+  <span class="tools"><a class="tb" href="OCR_Simulation_Start_Here.html">Home</a><a class="tb" href="generator.html" target="_blank" rel="noopener">Document Studio</a><span>Text:</span><button id="fsDown" type="button" aria-label="Smaller text">A-</button><button id="fsUp" type="button" aria-label="Larger text">A+</button><button id="resetBtn" type="button">Restart</button></span>
+</div>
+<div class="layout"><main class="portal" id="portal" aria-live="polite"></main><aside class="coach" id="coach" aria-label="Coach panel"></aside></div>
+<div id="layer"></div>
+<datalist id="dlProv"><option value="Koshi"><option value="Madhesh"><option value="Bagmati"><option value="Gandaki"><option value="Lumbini"><option value="Karnali"><option value="Sudurpashchim"></datalist>
+<script>
+"use strict";
+/* ============ CONFIG (CHECK = read from a low-resolution video, not confirmed against the live portal) ============ */
+const CFG={
+  officeDays:90,   /* s.184: three months from incorporation, modelled as 90 days (CHECK) */
+  maxDay:365,      /* upper end of the filing-day control */
+  decisionBy:["Committee (board) meeting","Annual general meeting","Special general meeting","Written agreement"],
+  decisionNe:{"Committee (board) meeting":"सञ्चालक समितिको बैठक","Annual general meeting":"वार्षिक साधारण सभा","Special general meeting":"विशेष साधारण सभा","Written agreement":"लिखित सहमति"},
+  /* six sections listed in the video; only the office address one is mandatory in this update.
+     Section numbers shown only where they were legible in the video: 92(3), 107(2), 184, 111 */
+  secs:[
+    {id:"alloc",t:"Share allotment details",no:""},
+    {id:"s92",t:"Written information after directors take office",no:"s.92(3)"},
+    {id:"s107",t:"Directors and company secretary details, and notice of changes",no:"s.107(2)"},
+    {id:"s184",t:"Registered office address details after registration",no:"s.184",must:1},
+    {id:"s111",t:"Appointment of auditor and information on it",no:"s.111"},
+    {id:"rights",t:"Information on rights in shareholders' shares",no:""}
+  ],
+  /* simulated list of OCR offices (fictional stand-in for the portal's own data) */
+  offices:["Kathmandu (branch office)","Butwal (branch office)"],
+  banks:["Sample Bank A","Sample Bank B","Sample Bank C"],
+  provinces:["koshi","madhesh","madhes","bagmati","gandaki","lumbini","karnali","sudurpashchim","sudurpaschim"],
+  practiceTypes:[["lease","Office lease or ownership agreement"],["bm","Board or meeting decision minute"],["src","Source of investment form"],["appl","Application letter"],["aud","Auditor appointment letter"],["cit","Citizenship certificate"],["moa","MOA (practice file)"],["other","Other document"]]
+};
+/* slot 2 label was hard to read in the video (CHECK). */
+const SLOTS=[
+ {id:"addr",t:"Address information (s.184)",req:1,ok:["addr"]},
+ {id:"proof",t:"Proof of the new office (for example a lease agreement)",req:0,ok:["lease","addr"]},
+ {id:"src",t:"Source of investment form",req:0,ok:["src"]},
+ {id:"oth",t:"Other",req:0,ok:["*"]},
+ {id:"bm",t:"Board (committee) decision",req:0,ok:["bm"]},
+ {id:"appl",t:"Application (cover letter)",req:0,ok:["appl","offl"]},
+ {id:"notice",t:"Notice letter",req:0,ok:["*"]},
+ {id:"s92",t:"Details under s.92",req:0,ok:["*"]},
+ {id:"aud",t:"Auditor appointment information",req:0,ok:["aud"]},
+ {id:"appr",t:"Approval letter of a concerned body",req:0,ok:["*"]}
+];
+const KIND_LABEL={addr:"Address information (s.184), generated in this phase",offl:"Cover letter about the office change, generated in this phase",lease:"Office lease or ownership agreement",bm:"Board or meeting decision minute",src:"Source of investment form",appl:"Application letter",aud:"Auditor appointment letter",cit:"Citizenship certificate",moa:"MOA",aoa:"AOA",app:"Company registration application",wit:"Witness ID",bar:"Bar council ID",nid:"National ID card",pp:"Passport",lic:"Licence",opinion:"Opinion letter of the concerned body",tax:"Tax clearance certificate",boardfirst:"First board meeting minute (Phase 3)",audappt:"Auditor appointment letter (Phase 3)",sad:"Share allotment decision (Phase 3)",other:"Other document"};
+const PROG=["Open Post-registration activities","Start the application","Step 1: new address and decision date","Step 2: check fine and revenue","Step 3: generate and upload documents","Save the event","Submit to the right office","OCR review and approval","Fine or revenue payment","Signed documents","Finish the simulation"];
+const HINT={
+ dash:"Click Get Started or Continue on Post-registration activities.",
+ pickup:"Fill in only the boxes shown. The portal needs them to check your update.",
+ pr:"Click Start now under DRAFT.",
+ app:"Open the event first. Submit only when it shows READY.",
+ ev1:"Type the new office address. It must differ from the address given at registration. Choose who decided and enter a decision date from the registration date to your filing day.",
+ ev2:"Only the office address section is mandatory. Leave the rest unticked.",
+ ev3:"Preview the address document and add it to My files. Then upload it to the address information slot. A lease or a cover letter is optional.",
+ pay:"If the Pending tab is empty, try Submitted.",
+ payd:"Use the button to go to signed documents.",
+ docs:"Open the letter, then click Finish."
+};
+
+/* ============ STATE ============ */
+let S,OV=null;
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function fmt(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function parseISO(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const p=s.split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]);return(d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2])?d:null;}
+function today0(){const t=new Date();t.setHours(0,0,0,0);return t;}
+const str=v=>v==null?"":String(v).trim();
+function provKey(p){return str(p).toLowerCase().replace(/[^a-z]/g,"").replace(/(province|pradesh)$/,"").replace(/^madhes$/,"madhesh").replace(/^sudurpaschim$/,"sudurpashchim");}
+function provOK(p){return CFG.provinces.indexOf(provKey(p))>=0;}
+function sameWard(a,b){a=str(a);b=str(b);return a.toLowerCase()===b.toLowerCase()||(/^\d+$/.test(a)&&/^\d+$/.test(b)&&+a===+b);}
+
+/* what this phase needs from the shared store (never invented) */
+function ctx(){
+ const st=OCR.get(),p1=st.p1||{},p2=st.p2||{},a=p2.address||{};
+ const people=Array.isArray(p2.people)?p2.people:[];
+ const reg=parseISO(str(p2.regDateISO).slice(0,10));
+ const c={en:str(p1.companyNameEn),ne:str(p1.companyNameNe),regNo:str(p2.regNo),regISO:str(p2.regDateISO),reg:reg,office:str(p1.office),user:str(p1.username),typeLabel:str(p1.typeLabel),
+  old:{prov:str(a.prov),dist:str(a.dist),local:str(a.local),ward:str(a.ward),tole:str(a.tole),phone:str(a.phone)},
+  people:people,single:people.length===1,bod:Number(p2.bodCount)||0};
+ c.need={names:!c.en||!c.ne,reg:!reg,addr:!(c.old.prov&&c.old.dist&&c.old.local&&c.old.ward&&c.old.tole),office:!c.office};
+ c.ok=!(c.need.names||c.need.reg||c.need.addr||c.need.office);
+ c.defDay=reg?Math.max(0,Math.min(CFG.maxDay,Math.round((today0()-reg)/86400000))):0;
+ return c;}
+function fresh(){const c=ctx(),o=c.old;
+ return{screen:c.ok?"dash":"pickup",co:c,day:c.defDay,prog:0,app:"none",
+  F:{aProv:o.prov,aDist:o.dist,aLoc:o.local,aWard:o.ward,aStreet:o.tole,aPhone:o.phone,pfType:"lease",pfName:""},errs:{},
+  ev:{step:1,done:false,ticks:{s184:1},ups:{},gen:0,genL:0},addrFinal:null,dec:null,
+  pay:"none",ptab:"Pending",notes:[],reports:[],
+  prompts:[],feedback:[],toast:null,hintShown:""};}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=n=>S.F[n]===undefined?"":S.F[n];
+const simToday=()=>addDays(S.co.reg,S.day);
+const isLate=()=>S.day>CFG.officeDays;
+function prog(n){if(n>S.prog)S.prog=n;}
+function bad(title,explain,law){S.prompts.push({title,explain,law});S.feedback.unshift({kind:"bad",title,explain,law});renderCoach();}
+function good(title,explain,law){S.feedback.unshift({kind:"good",title,explain,law});}
+function info(title,explain,law){S.feedback.unshift({kind:"info",title,explain,law});}
+function toast(msg){S.toast={msg};renderLayer();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;renderLayer();},3200);}
+function renderLayer(){$("#layer").innerHTML=(OV?renderOverlay():"")+(S.toast?`<div class="toast" role="status">${esc(S.toast.msg)}</div>`:"");}
+function inp(n,l,o){o=o||{};const e=S.errs[n];return `<div><label for="f_${n}">${l}${o.opt?' <span class="small">(optional)</span>':""}</label><input id="f_${n}" data-f="${n}" type="${o.t||"text"}" value="${esc(F(n))}" autocomplete="off"${o.list?` list="${o.list}"`:""}${o.ph?` placeholder="${esc(o.ph)}"`:""}><div class="err">${e?esc(e):""}</div></div>`;}
+function sel(n,l,opts){const v=F(n),e=S.errs[n];return `<div><label for="f_${n}">${l}</label><select id="f_${n}" data-f="${n}"><option value="">Choose Option...</option>${opts.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select><div class="err">${e?esc(e):""}</div></div>`;}
+function chrome(min){return `<div class="ptop"><div class="logo"><svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 5v11c0 9-6 15-15 18C11 34 5 28 5 19V8z" fill="#fff" stroke="#9db9ee" stroke-width="2"/><path d="M12 24l6-9 4 6 3-4 5 7z" fill="#12306a"/></svg><span>OCR Online Portal <small style="opacity:.8">(practice simulation)</small></span></div>${min?"":`<div class="nav"><button type="button" data-act="navDash">Dashboard</button><button type="button" data-act="navPay">My payments</button><button type="button" data-act="navDocs">Signed documents</button></div><div class="right"><button type="button" data-act="notes">Notifications${S.notes.some(n=>!n.read)?" (new)":""}</button><span>${esc(S.co.user||"your practice account")}</span></div>`}</div>`;}
+function addrStr(a){return [a.tole,a.ward?("Ward "+a.ward):"",a.local,a.dist,a.prov].filter(x=>x&&String(x).trim()).join(", ")+(a.phone?". Phone "+a.phone:"");}
+function curAddr(){return{prov:F("aProv").trim(),dist:F("aDist").trim(),local:F("aLoc").trim(),ward:F("aWard").trim(),tole:F("aStreet").trim(),phone:F("aPhone").trim()};}
+function coName(){return esc(S.co.en);}
+function norm(x){return str(x).toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z]/g,"");}
+function offList(){const l=CFG.offices.slice(),o=S.co.office;if(o&&!l.some(x=>sameOffice(x,o)))l.push(o);return l;}
+function sameOffice(a,b){const x=norm(a),y=norm(b);return !!x&&!!y&&(x===y||x.indexOf(y)>=0||y.indexOf(x)>=0);}
+function kindLabel(k){return (window.OCRDocs&&OCRDocs.KINDS[k]&&OCRDocs.KINDS[k].label)||KIND_LABEL[k]||k;}
+function addrKey(){return JSON.stringify([S.addrFinal,S.dec,S.day]);}
+
+/* ============ SCREENS ============ */
+function scrPickup(){
+ const n=S.co.need;
+ return chrome(true)+`<div class="pbody"><div class="panel"><h2 style="margin-top:0;color:var(--navy)">Pick up from here</h2><p>This practice phase needs a few facts about your company from the earlier phases. They are not saved yet, so type them below. Use made-up practice details. They stay in this browser.</p>
+ ${n.names?`<h3 class="sec">Company name</h3><div class="row">${inp("pkEn","Company name in English")}${inp("pkNe","Company name in Nepali")}</div>`:""}
+ ${n.reg?`<h3 class="sec" style="margin-top:1rem">Registration</h3><div class="row">${inp("pkRegDate","Date of registration",{t:"date"})}${inp("pkRegNo","Registration number",{opt:1})}</div><p class="small">The registration date starts the three-month clock. The number is used in the cover letter.</p>`:""}
+ ${n.addr?`<h3 class="sec" style="margin-top:1rem">Registered office at registration</h3><div class="row">${inp("pkProv","Province",{list:"dlProv"})}${inp("pkDist","District")}${inp("pkLocal","Local level")}</div><div class="row">${inp("pkWard","Ward no.")}${inp("pkTole","Tole / street")}${inp("pkPhone","Phone no.",{opt:1})}</div>`:""}
+ ${n.office?`<h3 class="sec" style="margin-top:1rem">OCR office where the company is registered</h3><div class="row">${sel("pkOffice","OCR office",CFG.offices)}</div>`:""}
+ <p style="margin-top:1rem"><button class="btn" type="button" data-act="pickSave">Save and continue</button> <a class="btn sec" href="OCR_Simulation_Start_Here.html">Back to Home</a></p></div></div>`;}
+function scrDash(){
+  const c=S.co,st=S.app==="none"?"":`<span class="badge ${S.app==="draft"?"draft":S.app==="submitted"?"sub":"ok"}">${S.app.toUpperCase()}</span>`;
+  return chrome()+`<div class="pbody"><div class="welcome"><h1>Welcome to Office of the Company Registrar</h1></div>
+  <div class="usercard"><b>${esc(c.en)}</b> (${esc(c.ne)})<br><span class="small">${c.regNo?"Registration No.: "+esc(c.regNo)+" | ":""}Registered: ${fmt(c.reg)} | OCR office: ${esc(c.office)}${c.typeLabel?" | Type: "+esc(c.typeLabel):""} | Filing day you chose: day ${S.day} since registration</span></div>
+  <div class="cards"><div class="panel"><p><b>Name Reservation</b> <span class="badge ok">APPROVED</span></p><p class="small">Reserved name registered.</p></div>
+  <div class="panel"><p><b>Company Registration</b> <span class="badge ok">APPROVED</span></p><p class="small">Your company is registered.</p></div>
+  <div class="panel"><p><b>Post-registration activities</b> ${st}</p><p class="small">The three-month update is due. It records the registered office address.</p><button class="btn" type="button" data-act="openPR">${S.app==="none"?"Get Started":"Continue"}</button></div></div></div>`;}
+function scrPR(){
+  const card=(k,b)=>`<div class="evt" style="background:#fff"><p class="small">${esc(fmt(simToday()))}</p><p class="small">Application No. SIM-PR-0002</p><p><b>Initial Update</b> <span class="badge ${b}">${k.toUpperCase()}</span></p><button class="btn sec sm" type="button" data-act="openApp">Open</button></div>`;
+  const col=(t,b,body)=>`<div class="col"><h4>${t} <span class="badge sub">${body?1:0}</span></h4>${body||`<p class="small">No applications here.</p>`}</div>`;
+  const draft=S.app==="draft"?card("draft","draft"):"";
+  return chrome()+`<div class="pbody"><h1 class="pt">Registration and post-registration activities <button class="btn sec sm" type="button" data-act="navDash" style="float:right">Back</button></h1>
+  <div class="colgrid"><div class="col"><h4>DRAFT <span class="badge sub">${draft?1:0}</span></h4>${draft||""}${S.app==="none"?`<button class="btn sec" type="button" data-act="startApp">Start now</button>`:""}</div>
+  ${col("SUBMITTED","sub",S.app==="submitted"?card("submitted","sub"):"")}${col("APPROVED","ok",S.app==="approved"?card("approved","ok"):"")}${col("REJECTED","no","")}</div></div>`;}
+function scrApp(){
+  const bd=S.app==="draft"?"draft":S.app==="submitted"?"sub":"ok";
+  const evb=S.app==="draft"?(S.ev.done?'<span class="badge ok">READY</span>':'<span class="badge draft">INCOMPLETE</span>'):`<span class="badge ${S.app==="approved"?"ok":"sub"}">${S.app==="approved"?"VERIFIED":"UNVERIFIED"}</span>`;
+  const apprBox=S.app==="approved"?`<div class="okbox" data-act="toPay" role="button" tabindex="0">Your application has been successfully approved. Click here to proceed to pay the applicable fine or revenue for this event as the next step. &#8250;</div>`:"";
+  return chrome()+`<div class="pbody"><h1 class="pt">Application No. SIM-PR-0002 <span class="badge ${bd}">${S.app.toUpperCase()}</span> <span style="float:right">${S.app!=="draft"?`<button class="btn sec sm" type="button" data-act="report">Application report</button> `:""}<button class="btn sec sm" type="button" data-act="openPR">Back</button></span></h1>${apprBox}
+  <div class="cards"><div class="evt"><p><b>Initial Update</b> ${evb}</p><p class="small">The portal lists the three-month update under this name. It updates the registered office address (s.184).</p>${S.app==="draft"?`<button class="btn sec sm" type="button" data-act="openEv">${S.ev.done?"Edit":"Open"}</button> <button class="btn grey sm" type="button" data-act="delEv">Delete</button>`:""}</div></div>
+  ${S.app==="draft"?`<div class="panel" style="margin-top:1rem"><p><b>Total fine / revenue:</b> ${S.ev.done?(isLate()?'<span class="red">Fine applies (amount set by the OCR, not modelled here)</span>':"Rs. 0 fine, Rs. 0 revenue"):"-"}</p><button class="btn green" type="button" data-act="submitApp">Submit application</button></div>`:""}</div>`;}
+function stepper(arr,n){return `<div class="stepper">${arr.map((t,i)=>`<span class="${i+1===n?"on":i+1<n?"ok":""}">${i+1}. ${t}</span>`).join("")}</div>`;}
+function trayHtml(){
+  const files=OCR.get().files||[];
+  const rows=files.length?files.map(f=>{
+    const tag=f.source==="generated"?`<span class="badge sub">generated</span>`:`<span class="badge draft">practice</span>`;
+    const inc=(f.source==="generated"&&f.complete===false)?` <span class="badge no" title="${esc((f.missing||[]).join(", "))}">incomplete</span>`:"";
+    return `<tr><td class="fn">${esc(f.name)}</td><td>${esc(kindLabel(f.kind))}</td><td>${tag}${inc}</td><td><button class="btn grey sm" type="button" data-act="rmFile" data-id="${esc(f.id)}">Remove</button></td></tr>`;}).join(""):`<tr><td colspan="4" class="small">No files yet. Add a practice file below, or generate a document above.</td></tr>`;
+  return `<h3 class="sec" style="margin-top:1rem">My files</h3><p class="small">Files you have generated or added in any phase. Practice files are only a name. Nothing is read or sent.</p>
+  <div class="tw"><table><thead><tr><th>File</th><th>Type</th><th>Source</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="row" style="margin-top:.6rem;align-items:flex-end"><div><label for="f_pfType">Add a practice file: document type</label><select id="f_pfType" data-f="pfType">${CFG.practiceTypes.map(t=>`<option value="${t[0]}" ${F("pfType")===t[0]?"selected":""}>${esc(t[1])}</option>`).join("")}</select></div>
+  <div><label for="f_pfName">File name <span class="small">(optional)</span></label><input id="f_pfName" data-f="pfName" type="text" value="${esc(F("pfName"))}" placeholder="for example Office_lease.pdf" autocomplete="off"></div>
+  <div><label for="f_pfFile">Or pick a file <span class="small">(only the name is used)</span></label><input id="f_pfFile" data-pf="file" type="file"></div>
+  <div style="flex:0 0 auto"><button class="btn sec" type="button" data-act="addPractice">Add to My files</button></div></div>`;}
+function scrEv(){
+  const n=S.ev.step;let b="";const late=isLate(),o=S.co.old;
+  if(n===1){
+   b=`<h3 class="sec">Registered office address</h3><p class="small">The portal shows the address from your registration. Type the new office address. Use made-up practice details.</p>
+   <div class="alertbox note">Address at registration: ${esc(addrStr(o))}</div>
+   <div class="row">${inp("aProv","Province",{list:"dlProv"})}${inp("aDist","District")}${inp("aLoc","Local level")}</div>
+   <div class="row">${inp("aWard","Ward no.",{ph:"1 to 35"})}${inp("aStreet","Tole / street")}${inp("aPhone","Phone no.")}</div>
+   <h3 class="sec" style="margin-top:1rem">Decision details</h3><label>Decision by</label><div>${CFG.decisionBy.map(x=>`<button type="button" class="btn ${F("evBy")===x?"":"sec"} sm" data-act="evBy" data-v="${esc(x)}" style="margin:.15rem">${esc(x)}</button>`).join("")}</div><div class="err">${esc(S.errs.evBy||"")}</div>
+   <div class="alertbox">If one decision date applies to every section, enter the first date and click "Copy to all". Dates must fall between ${fmt(S.co.reg)} (registration) and ${fmt(simToday())} (your filing day).</div>
+   <table><thead><tr><th>Status</th><th>Section</th><th>Decision date <button type="button" class="btn sec sm" data-act="copyAll">Copy to all</button></th></tr></thead><tbody>${CFG.secs.map((s,i)=>`<tr><td>${s.must?"Mandatory":"Not mandatory"}</td><td>${esc(s.t)}${s.no?` (${s.no})`:""}</td><td><input type="date" data-f="dd${i}" value="${esc(F("dd"+i))}" aria-label="Decision date for ${esc(s.t)}"><div class="err">${esc(S.errs["dd"+i]||"")}</div></td></tr>`).join("")}</tbody></table>
+   <h3 class="sec" style="margin-top:1rem">Auditor details <span class="small">(optional)</span></h3><div class="row">${inp("audMem","Membership no.",{opt:1})}${inp("audName","Full name",{opt:1})}</div>
+   <h3 class="sec" style="margin-top:1rem">Company secretary <span class="small">(optional)</span></h3><div class="row">${inp("secName","Full name",{opt:1})}${inp("secDate","Appointment date",{t:"date",opt:1})}</div>`;}
+  if(n===2){
+   const total=late?`<span class="red">Fine applies (amount set by the OCR, not modelled here)</span>`:"Rs. 0 (nil)";
+   b=`<h3 class="sec">Revenue detail</h3><p><b>Total fine:</b> ${total} &nbsp; <b>Total revenue:</b> Rs. 0 (nil)</p><p class="small">Registration date ${fmt(S.co.reg)}. Filing day you chose: day ${S.day} (${fmt(simToday())}). Real filing uses the actual date. The three-month period is modelled as ${CFG.officeDays} days.</p>
+   <table><thead><tr><th></th><th>Status</th><th>Section</th><th>Period</th><th>${late?"Days late":"Days left"}</th><th>Fine starts after</th><th></th></tr></thead><tbody>${CFG.secs.map(s=>`<tr><td><input type="checkbox" data-tick="${s.id}" ${S.ev.ticks[s.id]?"checked":""} aria-label="${esc(s.t)}"></td><td>${s.must?"Mandatory":"Section not applicable"}</td><td>${esc(s.t)}${s.no?` (${s.no})`:""}</td><td>${s.must?"3 months":"-"}</td><td>${s.must?(late?`<span class="red">${S.day-CFG.officeDays}</span>`:CFG.officeDays-S.day):"-"}</td><td>${s.must?fmt(addDays(S.co.reg,CFG.officeDays)):"-"}</td><td><button class="btn green sm" type="button" data-act="fineView" data-id="${s.id}">View Fine Details</button></td></tr>`).join("")}</tbody></table>`;}
+  if(n===3){
+   const lm=letterDoc().missing;
+   b=`<h3 class="sec">Generate documents</h3><div class="alertbox note">The documents are built from what you typed. Check them before you upload anything.</div>
+   <div class="cards"><div class="evt"><p><b>Three months: address information</b> ${S.ev.gen?'<span class="badge ok">previewed</span>':""}</p><p class="small">Amended three-month details of the company. This is the required document (s.184).</p><label for="f_reason">Reason for the proposed change <span class="small">(optional)</span></label><input type="text" id="f_reason" data-f="reason" value="${esc(F("reason"))}"><p style="margin-top:.6rem"><button class="btn sec sm" type="button" data-act="genPrev">Preview</button> <button class="btn sec sm" type="button" data-act="genDl">Download</button> <button class="btn sec sm" type="button" data-act="genAdd">Add to My files</button></p></div>
+   <div class="evt"><p><b>Cover letter to the OCR (Nepali)</b> ${S.ev.genL?'<span class="badge ok">previewed</span>':""}</p><p class="small">Asks the OCR to update the registered office. Optional, but real filings usually include one.</p>${lm.length?`<p class="small red">Empty placeholders: ${esc(lm.join(", "))}</p>`:'<p class="small">No empty placeholders.</p>'}<p style="margin-top:.6rem"><button class="btn sec sm" type="button" data-act="letPrev">Preview</button> <button class="btn sec sm" type="button" data-act="letAdd">Add to My files</button> <a class="btn sec sm" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a></p></div></div>
+   ${trayHtml()}
+   <h3 class="sec" style="margin-top:1rem">Required documents</h3><div class="tw"><table><thead><tr><th>#</th><th>Document type</th><th>Size</th><th>File</th><th>Required?</th><th></th></tr></thead><tbody>${SLOTS.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.t)}</td><td>PDF, 5 MB</td><td${S.ev.ups[s.id]?' class="fn"':""}>${S.ev.ups[s.id]?`<span class="badge ok">${esc(S.ev.ups[s.id])}</span>`:'<span class="badge no">N/A</span>'}</td><td>${s.req?"Yes":"No"}</td><td><button class="btn sec sm" type="button" data-act="upSlot" data-s="${s.id}">Upload</button></td></tr>`).join("")}</tbody></table></div>`;}
+  return chrome()+`<div class="pbody"><h1 class="pt">Initial Update | ${coName()} <span class="small">Step ${n} of 3</span></h1>${stepper(["Address and decision","Fine and revenue","Documents"],n)}<div class="panel">${b}</div>
+  <p><button class="btn grey" type="button" data-act="openApp">Cancel</button> ${n>1?`<button class="btn grey" type="button" data-act="prev">Previous</button> `:""}<button class="btn" type="button" data-act="next">${n===3?"Save event":"Next"}</button></p></div>`;}
+function payRow(){
+  const st=S.pay==="due"?"PENDING":"COMPLETED";
+  return `<tr><td>SIM-PY-0002</td><td>POST_REGISTRATION</td><td>SIM-PR-0002</td><td><span class="badge sub">SUBMITTED</span></td><td>${fmt(simToday())}</td><td><span class="badge ${S.pay==="due"?"draft":"ok"}">${st}</span></td><td>${S.pay==="due"?`<button class="btn sm" type="button" data-act="payNow">Pay</button>`:`<button class="btn sec sm" type="button" data-act="payView">View</button>`}</td></tr>`;}
+function scrPay(){
+  const tabs=["Pending","Submitted","Verified","Digital signature pending"];
+  const show=(S.pay==="due"&&S.ptab==="Pending")||(S.pay==="done"&&S.ptab==="Submitted");
+  return chrome()+`<div class="pbody"><h1 class="pt">My pending payments</h1><div class="tabs">${tabs.map(t=>`<button type="button" data-act="ptab" data-t="${t}" class="${S.ptab===t?"on":""}">${t}</button>`).join("")}</div>
+  ${show?`<table><thead><tr><th>Application no.</th><th>Process</th><th>Process application no.</th><th>Status</th><th>Date</th><th>Payment</th><th></th></tr></thead><tbody>${payRow()}</tbody></table>`:`<div class="empty">${S.pay==="none"?"Nothing is due yet. Your application has not been approved.":"No records in this tab. Try another tab."}</div>`}</div>`;}
+function scrPayD(){
+  const late=S.fineWas;
+  return chrome()+`<div class="pbody"><h1 class="pt">Fine application SIM-FA-0002 <button class="btn sec sm" type="button" data-act="ptabBack" style="float:right">Back</button></h1>
+  <div class="cards"><div class="panel"><h3 class="sec">POST_REGISTRATION</h3><table><tr><td>Application status</td><td><span class="badge ok">APPROVED</span></td></tr><tr><td>Payment status</td><td><span class="badge ok">COMPLETED</span></td></tr><tr><td>Total fine</td><td>${late?"Paid (amount set by the OCR)":"0"}</td></tr><tr><td>Total revenue</td><td>0</td></tr></table></div>
+  <div class="panel"><h3 class="sec">Payment details</h3><table><tr><td>Amount paid</td><td>${late?"As billed":"-"}</td></tr><tr><td>Bank name</td><td>${late?esc(S.bank||"-"):"-"}</td></tr><tr><td>EBP code</td><td>${late?"SIM-EBP-0002":"-"}</td></tr></table></div></div>
+  <div class="panel"><b>THREE_MONTH_UPDATE</b> <span class="small">Total fine ${late?"paid":"0"}, total revenue 0</span></div>
+  <p><button class="btn" type="button" data-act="navDocs">Go to signed documents</button></p></div>`;}
+function scrDocs(){
+  const ok=S.pay==="done";
+  return chrome()+`<div class="pbody"><h1 class="pt">Signed documents</h1>${ok?`<table><thead><tr><th>Application no.</th><th>Process</th><th>Files</th></tr></thead><tbody><tr><td>SIM-PR-0002</td><td>POST_REGISTRATION</td><td><button class="btn sec sm" type="button" data-act="docView">three_month_letter.pdf</button></td></tr><tr><td>SIM-CR-0001</td><td>COMPANY_REGISTRATION</td><td>Certificate, PAN letter, letter, MOA, AOA (5 files, from Phase 2)</td></tr></tbody></table><p style="margin-top:1rem"><button class="btn green" type="button" data-act="finish">Finish Phase 4</button></p>`:`<div class="empty">${S.pay==="due"?"Your signed letter appears after the fine is paid.":"No signed documents for this application yet."}</div>`}</div>`;}
+function scrDone(){
+  const seen={},uniq=S.prompts.filter(m=>seen[m.title]?false:(seen[m.title]=1));
+  const list=uniq.length?`<ul>${uniq.map(m=>`<li><b>${esc(m.title)}</b> ${esc(m.explain)}${m.law?` <span class="small">(${esc(m.law)})</span>`:""}</li>`).join("")}</ul>`:"<p>The portal raised no prompts this time.</p>";
+  const a=S.addrFinal||{},late=S.fineWas;
+  return chrome()+`<div class="pbody final"><div class="panel"><h2>Phase 4 complete. The whole simulation is complete.</h2><p>You took a practice company from account creation to name reservation, registration, the first post-registration filings and the three-month address update.</p>
+  <div class="usercard"><b>${coName()}</b><br><span class="small">New registered office: ${esc(addrStr(a))}<br>Filed on day ${S.day} since registration (${fmt(simToday())}). ${late?"Filed late, so a fine applied and was paid (amount set by the OCR, not modelled).":"Filed on time. No fine."}</span></div>
+  <div class="linkrow"><a class="btn" href="OCR_Simulation_Start_Here.html">Back to Home</a><a class="btn sec" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a><button class="btn sec" type="button" data-act="restart">Run it again</button></div>
+  <h3>What the portal flagged and why</h3>${list}
+  <h3>Take-away points</h3><ul><li>The registered office address must be registered with the OCR within three months of incorporation. This is the one mandatory section in the three-month update.</li><li>If you file after day 90, a fine applies. The count starts on the registration date, not on the date you remember it.</li><li>The decision date must fall between registration and the filing date. A decision cannot pre-date the company.</li><li>Address information (s.184) is the required document. Check every generated document before you upload.</li><li>Submit to the correct branch office. Approval does not end the process: the fine or revenue step comes next, even when the amount is nil.</li><li>The signed letter becomes available after payment is completed.</li></ul>
+  <p class="small">Practice only. Real filings use the actual date and the official fine schedule.</p></div></div>`;}
+
+/* ============ DOCUMENTS ============ */
+function genHtml(){const a=S.addrFinal||curAddr(),o=S.co.old;
+ return `<div class="doc"><div class="wm">PRACTICE COPY. NOT A LEGAL DOCUMENT.</div><h4>Amended three-month details of ${coName()}</h4><table><tr><th>Item</th><th>At registration</th><th>Proposed (now)</th></tr><tr><td>Registered office</td><td>${esc(addrStr(o))}</td><td>${esc(addrStr(a))}</td></tr><tr><td>Reason</td><td>-</td><td>${esc(F("reason")||"-")}</td></tr></table></div>`;}
+function addrDocMissing(){const m=[];if(!S.co.en)m.push("Company name");if(!S.addrFinal)m.push("New office address");return m;}
+function neAddr(a){const N=OCRDocs.ne;return [a.tole,a.ward?("वडा नं. "+N(a.ward)):"",a.local,a.dist,a.prov].filter(x=>x&&String(x).trim()).join(", ");}
+/* built locally: the shared "ocr" letter is about annual accounts, not an office change */
+function letterDoc(){
+ const m=OCRDocs.model(),miss=[];
+ const V=(v,l)=>{if(v&&String(v).trim())return String(v).trim();miss.push(l);return "["+l+"]";};
+ const N=OCRDocs.ne,cName=V(S.co.ne||m.cNe,"कम्पनीको नाम"),rNo=V(S.co.regNo||m.regNo,"प्रा.लि.नं.");
+ const oldA=V(neAddr(S.co.old),"पुरानो रजिष्टर्ड कार्यालय ठेगाना"),newA=V(S.addrFinal?neAddr(S.addrFinal):"","नयाँ रजिष्टर्ड कार्यालय ठेगाना");
+ const body=V(S.dec?CFG.decisionNe[S.dec.by]:"","निर्णय गर्ने निकाय"),dDate=V(S.dec?N(S.dec.iso):"","निर्णय मिति");
+ const rep=str(m.ocrRep)?"\nआवश्यक थपघट गर्न श्री "+str(m.ocrRep)+" लाई अधिकार दिई पठाएको छु ।":"";
+ const text="श्री कम्पनी रजिष्ट्रारको कार्यालय\nत्रिपुरेश्वर, काठमाडौं ।\n\nविषय : रजिष्टर्ड कार्यालयको ठेगाना अद्यावधिक गरी पाऊँ ।\n\nमहोदय,\n\nयस "+cName+" (प्रा.लि.नं. "+rNo+") को रजिष्टर्ड कार्यालय "+oldA+" मा रहेकोमा "+body+"को मिति "+dDate+" को निर्णय बमोजिम "+newA+" मा सारिएको हुँदा कम्पनी ऐन, २०६३ बमोजिम रजिष्टर्ड कार्यालयको ठेगाना अद्यावधिक गरिदिनु हुन अनुरोध गर्दछु ।"+rep+"\n\nसंलग्न कागजात :\n१. रजिष्टर्ड कार्यालयको ठेगाना सम्बन्धी जानकारी,\n२. नयाँ कार्यालय प्रयोगको प्रमाण (भएमा) ।\n\nमिति : "+N(iso(simToday()))+"\n\nभवदीय,\n______________________\nसंचालक, "+cName;
+ return{text:text,missing:miss.filter((x,i)=>miss.indexOf(x)===i)};}
+function saveBlob(content,name,type){try{const b=new Blob([content],{type:type}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}catch(e){}}
+function plainAddrDoc(){return genHtml().replace(/<\/tr>|<\/h4>/g,"\n").replace(/<\/t[dh]>/g," | ").replace(/<[^>]+>/g," ").replace(/[ \t]+/g," ").replace(/ \n /g,"\n").trim();}
+function addToTray(name,kind,missing,extra){const f=Object.assign({name:name,kind:kind,source:"generated",complete:missing.length===0,missing:missing,docKey:addrKey()},extra||{});OCR.addFile(f);
+ if(missing.length)bad("The document still has empty placeholders.",`"${name}" was added to My files but it is incomplete: ${missing.join(", ")}. The portal will not accept it until it is complete.`,"");
+ else toast("Added to My files: "+name);
+ render();}
+
+/* ============ OVERLAYS ============ */
+const ov=(h,c)=>`<div class="overlay" data-act="ovbg"><div class="modal ${c||""}" role="dialog" aria-modal="true">${h}</div></div>`;
+function renderOverlay(){
+  if(!OV)return"";
+  if(OV.type==="notes"){const l=S.notes.length?S.notes.map(n=>`<div class="fb info"><b>${esc(n.t)}</b>${esc(n.b)}</div>`).join(""):'<p class="small">No notifications yet.</p>';return ov(`<h3>Notifications</h3>${l}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`);}
+  if(OV.type==="file"){const files=OCR.get().files||[];
+   return ov(`<h3>Choose a file to upload</h3><p class="small">These are the files in My files. Pick the right one for this slot.</p><div class="filelist">${files.length?files.map((f,i)=>`<button type="button" data-act="filePick" data-i="${i}">${esc(f.name)} <span class="small">(${esc(kindLabel(f.kind))}${f.source==="generated"&&f.complete===false?", incomplete":""})</span></button>`).join(""):'<p class="small">My files is empty. Close this, generate a document or add a practice file, then try again.</p>'}</div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button></div>`);}
+  if(OV.type==="gen")return ov(`<h3>Address information (three months)</h3>${genHtml()}<div class="acts"><button class="btn sec" type="button" data-act="genDl">Download</button><button class="btn sec" type="button" data-act="genAdd">Add to My files</button><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");
+  if(OV.type==="letter"){const d=letterDoc();
+   return ov(`<h3>Cover letter to the OCR</h3>${d.missing.length?`<div class="alertbox"><b>Empty placeholders:</b> ${esc(d.missing.join(", "))}. Fill them in the Document Studio, or go back and complete the earlier steps.</div>`:'<div class="alertbox note">No empty placeholders.</div>'}<div class="doc pre">${OCRDocs.highlight(d.text)}</div><p class="small">Practice draft. Dates are the ones you typed. Real filings use Bikram Sambat dates. Check every clause before real use.</p><div class="acts"><button class="btn sec" type="button" data-act="letDoc">Download .DOC</button><button class="btn sec" type="button" data-act="letTxt">Download .TXT</button><button class="btn sec" type="button" data-act="letAdd">Add to My files</button><a class="btn sec" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");}
+  if(OV.type==="fine"){const s=CFG.secs.find(x=>x.id===OV.id),late=isLate();
+   const body=s.must?`<p>Section ${s.no}: the registered office address must be registered within <b>3 months</b> of incorporation (modelled as ${CFG.officeDays} days).</p><p>Fine starts after: <b>${fmt(addDays(S.co.reg,CFG.officeDays))}</b>.<br>Filing day you chose: <b>${fmt(simToday())}</b>, day ${S.day}.</p><p>${late?`<span class="red">You are ${S.day-CFG.officeDays} ${S.day-CFG.officeDays===1?"day":"days"} late. A fine applies. The amount is set by the OCR and is not modelled here.</span>`:`You are inside the period. Fine: Rs. 0.`}</p>`:`<p>This section is not applicable to this update. It was handled in the Initial Update and Share Allotment (Phase 3).</p>`;
+   return ov(`<h3>Fine details</h3>${body}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`);}
+  if(OV.type==="subConf")return ov(`<div style="font-size:2rem">&#8505;&#65039;</div><h3>Confirmation!</h3><p>Are you sure you want to submit this?</p><label for="f_office" style="text-align:left">Select office to submit the application</label><select id="f_office" data-f="office"><option value="">Choose Option...</option>${offList().map(x=>`<option ${F("office")===x?"selected":""}>${esc(x)}</option>`).join("")}</select><div class="err" style="text-align:left">${esc(S.errs.office||"")}</div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="subOk">Confirm</button></div>`,"c");
+  if(OV.type==="report")return ov(`<h3>Application log report</h3>${S.reports.slice().reverse().map(r=>`<div class="fb info"><b>${esc(r.t)}</b>${esc(r.b)}</div>`).join("")||'<p class="small">No entries.</p>'}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`);
+  if(OV.type==="pay")return ov(`<h3>Pay the fine (practice)</h3><p class="small">The amount is set by the OCR. No real money is involved. The banks listed are fictional.</p><label for="f_bank">Bank</label><select id="f_bank" data-f="bank"><option value="">Choose Option...</option>${CFG.banks.map(b=>`<option ${F("bank")===b?"selected":""}>${esc(b)}</option>`).join("")}</select><div class="err">${esc(S.errs.bank||"")}</div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="payOk">Pay</button></div>`);
+  if(OV.type==="letterView")return ov(`<h3>Document viewer</h3><div class="doc"><div class="wm">PRACTICE COPY. This document is signed digitally (simulated).</div><h4>Three-month update letter</h4><p>The registered office address of ${coName()} has been recorded as:<br><b>${esc(addrStr(S.addrFinal||curAddr()))}</b></p></div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");
+  return"";}
+
+/* ============ COACH ============ */
+const TASK={pickup:()=>"Fill in the boxes. Then save and continue.",dash:()=>"Open Post-registration activities.",pr:()=>S.app==="none"?"Click Start now.":"Open the application.",app:()=>S.app==="draft"?"Complete the event, then submit the application.":S.app==="submitted"?"Wait for the OCR, then check the result.":"Click the approval message to go to payment.",ev:()=>"Three-month update, step "+S.ev.step+" of 3.",pay:()=>S.pay==="due"?"Pay the fine.":"Open the payment record.",payd:()=>"Go to signed documents.",docs:()=>"Open the letter, then finish.",done:()=>"Simulation complete."};
+function hintKey(){return S.screen==="ev"?"ev"+S.ev.step:S.screen;}
+function renderCoach(){
+  const c=S.co;
+  const ocr=(S.app==="submitted")?`<div class="card"><b>OCR desk</b><p class="small" style="margin:.2rem 0">In real life you wait. Here, you decide when the OCR acts.</p><button type="button" class="btn" data-act="ocrAct">Let the OCR review</button></div>`:"";
+  const locked=(S.app==="submitted"||S.app==="approved"||S.screen==="done");
+  const clock=(c.reg&&S.screen!=="pickup")?`<div class="card"><b>Filing day (simulated)</b><p class="small" style="margin:.2rem 0">How many days after registration are you filing? The office address is due within ${CFG.officeDays} days. Real filing uses the actual date.</p><label for="f_day" style="margin-top:.3rem">Days since registration (0 to ${CFG.maxDay})</label><input id="f_day" type="number" min="0" max="${CFG.maxDay}" step="1" value="${S.day}" data-day="1" ${locked?"disabled":""}><p class="small" style="margin:.3rem 0 0">Filing date: ${esc(fmt(simToday()))}. Fine starts after ${esc(fmt(addDays(c.reg,CFG.officeDays)))}. ${isLate()?'<b class="red">That is late.</b>':"That is on time."}</p></div>`:"";
+  const steps=PROG.map((t,i)=>`<li class="${i<S.prog?"done":i===S.prog?"now":""}"><span class="dot"></span><span>${i+1}. ${esc(t)}</span></li>`).join("");
+  const fb=S.feedback.slice(0,4).map(f=>`<div class="fb ${f.kind}"><b>${esc(f.title)}</b>${esc(f.explain)}${f.law?`<div class="law">${esc(f.law)}</div>`:""}</div>`).join("");
+  const co=c.ok?`<div class="card"><h2>Your company</h2><table class="kv"><tr><td>Name</td><td>${esc(c.en)}</td></tr><tr><td>Registered</td><td>${esc(fmt(c.reg))}${c.regNo?" (No. "+esc(c.regNo)+")":""}</td></tr><tr><td>Office at registration</td><td>${esc(addrStr(c.old))}</td></tr><tr><td>OCR office</td><td>${esc(c.office)}</td></tr></table><p class="small" style="margin:.3rem 0 0">These come from your earlier phases. Now file the three-month update for the registered office with your own practice details.</p></div>`:"";
+  $("#coach").innerHTML=`${co}<div class="card task"><h2>Your task now</h2><p style="margin:.2rem 0">${esc((TASK[S.screen]||TASK.dash)())}</p><button type="button" class="hintbtn" data-act="hint">Show a hint</button><div class="small" style="margin-top:.4rem">${S.hintShown?esc(S.hintShown):""}</div></div>
+   ${clock}${ocr}${fb?`<h2>Prompts</h2>${fb}`:""}<div class="card"><h2>Progress</h2><ul class="steps">${steps}</ul></div>`;
+}
+
+/* ============ RENDER ============ */
+function render(){const fn={pickup:scrPickup,dash:scrDash,pr:scrPR,app:scrApp,ev:scrEv,pay:scrPay,payd:scrPayD,docs:scrDocs,done:scrDone}[S.screen]||scrDash;$("#portal").innerHTML=fn();renderLayer();renderCoach();}
+function go(s){S.screen=s;S.errs={};S.hintShown="";OV=null;render();window.scrollTo(0,0);}
+function fail(title,explain,law){bad(title,explain,law);render();return false;}
+
+/* ============ VALIDATION ============ */
+function datesOK(){const lo=iso(S.co.reg),hi=iso(simToday());
+ for(let i=0;i<CFG.secs.length;i++){const v=F("dd"+i);if(v&&(v<lo||v>hi)){S.errs["dd"+i]="Between registration and filing day";return fail("Decision date is not possible.","A decision cannot be dated before the company existed ("+fmt(S.co.reg)+"), or after your filing day ("+fmt(simToday())+"). Go back to step 1 and change the date, or change the filing day.","Companies Act s.184.");}}
+ const sd=F("secDate");if(sd&&(sd<lo||sd>hi)){S.errs.secDate="Between registration and filing day";return fail("The secretary appointment date is not possible.","It must fall between the registration date and your filing day.","");}
+ return true;}
+function vEV(n){S.errs={};
+ if(n===1){const a=curAddr(),O=S.co.old;
+  const miss=[["aProv","Required"],["aDist","Required"],["aLoc","Required"],["aWard","Required"],["aStreet","Required"],["aPhone","Required"]].filter(x=>!F(x[0]).trim());
+  if(miss.length){miss.forEach(m=>S.errs[m[0]]=m[1]);return fail("The address is incomplete.","Province, district, local level, ward, tole or street, and phone number are all needed for the registered office.","Companies Act s.184: the registered office address must be registered.");}
+  if(!provOK(a.prov)){S.errs.aProv="Not one of Nepal's seven provinces";return fail("The province is not recognised.","Nepal has seven provinces: Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali and Sudurpashchim.","");}
+  if(!/^\d{1,2}$/.test(a.ward)||+a.ward<1||+a.ward>35){S.errs.aWard="A number from 1 to 35";return fail("The ward number is not valid.","A ward is a number starting from 1. This simulator accepts 1 to 35.","");}
+  const digits=a.phone.replace(/\D/g,"");
+  if(!/^[0-9+\-\s()]+$/.test(a.phone)||digits.length<7||digits.length>13){S.errs.aPhone="7 to 13 digits";return fail("The phone number does not look right.","Use digits only, with an optional dash or country code. A landline needs at least 7 digits.","");}
+  const same=provKey(a.prov)===provKey(O.prov)&&sameWard(a.ward,O.ward)&&["dist","local","tole"].every(k=>str(a[k]).toLowerCase()===str(O[k]).toLowerCase());
+  if(same)return fail("The address has not been updated.","The address you typed is the same as the one given at registration ("+addrStr(O)+"). Type the new office address. If the office has not moved, there is nothing to update here.","Companies Act s.184.");
+  if(!F("evBy")){S.errs.evBy="Choose who made the decision";return fail("Choose the decision body.","Say who made the decision to move the registered office.","");}
+  const by=F("evBy"),c=S.co;
+  if(c.single&&by!==CFG.decisionBy[3])return fail("A board or general meeting does not fit this company.","You listed one shareholder in Phase 2. A company with one shareholder has no board or general meeting in its articles here. The sole shareholder decides in writing. Choose Written agreement.","");
+  if(by===CFG.decisionBy[0]&&!c.single&&c.people.length>1&&c.people.some(p=>p&&("isDirector" in p))&&!c.people.some(p=>p&&p.isDirector)&&!c.bod)return fail("No directors are recorded for a board meeting.","Your Phase 2 entries list no directors, so there is no board to decide. Choose a general meeting or a written agreement, or go back and record the directors.","");
+  const d=F("dd3");if(!d){S.errs.dd3="Required for the mandatory section";return fail("The decision date for the office address is missing.","The registered office address (s.184) is the mandatory section. It needs a decision date.","Companies Act s.184.");}
+  if(!datesOK())return false;
+  S.addrFinal=a;S.dec={by:by,iso:d};
+  OCR.patch("p4",{newAddress:{prov:a.prov,dist:a.dist,local:a.local,ward:a.ward,tole:a.tole,phone:a.phone}});}
+ if(n===2){
+  if(!S.ev.ticks.s184)return fail("The mandatory section was unticked.","The registered office address (s.184) is the one mandatory section in this update. You cannot remove it.","Companies Act s.184.");
+  const extra=CFG.secs.filter(s=>!s.must&&S.ev.ticks[s.id]);
+  if(extra.length)return fail("You ticked a section that is not applicable: "+extra[0].t,"Those duties were handled in the Initial Update and Share Allotment (Phase 3). This update is only for the office address.","");
+  if(isLate())info("You are filing late.",`The three-month period ended ${fmt(addDays(S.co.reg,CFG.officeDays))}. A fine applies. The amount is set by the OCR and is not modelled here.`,"Companies Act s.184: three months from incorporation.");}
+ if(n===3){
+  const tray=(OCR.get().files||[]).map(f=>f.name);
+  Object.keys(S.ev.ups).forEach(k=>{if(tray.indexOf(S.ev.ups[k])<0)delete S.ev.ups[k];});
+  const files=OCR.get().files||[];
+  for(const k of Object.keys(S.ev.ups)){const f=files.find(x=>x.name===S.ev.ups[k]),m=f&&fileOK(k,f);if(m){delete S.ev.ups[k];return fail(m.t,m.m);}}
+  if(!S.ev.gen)return fail("You have not previewed the generated document.","Preview the three-month document and check the new address before you upload anything.","");
+  if(!datesOK())return false;
+  if(!S.ev.ups.addr)return fail("The address information is missing.","Address information (s.184) is the one required document. Add it to My files, then upload it to the first slot.","");}
+ return true;}
+
+/* ============ ACTIONS ============ */
+function fileOK(slot,f){const s=SLOTS.find(x=>x.id===slot);
+ if(f.source==="generated"&&f.complete===false)return {t:"The document is incomplete: "+f.name,m:"It still has empty placeholders ("+(f.missing||[]).join(", ")+"). Complete it in the Document Studio or in the earlier phase, then generate it again."};
+ if(f.docKey&&(f.kind==="addr"||f.kind==="offl")&&S.addrFinal&&f.docKey!==addrKey())return {t:"The file is out of date: "+f.name,m:"It was generated before you changed the address, decision or filing day. Generate it again and add it to My files."};
+ if(s.ok.includes("*")||s.ok.includes(f.kind))return null;
+ let m=`That file does not belong in "${s.t}".`;
+ if(f.kind==="board"||f.kind==="agm")m+=" A minute about annual accounts is not the decision to move the registered office.";
+ if(f.kind==="ocr")m+=" That cover letter is about annual accounts, not the office change. Preview and add the office change letter in step 3.";
+ return {t:"Wrong file chosen: "+f.name,m:m};}
+const A={
+  hint(){S.hintShown=HINT[hintKey()]||"";renderCoach();},
+  closeOv(){OV=null;render();},
+  ovbg(el,ev){if(ev.target===el){OV=null;render();}},
+  notes(){S.notes.forEach(n=>n.read=true);OV={type:"notes"};render();},
+  navDash(){go("dash");},
+  navPay(){S.ptab=S.pay==="done"?"Submitted":"Pending";go("pay");},
+  navDocs(){if(S.pay==="done")prog(9);go("docs");},
+  openPR(){prog(1);go("pr");},
+  startApp(){S.app="draft";prog(2);toast("Post-registration event created successfully !!");go("app");},
+  openApp(){go("app");},
+  openEv(){go("ev");},
+  delEv(){bad("Do not delete the event.","The three-month update is the filing you came to make. Open it and complete it instead.");},
+  evBy(el){S.F.evBy=el.dataset.v;render();},
+  copyAll(){const first=CFG.secs.map((s,i)=>F("dd"+i)).find(v=>v);if(!first){bad("Nothing to copy.","Enter a decision date in one row first, then click Copy to all.");return;}CFG.secs.forEach((s,i)=>S.F["dd"+i]=first);render();},
+  prev(){S.ev.step=Math.max(1,S.ev.step-1);S.errs={};render();},
+  next(){const n=S.ev.step;if(!vEV(n))return;
+   if(n===3){S.ev.done=true;S.ev.step=1;toast("Three month update saved successfully !!");prog(6);go("app");return;}
+   S.ev.step=n+1;prog(2+n);render();window.scrollTo(0,0);},
+  fineView(el){OV={type:"fine",id:el.dataset.id};render();},
+  upSlot(el){OV={type:"file",slot:el.dataset.s};renderLayer();},
+  filePick(el){const files=OCR.get().files||[],f=files[+el.dataset.i],slot=OV.slot,m=fileOK(slot,f);OV=null;
+   if(m){bad(m.t,m.m);render();return;}
+   S.ev.ups[slot]=f.name;toast("Documents uploaded successfully !!");render();},
+  rmFile(el){OCR.removeFile(el.dataset.id);render();},
+  addPractice(){const type=F("pfType");if(!type){bad("Choose a document type.","Say what kind of document the practice file is.");return;}
+   let name=F("pfName").trim();if(!name)name="Practice_"+type+".pdf";
+   if(/\.[A-Za-z0-9]{1,5}$/.test(name)&&!/\.pdf$/i.test(name)){bad("The portal accepts PDF files only.","The upload slots say PDF, 5 MB. Use a file name ending in .pdf.","");return;}
+   if(!/\.pdf$/i.test(name))name+=".pdf";
+   OCR.addFile({name:name,kind:type,source:"practice"});S.F.pfName="";toast("Added to My files: "+name);render();},
+  genPrev(){S.ev.gen=1;OV={type:"gen"};render();},
+  genDl(){S.ev.gen=1;saveBlob(plainAddrDoc(),"three_month_update_practice_copy.txt","text/plain;charset=utf-8");toast("Document downloaded.");render();},
+  genAdd(){S.ev.gen=1;const mm=addrDocMissing();OV=null;addToTray("Office_address_information_s184.pdf","addr",mm);},
+  letPrev(){S.ev.genL=1;OV={type:"letter"};render();},
+  letDoc(){const d=letterDoc();saveBlob('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="font-family:\'Noto Sans Devanagari\',\'Mangal\',sans-serif;white-space:pre-wrap;line-height:1.7;">'+esc(d.text)+"</body></html>","Office_change_cover_letter.doc","application/msword;charset=utf-8");},
+  letTxt(){saveBlob(letterDoc().text,"Office_change_cover_letter.txt","text/plain;charset=utf-8");},
+  letAdd(){S.ev.genL=1;const d=letterDoc();OV=null;addToTray("Office_change_cover_letter.pdf","offl",d.missing);},
+  submitApp(){if(!S.ev.done)return void fail("The event is not complete.","Complete the three-month update before you submit the application.");if(!datesOK())return;
+   /* the filing day or the tray may have changed after "Save event": check the uploads again */
+   const tray=OCR.get().files||[];let um=null;
+   Object.keys(S.ev.ups).forEach(k=>{const f=tray.find(x=>x.name===S.ev.ups[k]);if(!f){delete S.ev.ups[k];return;}const m=fileOK(k,f);if(m){delete S.ev.ups[k];um=um||m;}});
+   if(!um&&!S.ev.ups.addr)um={t:"The address information is missing.",m:"Address information (s.184) is the one required document. Add it to My files, then upload it to the first slot."};
+   if(um){S.ev.done=false;return void fail(um.t,um.m+" The event was reopened. Open it, go to step 3, upload the file again and save the event.");}
+   S.errs={};OV={type:"subConf"};render();},
+  subOk(){const o=F("office");S.errs={};
+   if(!o){S.errs.office="Choose an office";bad("No office selected.","Choose the office to submit to.");renderLayer();return;}
+   if(!sameOffice(o,S.co.office)){S.errs.office="Not your company's office";bad("Wrong office selected.","Your company is registered at the "+S.co.office+" office. Submit the update there.");renderLayer();return;}
+   const late=isLate();
+   OCR.patch("p4",{filedISO:iso(simToday()),daysSinceRegistration:S.day,late:late,fine:late?"Set by the OCR (not modelled)":0,paid:false,office:o,decisionBy:S.dec&&S.dec.by,decisionISO:S.dec&&S.dec.iso});
+   OV=null;S.app="submitted";prog(7);S.reports=[{t:"Submitted",b:"Application submitted by the company user."}];toast("Post-registration process submitted successfully !!");go("app");},
+  report(){OV={type:"report"};render();},
+  ocrAct(){const late=isLate();S.app="approved";S.fineWas=late;S.pay=late?"due":"done";S.ptab=late?"Pending":"Submitted";prog(8);
+   S.reports.push({t:"Verified",b:"Verified by a section officer."},{t:"Forwarded",b:"Forwarded for approval."},{t:"Approved",b:"Approved by the Under Registrar."});
+   S.notes.push({t:"Your post-registration application was approved.",b:late?"A fine is payable for this event. Open My payments.":"No fine or revenue is payable for this event."});
+   if(late)bad("The update was filed late.",`The office address was due by ${fmt(addDays(S.co.reg,CFG.officeDays))}. You filed on day ${S.day}. A fine applies. Run it again with an earlier filing day to see an on-time filing.`,"Companies Act s.184.");
+   else good("Approved with no fine.","You filed inside the three-month period, so the fine was Rs. 0.","");
+   if(!late)prog(9);
+   go("app");},
+  toPay(){S.ptab=S.pay==="done"?"Submitted":"Pending";go("pay");},
+  ptab(el){S.ptab=el.dataset.t;render();},
+  ptabBack(){go("pay");},
+  payNow(){S.errs={};OV={type:"pay"};render();},
+  payOk(){if(!F("bank")){S.errs.bank="Choose a bank";bad("No bank selected.","Choose the bank you are paying through.");renderLayer();return;}
+   S.bank=F("bank");S.pay="done";S.ptab="Submitted";OV=null;prog(9);OCR.patch("p4",{paid:true});toast("Payment completed successfully !!");render();},
+  payView(){go("payd");},
+  docView(){OV={type:"letterView"};prog(10);render();},
+  finish(){prog(11);OCR.patch("p4",{completedISO:iso(new Date())});OCR.markDone(4);go("done");},
+  pickSave(){const n=S.co.need;S.errs={};const e=S.errs;
+   if(n.names){const en=F("pkEn").trim(),ne=F("pkNe").trim();
+    if(!en||!/[A-Za-z]/.test(en))e.pkEn="Type the English name";
+    if(!ne||!/[\u0900-\u097F]/.test(ne))e.pkNe="Type the name in Nepali (Devanagari)";}
+   let rd=null;
+   if(n.reg){rd=parseISO(F("pkRegDate"));if(!rd)e.pkRegDate="Choose the registration date";else if(rd>today0())e.pkRegDate="A registration date cannot be in the future";}
+   if(n.addr){if(!provOK(F("pkProv")))e.pkProv="One of Nepal's seven provinces";
+    ["pkDist","pkLocal","pkTole"].forEach(k=>{if(!F(k).trim())e[k]="Required";});
+    const w=F("pkWard").trim();if(!/^\d{1,2}$/.test(w)||+w<1||+w>35)e.pkWard="A number from 1 to 35";}
+   if(n.office&&!F("pkOffice"))e.pkOffice="Choose an office";
+   if(Object.keys(e).length){bad("Some details are missing or not valid.","Fix the boxes marked in red. The portal uses these facts to check your update.","");render();return;}
+   if(n.names)OCR.patch("p1",{companyNameEn:F("pkEn").trim(),companyNameNe:F("pkNe").trim()});
+   if(n.office)OCR.patch("p1",{office:F("pkOffice")});
+   if(n.reg){const o={regDateISO:iso(rd)};if(F("pkRegNo").trim())o.regNo=F("pkRegNo").trim();OCR.patch("p2",o);}
+   if(n.addr){const cur=(OCR.get().p2||{}).address||{};OCR.patch("p2",{address:Object.assign({},cur,{prov:F("pkProv").trim(),dist:F("pkDist").trim(),local:F("pkLocal").trim(),ward:F("pkWard").trim(),tole:F("pkTole").trim(),phone:F("pkPhone").trim()||cur.phone||""})});}
+   const keep=S.prompts;S=fresh();S.prompts=keep;OV=null;render();window.scrollTo(0,0);},
+  restart(){OCR.resetFrom(4);S=fresh();OV=null;render();window.scrollTo(0,0);}
+};
+document.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;if(a==="ovbg"&&ev.target!==el)return;if(A[a])A[a](el,ev);});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&OV){OV=null;render();return;}if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.act==="toPay"){ev.preventDefault();A.toPay();}});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.f)S.F[t.dataset.f]=t.value;});
+document.addEventListener("change",ev=>{const t=ev.target;
+ if(t.dataset.tick){S.ev.ticks[t.dataset.tick]=t.checked?1:0;return;}
+ if(t.dataset.day){let v=Number(t.value);
+  if(t.value===""||!isFinite(v)){info("Enter a whole number of days.","Type how many days after registration you are filing, from 0 to "+CFG.maxDay+".","");renderCoach();return;}
+  const r=Math.max(0,Math.min(CFG.maxDay,Math.round(v)));
+  if(r!==v)info("The filing day was adjusted.","The control accepts whole days from 0 to "+CFG.maxDay+". It was set to "+r+".","");
+  S.day=r;render();return;}
+ if(t.dataset.pf==="file"){const f=t.files&&t.files[0];if(f){S.F.pfName=f.name;render();}return;}
+ if(t.dataset.f){S.F[t.dataset.f]=t.value;}});
+$("#resetBtn").addEventListener("click",()=>{if(confirm("Restart Phase 4? Your Phase 4 entries will be cleared.")){OCR.resetFrom(4);S=fresh();OV=null;render();}});
+let fs=18;$("#fsUp").addEventListener("click",()=>{fs=Math.min(26,fs+2);document.documentElement.style.setProperty("--fs",fs+"px");});
+$("#fsDown").addEventListener("click",()=>{fs=Math.max(14,fs-2);document.documentElement.style.setProperty("--fs",fs+"px");});
+S=fresh();render();
+</script>
+</body>
+</html>

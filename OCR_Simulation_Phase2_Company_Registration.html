@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Company Registration Simulator: Phase 2</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#4a4a4a;--line:#cfd6e0;--bg:#fff;--soft:#f3f5f9;--navy:#12306a;--blue:#1d4ea8;--green:#1b7a3d;--red:#b3261e;--amber:#fff4d6;--amberline:#e0b84a;--fs:18px}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.banner{background:var(--amber);border-bottom:1px solid var(--amberline);padding:.4rem 1rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.banner b{color:#6b4a00}.banner .tools{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.banner button{border:1px solid #b08a1f;background:#fff;border-radius:6px;padding:.15rem .6rem;font-size:.8rem}
+.banner a{color:#6b4a00;font-size:.8rem;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 22rem;min-height:calc(100vh - 2.4rem)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.portal{border-right:1px solid var(--line);min-width:0}
+.coach{background:var(--soft);padding:1rem;overflow:auto;max-height:calc(100vh - 2.4rem);position:sticky;top:0}
+@media(max-width:1000px){.coach{position:static;max-height:none;border-top:1px solid var(--line)}}
+.coach h2{font-size:1rem;margin:.2rem 0 .4rem;color:var(--navy)}
+.coach .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin-bottom:.8rem;font-size:.9rem}
+.coach .task{border-left:4px solid var(--blue)}
+.coach ul{margin:.3rem 0 0 1.1rem;padding:0}
+.steps{list-style:none;margin:0!important;padding:0}
+.steps li{display:flex;gap:.5rem;align-items:flex-start;padding:.12rem 0;font-size:.82rem;color:var(--muted)}
+.steps li .dot{flex:0 0 1.05rem;height:1.05rem;border-radius:50%;border:2px solid var(--line);margin-top:.15rem;background:#fff}
+.steps li.done{color:var(--ink)}.steps li.done .dot{background:var(--green);border-color:var(--green)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now .dot{border-color:var(--blue);background:#dbe7ff}
+.fb{border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.88rem}
+.fb.bad{background:#fdeceb;border:1px solid #efb5b1}.fb.good{background:#e8f5ec;border:1px solid #a9d6b7}.fb.info{background:#e9f0fd;border:1px solid #b6caf0}
+.fb b{display:block;margin-bottom:.1rem}.law{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.hintbtn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:6px;padding:.25rem .7rem}
+.sumbox td{font-size:.8rem;padding:.15rem .3rem;border:0}
+.ptop{background:var(--navy);color:#fff;display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem;flex-wrap:wrap}
+.ptop .logo{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.ptop .nav{display:flex;gap:1.2rem;margin-left:1.5rem;font-size:.85rem;opacity:.9}
+.ptop .right{margin-left:auto;display:flex;gap:.8rem;align-items:center;font-size:.85rem}
+.ptop button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:.15rem .6rem}
+.crest{width:2rem;height:2rem}
+.pbody{padding:1.2rem 1.6rem 3rem;max-width:62rem;margin:0 auto}
+h1.pt{font-size:1.15rem;margin:.2rem 0 .8rem;color:var(--navy)}
+h3.sec{font-size:1rem;margin:.2rem 0 .5rem;color:var(--navy)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;background:#fff;margin-bottom:1rem;overflow-x:auto}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.6rem 0 .2rem}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],input[type=number],select,textarea{width:100%;padding:.5rem .6rem;border:1px solid #aab4c3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input[readonly]{background:#eef0f4}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db9ee;border-color:var(--blue)}
+.err{color:var(--red);font-size:.8rem;min-height:.9rem}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:.45rem 1.05rem;font-weight:600}
+.btn.sec{background:#fff;color:var(--blue)}.btn.green{background:var(--green);border-color:var(--green)}.btn.grey{background:#e6e9ef;color:#333;border-color:#c5cad4}
+.btn.sm{padding:.15rem .6rem;font-size:.8rem}
+a.btn{display:inline-block;text-decoration:none}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}.row>*{flex:1 1 11rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem}
+.stepper{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.78rem}
+.stepper span{border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;color:var(--muted);background:#fff}
+.stepper span.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.stepper span.ok{background:#e8f5ec;border-color:#a9d6b7;color:#1b6a35}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;border:1px solid}
+.badge.draft{background:#fff1d6;border-color:#e0a82b;color:#7a5200}.badge.sub{background:#e0ecff;border-color:#8fb0ee;color:#1d4ea8}
+.badge.ok{background:#dff3e5;border-color:#7fc596;color:#1b6a35}.badge.no{background:#fdeceb;border-color:#e8a29d;color:#9b1c14}
+.pills{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+.pill{flex:1 1 10rem;border-radius:999px;padding:.3rem .8rem;font-size:.8rem;text-align:center;font-weight:600}
+.pill.a{background:#dfeafc;color:#1d4ea8}.pill.b{background:#e0f3e6;color:#1b6a35}.pill.c{background:#fdeceb;color:#9b1c14}
+.toast{position:fixed;top:3.2rem;right:1rem;background:#fff;border:1px solid #9ad0ab;border-left:5px solid var(--green);border-radius:8px;padding:.6rem .9rem;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:80;max-width:20rem;font-size:.9rem}
+.toast.bad{border-color:#efb5b1;border-left-color:var(--red)}
+.overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:1rem}
+.modal{background:#fff;border-radius:10px;max-width:34rem;width:100%;max-height:92vh;overflow:auto;padding:1.1rem 1.3rem;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal.wide{max-width:52rem}.modal.c{text-align:center}
+.modal h3{margin:.2rem 0 .5rem;color:var(--navy)}
+.acts{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.9rem}.modal.c .acts{justify-content:center}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:.6rem}
+.tabs button{border:0;background:none;padding:.3rem .7rem;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.toggle{display:inline-flex;border:1px solid #aab4c3;border-radius:999px;overflow:hidden;margin-right:.6rem;margin-bottom:.3rem}
+.toggle button{border:0;background:#fff;padding:.25rem 1rem}.toggle button.on{background:var(--blue);color:#fff}
+.filelist button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:.4rem .7rem;margin:.25rem 0}
+.filelist button:hover{border-color:var(--blue);background:#f5f8ff}
+.filelist .nofile{border:1px dashed var(--line);border-radius:6px;padding:.4rem .7rem;margin:.25rem 0;font-size:.85rem}
+.addfile{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.4rem}
+.doc{border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;background:#fffefb;font-family:"Times New Roman",serif;font-size:.9rem}
+.doc h4{text-align:center;margin:.2rem 0 .6rem}.doc .wm{text-align:center;color:var(--red);font-size:.75rem;font-family:"Segoe UI",sans-serif}
+.docprev{border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;background:#fffefb;font-family:"Noto Sans Devanagari","Mangal","Nirmala UI",sans-serif;font-size:.85rem;white-space:pre-wrap;line-height:1.7;max-height:48vh;overflow:auto}
+.ph{background:#fff1b8;border-bottom:1px dashed #b08a1f;padding:0 .1rem}
+.small{font-size:.8rem;color:var(--muted)}.red{color:var(--red)}
+.welcome{text-align:center;padding:.6rem 0}.welcome h1{font-size:1.5rem;margin:.3rem 0;color:var(--navy)}
+.usercard{border-left:5px solid var(--blue);background:var(--soft);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+.final h2{color:var(--navy)}.final ul{padding-left:1.2rem}
+@media print{.coach,.banner{display:none}.layout{display:block}}
+</style>
+<script src="ocr_core.js"></script>
+<script src="docgen.js"></script>
+</head>
+<body>
+<div class="banner" role="note">
+  <span><b>Practice simulation.</b> Not the real OCR portal. Type made-up practice details. Nothing leaves your browser.</span>
+  <span class="tools"><a href="OCR_Simulation_Start_Here.html">Home</a><a href="generator.html" target="_blank" rel="noopener">Document Studio</a><span>Text:</span><button id="fsDown" type="button" aria-label="Smaller text">A-</button><button id="fsUp" type="button" aria-label="Larger text">A+</button><button id="resetBtn" type="button">Restart</button></span>
+</div>
+<div class="layout"><main class="portal" id="portal" aria-live="polite"></main><aside class="coach" id="coach" aria-label="Coach panel"></aside></div>
+<div id="layer"></div>
+<script>
+"use strict";
+/* ===================== PORTAL DATA (stands in for the portal's own lists; CHECK = not confirmed against the live portal) ===================== */
+const CFG={
+  nameWindow:90,
+  feeSlabs:[[100000,1000],[500000,4500],[2500000,9500],[10000000,16000]], // only the first slab is confirmed. Others CHECK
+  banks:["Sample Bank A","Sample Bank B","Sample Bank C"], // real bank names deliberately not used
+  types:["Private>>Single Proprietor>>All Nepali Ownership","Private>>Multiple Proprietor>>All Nepali Ownership","Private>>Single Proprietor>>Foreign Investment","Private>>Multiple Proprietor>>Foreign Investment"], // wording CHECK
+  maxShareholders:101,boardMin:1,boardMax:11,termMinDays:364,termMaxDays:1462 // limits CHECK against the current Act
+};
+const PD={
+ "Koshi Province":["Bhojpur","Dhankuta","Ilam","Jhapa","Khotang","Morang","Okhaldhunga","Panchthar","Sankhuwasabha","Solukhumbu","Sunsari","Taplejung","Terhathum","Udayapur"],
+ "Madhesh Province":["Parsa","Bara","Rautahat","Sarlahi","Dhanusha","Siraha","Saptari","Mahottari"],
+ "Bagmati Province":["Sindhuli","Ramechhap","Dolakha","Bhaktapur","Dhading","Kathmandu","Kavrepalanchok","Lalitpur","Nuwakot","Rasuwa","Sindhupalchok","Chitwan","Makwanpur"],
+ "Gandaki Province":["Baglung","Gorkha","Kaski","Lamjung","Manang","Mustang","Myagdi","Nawalpur","Parbat","Syangja","Tanahun"],
+ "Lumbini Province":["Kapilvastu","Parasi","Rupandehi","Arghakhanchi","Gulmi","Palpa","Dang","Pyuthan","Rolpa","Eastern Rukum","Banke","Bardiya"],
+ "Karnali Province":["Western Rukum","Salyan","Dolpa","Humla","Jumla","Kalikot","Mugu","Surkhet","Dailekh","Jajarkot"],
+ "Sudurpashchim Province":["Kailali","Achham","Doti","Bajhang","Bajura","Kanchanpur","Dadeldhura","Baitadi","Darchula"]
+};
+const PROV=Object.keys(PD);
+const ALLD=[].concat.apply([],PROV.map(p=>PD[p])).sort();
+const WARDS=Array.from({length:35},(_,i)=>String(i+1));
+const STEPN=["General information","Branch information","Objectives","Capital structure","Shareholders","Legal practitioner","Generate documents","Documents","Revenue"];
+const PROG=["Open Company Registration from the dashboard","Step 1: General information","Step 2: Branch (optional)","Step 3: Objectives","Step 4: Capital structure","Step 5: Shareholders and directors","Step 6: Legal practitioner","Step 7: Generate documents","Step 8: Upload documents","Step 9: Revenue, preview and submit","OCR review and extra document","Pay the registration fee","Approval and certificate"];
+const SLOTS=[
+ {id:"app",t:"Company registration application",req:1,ok:["app"]},{id:"moa",t:"MOA",req:1,ok:["moa"]},{id:"bar",t:"Bar council ID of the legal practitioner",req:1,ok:["bar"]},{id:"aoa",t:"AOA",req:1,ok:["aoa"]},
+ {id:"pf",t:"Private firm registration",req:0,ok:[]},{id:"tax",t:"Tax clearance certificate",req:0,ok:["tax"]},{id:"agr",t:"Agreement",req:0,ok:["lease"]},
+ {id:"op",t:"Opinion and response of the concerned body",req:0,ok:["opinion"]},{id:"oth",t:"Other",req:0,ok:["*"]},{id:"pfc",t:"Private firm registration certificate",req:0,ok:[]}
+];
+const OWNK=["cit","nid","pp"]; /* file kinds that belong to one person */
+const SHDOCS=[{id:"d_lic",t:"Licence",ok:["lic"]},{id:"d_nid",t:"National ID card",ok:["nid"]},{id:"d_pp",t:"Passport",ok:["pp"]},{id:"d_oth",t:"Other",ok:["cit","nid","pp","other"]},{id:"d_cit",t:"Notarised citizenship",ok:["cit"]}];
+const PF_KINDS=[{k:"app",t:"Company registration application",b:"Company_registration_application"},{k:"moa",t:"MOA",b:"MOA"},{k:"aoa",t:"AOA",b:"AOA"},{k:"bar",t:"Bar Council ID",b:"Bar_Council_ID"},{k:"cit",t:"Citizenship copy",b:"Citizenship_copy",own:1},{k:"nid",t:"National ID card copy",b:"NID_card_copy",own:1},{k:"pp",t:"Passport copy",b:"Passport_copy",own:1},{k:"wit",t:"Witness ID",b:"Witness_ID"},{k:"lic",t:"Licence",b:"Licence"},{k:"lease",t:"Office lease agreement",b:"Office_lease_agreement"},{k:"opinion",t:"Opinion letter from the concerned body",b:"Opinion_letter"},{k:"tax",t:"Tax clearance certificate",b:"Tax_clearance_certificate"},{k:"other",t:"Other document",b:"Other_document"}];
+const KINDS_GEN=["aoa","moa","app"];
+
+/* ===================== STATE ===================== */
+let S,OV=null;
+const $=s=>document.querySelector(s);
+const esc=OCR.esc;
+const inr=n=>"Rs. "+Number(n).toLocaleString("en-IN");
+function co(){const p=OCR.get().p1||{};
+  const objs=(p.objectives||[]).map(o=>typeof o==="string"?{code:"",en:o}:{code:o.code||"",en:o.en||""}).filter(o=>o.en||o.code);
+  return{en:String(p.companyNameEn||"").trim(),ne:String(p.companyNameNe||"").trim(),type:p.typeLabel||"",objs:objs,username:p.username||"",office:p.office||"",ap:p.nameApprovedISO||""};}
+function plan(){return OCR.get().plan||{};}
+function dispEn(){const c=co();return /(limited|ltd|pvt)\b/i.test(c.en)?c.en:c.en+" Private Limited";}
+function dispNe(){const c=co();return /\u0932\u093F\u092E\u093F\u091F\u0947\u0921/.test(c.ne)?c.ne:c.ne+" \u092A\u094D\u0930\u093E\u0907\u092D\u0947\u091F \u0932\u093F\u092E\u093F\u091F\u0947\u0921";}
+const isSingle=()=>/single/i.test(co().type);
+const isMulti=()=>/multiple/i.test(co().type);
+const nepOnly=()=>/all nepali/i.test(co().type);
+function needsPickup(){const c=co();return !c.en||!c.ne||!c.type||!c.objs.length;}
+function nsicTags(code){const x=OCR.nsicFind(code);return x?String(x[2]||"").split("|"):null;}
+function needsOpinion(o){const t=nsicTags(o.c);return !!t&&(t.indexOf("edu")>=0||t.indexOf("health")>=0||t.indexOf("mine")>=0);} // CHECK which objectives need a concerned body
+function objOf(c){return{c:c.code,en:c.en,desc:"",res:1};}
+function fresh(){return{screen:"dash",step:1,prog:0,started:false,F:{},errs:{},
+  objs:co().objs.map(objOf),branches:[],shs:[],bod:[],sh:null,gen:{aoa:0,moa:0,app:0},ups:{},
+  stage:"draft",prompts:[],feedback:[],toast:null,helpShown:"",mails:[],pay:{},regNo:"",regISO:"",regDate:"",appNo:"",autoW:{},genObj:false};}
+function prog(n){if(n>S.prog)S.prog=n;}
+function note(kind,title,explain,law){
+  S.feedback=S.feedback.filter(f=>f.title!==title);
+  S.feedback.unshift({kind,title,explain,law});
+  if(kind!=="good"&&!S.prompts.some(p=>p.title===title&&p.kind===kind))S.prompts.push({kind,title,explain,law});
+}
+function bad(title,explain,law){note("bad",title,explain,law);renderCoach();}
+function good(title,explain,law){note("good",title,explain,law);}
+function info(title,explain,law){note("info",title,explain,law);}
+function toast(msg,isbad){S.toast={msg,isbad};renderLayer();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;renderLayer();},3200);}
+function renderLayer(){$("#layer").innerHTML=(OV?renderOverlay():"")+(S.toast?`<div class="toast ${S.toast.isbad?"bad":""}" role="status">${esc(S.toast.msg)}</div>`:"");}
+const F=n=>S.F[n]===undefined?"":S.F[n];
+function nn(v){const x=+String(v==null?"":v).replace(/,/g,"");return isNaN(x)?0:x;}
+function fee(a){for(const [lim,f] of CFG.feeSlabs){if(a<=lim)return{amt:f,confirmed:lim===100000};}return{amt:CFG.feeSlabs[CFG.feeSlabs.length-1][1],confirmed:false};}
+function sharesOf(v){const r=nn(F("capRate"));return r>0&&nn(v)?Math.floor(nn(v)/r):0;}
+function issuedShares(){return sharesOf(F("capIssued"));}
+function allocated(){return S.shs.reduce((a,s)=>a+s.shares,0);}
+function fmtDate(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
+function nameLeft(){const a=co().ap;if(!a)return null;const d=new Date(a);if(isNaN(d))return null;return CFG.nameWindow-Math.floor((Date.now()-d.getTime())/864e5);}
+function ageOn(iso){const d=new Date(iso);if(isNaN(d.getTime()))return -1;const n=new Date();let a=n.getFullYear()-d.getFullYear();const m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a;}
+const isNe=s=>/^[\u0900-\u097F\s.'\-]+$/.test(String(s||"").trim());
+function digits(v){let d=String(v||"").replace(/\D/g,"");if(d.length>10&&d.indexOf("977")===0)d=d.slice(3);return d;}
+const okPhone=v=>{const d=digits(v);return d.length>=7&&d.length<=10;};
+const okMobile=v=>/^9[6-8]\d{8}$/.test(digits(v));
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
+function hash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return String(h);}
+const KL={};PF_KINDS.forEach(k=>{KL[k.k]=k.t;});
+const kindLabel=k=>KL[k]||k||"file";
+const aKind=k=>{const l=kindLabel(k);return (/^(MOA|[aeiou])/i.test(l)?"an ":"a ")+l;};
+const trayFiles=()=>OCR.get().files||[];
+const trayFile=name=>trayFiles().find(f=>f.name===name);
+function ownerName(nid){if(nid==="other")return"someone who is not a founder";const s=S.shs.find(x=>x.nid===nid);return s?s.en:(nid||"nobody");}
+function capNums(){return{auth:nn(F("capAuth")),issued:nn(F("capIssued")),paid:nn(F("capPaid")),rate:nn(F("capRate"))};}
+function objText(){return S.objs.map(o=>(o.c?o.c+" ":"")+o.en+(o.desc?" ("+o.desc+")":""));}
+
+/* ===================== STORE SYNC (Phase 2 outputs) ===================== */
+/* The Document Studio opens in another tab and writes to local storage. This page keeps its own copy,
+   so pull the Studio's entries (gen, My files, shareholder emails) in before anything reads or writes them. */
+function pullStore(){
+  try{const raw=window.localStorage.getItem("ocr_sim_v2");if(!raw)return;const o=JSON.parse(raw);if(!o||o.v!==2)return;
+    const m=OCR.get();
+    if(o.gen&&typeof o.gen==="object")m.gen=o.gen;
+    if(Array.isArray(o.files))m.files=o.files;
+    const sp=(o.p2&&o.p2.people)||[];
+    sp.forEach(x=>{const s=S.shs.find(y=>y.nid===x.nid);if(s&&typeof x.email==="string"&&x.email!==s.email)s.email=x.email;});
+  }catch(e){}
+}
+function syncP2(){
+  if(!S.started)return;
+  pullStore();
+  const c=capNums();
+  const people=S.shs.map(s=>({nid:s.nid,en:s.en,ne:s.ne,father:s.father,gf:s.gf,dob:s.dob,gender:s.gender,cit:s.cit,citDist:s.citDist,dist:s.dist,prov:s.prov,local:s.local,ward:s.ward,tole:s.tole,phone:s.phone,email:s.email,shares:s.shares,role:s.roles.join(", "),isDirector:s.roles.indexOf("Director")>=0,type:s.type}));
+  const o={
+    address:{prov:F("addrprov"),dist:F("addrdist"),local:F("addrlocal"),ward:F("addrward"),tole:F("addrtole"),phone:F("addrphone"),email:F("addremail"),web:F("addrweb"),fax:F("addrfax"),pobox:F("addrpobox")},
+    capital:{auth:c.auth||"",issued:c.issued||"",paid:c.paid||"",rate:c.rate||""},
+    people:people,
+    bodCount:+F("bodCount")||"",
+    directors:S.bod.map(d=>({nid:d.nid,name:d.name,from:d.from,to:d.to,verified:!!d.ver})),
+    branches:S.branches.slice(),
+    witnesses:[].concat.apply([],S.shs.map(s=>s.wit.map(w=>({forNid:s.nid,name:w.name,idtype:w.idtype,idno:w.idno,file:w.file})))),
+    drafter:{en:F("drEn"),ne:F("drNe"),phone:F("drPhone"),idtype:F("drIdType"),idno:F("drIdNo"),post:F("drPost")},
+    docDate:F("docDate").trim()?OCRDocs.ne(F("docDate").trim()):"",
+    stage:S.stage
+  };
+  if(S.regNo){o.regNo=S.regNo;o.regDate=S.regDate;o.regDateISO=S.regISO;}
+  OCR.patch("p2",o);
+  /* Studio overrides: only fill the witness when the Studio has none, and carry objectives added at registration */
+  const g=OCR.get().gen||{},gp={};
+  let w=null;S.shs.forEach(s=>{if(!w&&s.wit.length)w=s.wit[0];});
+  if(w){
+    if(!g.witnessName||g.witnessName===S.autoW.n){gp.witnessName=w.name;S.autoW.n=w.name;}
+    if(!g.witnessCit||g.witnessCit===S.autoW.c){gp.witnessCit=w.idno;S.autoW.c=w.idno;}
+  }
+  const changed=S.objs.some(x=>!x.res||x.desc);
+  if(changed){gp.objectives=objText();S.genObj=true;}else if(S.genObj){gp.objectives=null;S.genObj=false;}
+  if(Object.keys(gp).length)OCR.patch("gen",gp);
+}
+
+/* ===================== FORM HELPERS ===================== */
+function inp(n,l,o){o=o||{};const e=S.errs[n];return `<div><label for="f_${n}">${l}${o.opt?' <span class="small">(optional)</span>':""}</label><input id="f_${n}" data-f="${n}" ${o.rr?'data-rr="1"':""} type="${o.t||"text"}" value="${esc(F(n))}" ${o.ro?"readonly":""} ${o.ph?`placeholder="${esc(o.ph)}"`:""} autocomplete="off"><div class="err">${e?esc(e):""}</div></div>`;}
+function sel(n,l,opts,o){o=o||{};const v=F(n),e=S.errs[n];return `<div><label for="f_${n}">${l}${o.opt?' <span class="small">(optional)</span>':""}</label><select id="f_${n}" data-f="${n}"><option value="">Choose Option...</option>${opts.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select><div class="err">${e?esc(e):""}</div></div>`;}
+function addr(p){const pv=F(p+"prov");return `<div class="row">${sel(p+"prov","Province",PROV)}${sel(p+"dist","District",PD[pv]||[])}${inp(p+"local","Local level (municipality or rural municipality)")}${sel(p+"ward","Ward no.",WARDS)}</div>`;}
+function addrOK(p){let ok=true;["prov","dist","local","ward"].forEach(k=>{if(!F(p+k).trim()){S.errs[p+k]="Required";ok=false;}});return ok;}
+function chrome(){const c=co();return `<div class="ptop"><div class="logo"><svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 5v11c0 9-6 15-15 18C11 34 5 28 5 19V8z" fill="#fff" stroke="#9db9ee" stroke-width="2"/><path d="M12 24l6-9 4 6 3-4 5 7z" fill="#12306a"/></svg><span>OCR Online Portal <small style="opacity:.8">(practice simulation)</small></span></div><div class="nav"><span>Dashboard</span><span>Documents</span>${S.stage==="approved"?"<span>Post-registration</span>":""}</div><div class="right"><button type="button" data-act="inbox">Practice inbox${S.mails.some(m=>!m.read)?" (new)":""}</button><span>${esc(c.username||"practice user")}</span></div></div>`;}
+
+/* ===================== DOCUMENT TEXT (viewer for signed documents) ===================== */
+function docPrev(k){const d=OCRDocs.generate(k);return `<div class="docprev" lang="ne">${OCRDocs.highlight(d.text)}</div>`;}
+function genWarn(d){return d.missing.length?`<div class="fb bad"><b>Empty fields in this document (${d.missing.length})</b>${esc(d.missing.join(", "))}. The yellow brackets in the text show where. Fill them in the Document Studio, then add the document to My files again.</div>`:`<div class="fb good"><b>No empty fields.</b>This draft has every field filled in.</div>`;}
+
+/* ===================== SCREENS ===================== */
+function scrPick(){
+  if(!S.pkObjs)S.pkObjs=co().objs.map(o=>o.code).filter(Boolean);
+  const c=co(),sec=OCR.NSIC.map(o=>`<tr><td><input type="checkbox" data-pkobj="${o[0]}" ${(S.pkObjs||[]).indexOf(o[0])>=0?"checked":""} aria-label="Select ${o[0]}"></td><td>${o[0]}</td><td>${esc(o[1])}</td></tr>`).join("");
+  return chrome()+`<div class="pbody"><div class="panel"><h2 style="margin-top:0;color:var(--navy)">Pick up from here</h2><p>The portal needs a few facts from Phase 1 and cannot find them. Type them here. You can also <a href="OCR_Simulation_Phase1_Account_and_Name_Reservation.html">do Phase 1 first</a>.</p>
+  <div class="row">${inp("pkEn","Company name in English (without Private Limited)")}${inp("pkNe","Company name in Nepali")}</div>
+  ${sel("pkType","Company type",CFG.types)}
+  <h3 class="sec" style="margin-top:1rem">Objectives <span class="small">(choose at least one)</span></h3><div class="err">${esc(S.errs.pkObj||"")}</div>
+  <div style="max-height:14rem;overflow:auto"><table><thead><tr><th></th><th>NSIC code</th><th>NSIC objective (English)</th></tr></thead><tbody>${sec}</tbody></table></div>
+  <p style="margin-top:1rem"><button class="btn" type="button" data-act="pkSave">Save and continue</button></p></div></div>`;}
+function scrAlready(){
+  const p2=OCR.get().p2||{};
+  return chrome()+`<div class="pbody final"><div class="panel"><h2>Phase 2 is already complete</h2><p><b>${esc(dispEn())}</b> is registered. Registration no.: <b>${esc(p2.regNo||"")}</b>. Date: ${esc(p2.regDate||"")}.</p><p class="small">Your entries are kept in this browser. Phase 3 reads them.</p>
+  <p><a class="btn" href="OCR_Simulation_Phase3_Post_Registration.html">Continue to Phase 3</a> <a class="btn sec" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a> <button class="btn grey" type="button" data-act="restart">Run it again</button></p></div></div>`;}
+function scrDash(){
+  const st=S.stage,c=co(),left=nameLeft(),expired=left!==null&&left<=0;
+  const bdg={draft:'<span class="badge draft">DRAFT</span>',submitted:'<span class="badge sub">SUBMITTED</span>',query:'<span class="badge no">DOCUMENT REQUESTED</span>',pay:'<span class="badge draft">PAYMENT PENDING</span>',paid:'<span class="badge sub">PAID, UNDER REVIEW</span>',approved:'<span class="badge ok">APPROVED</span>'}[st];
+  const cta={draft:expired?`<a class="btn sec" href="OCR_Simulation_Phase1_Account_and_Name_Reservation.html">Go to Phase 1</a>`:`<button class="btn sec" type="button" data-act="openReg">Continue</button>`,submitted:`<button class="btn sec" type="button" data-act="openStatus">View Details</button>`,query:`<button class="btn sec" type="button" data-act="openQuery">View request</button>`,pay:`<button class="btn sec" type="button" data-act="openPay">Pay now</button>`,paid:`<button class="btn sec" type="button" data-act="openStatus">View Details</button>`,approved:`<button class="btn sec" type="button" data-act="openStatus">View Details</button>`}[st];
+  const ap=st==="approved";
+  const nm=expired&&!ap?'<span class="badge no">EXPIRED</span>':'<span class="badge ok">APPROVED</span>';
+  const nmNote=ap||left===null?"":(expired?`<p class="red small">The reserved name has expired. In the real portal you would have to reserve a name again.</p>`:`<p class="red small">${left} day${left===1?"":"s"} remaining before reserved name expires.</p>`);
+  return chrome()+`<div class="pbody"><div class="welcome"><h1>Welcome to Office of the Company Registrar</h1></div>
+  <div class="usercard"><b>${esc(dispEn())}</b> (${esc(dispNe())})<br><span class="small">Company Type: ${esc(c.type)} | OCR office: ${esc(c.office||plan().office||"N/A")} | Registration No.: ${ap?esc(S.regNo):"N/A"} | Registration date: ${ap?esc(S.regDate):"N/A"}</span></div>
+  <div class="cards"><div class="panel"><p><b>Name Reservation</b> ${nm}</p>${nmNote}<button class="btn sec" type="button" data-act="nameInfo">View Details</button></div>
+  <div class="panel"><p><b>Company Registration</b> ${bdg}</p><p class="small">Provide your company details to complete the company registration process.</p>${cta}</div>
+  ${ap?`<div class="panel"><p><b>Signed Documents</b></p><p class="small">Your certificate and registration documents.</p><button class="btn sec" type="button" data-act="signedDocs">Open</button></div><div class="panel"><p><b>Post-registration activities</b></p><p class="small">After registration there are steps to complete, such as tax, labour and annual filings.</p><button class="btn" type="button" data-act="toPhase3">Get Started</button></div>`:""}
+  </div></div>`;}
+function stepper(){return `<div class="stepper">${STEPN.map((t,i)=>`<span class="${i+1===S.step?"on":i+1<S.step?"ok":""}">${i+1}. ${t}</span>`).join("")}</div>`;}
+function genCard(k){
+  const d=OCRDocs.generate(k),inTray=trayFiles().find(f=>f.kind===k&&f.source==="generated");
+  const extra=k==="aoa"?"It also needs governance fields (board term, quorum, transfer rule, director pay) from the Document Studio.":k==="moa"?"The witness and the date also appear in it.":"It lists the subscribers and the documents attached.";
+  return `<div class="panel"><p><b>${esc(d.label)}</b> ${S.gen[k]?'<span class="badge ok">previewed</span>':""}</p><p class="small">${extra}</p><p class="small">${d.missing.length?`<span class="red">${d.missing.length} empty field(s):</span> ${esc(d.missing.slice(0,4).join(", "))}${d.missing.length>4?"...":""}`:"No empty fields."}</p><p class="small">${inTray?(inTray.complete?"In My files (complete when added).":"In My files, but it had empty fields when added."):"Not in My files yet."}</p>
+  <button class="btn sec sm" type="button" data-act="genPrev" data-k="${k}">Preview</button> <button class="btn sec sm" type="button" data-act="genDl" data-k="${k}" data-fmt="doc">Download .DOC</button> <button class="btn sec sm" type="button" data-act="genDl" data-k="${k}" data-fmt="txt">Download .TXT</button> <button class="btn green sm" type="button" data-act="genAdd" data-k="${k}">Add to My files</button></div>`;}
+function wiz(){
+  const n=S.step;let b="";
+  if(n===1){const off=co().office||plan().office||"";
+    b=`<h3 class="sec">Office address</h3><p class="small">Type the registered office of your practice company.${off?` The OCR office you chose earlier: <b>${esc(off)}</b>.`:""}</p>${addr("addr")}<div class="row">${inp("addrtole","Tole / street")}${inp("addrphone","Phone number")}${inp("addrfax","Fax number",{opt:1})}${inp("addrpobox","P.O. box number",{opt:1})}</div><div class="row">${inp("addremail","Email",{opt:1,t:"email",ph:"name@yourcompany.example"})}${inp("addrweb","Website",{opt:1})}</div><h3 class="sec" style="margin-top:1rem">Board of directors</h3>${sel("bodCount","Number of directors",Array.from({length:CFG.boardMax},(_,i)=>String(i+1)))}`;}
+  if(n===2){const rows=S.branches.map((x,i)=>`<tr><td>${esc(x.prov)}</td><td>${esc(x.dist)}</td><td>${esc(x.local)}</td><td>${esc(x.ward)}</td><td><button class="btn grey sm" type="button" data-act="delBranch" data-i="${i}">Delete</button></td></tr>`).join("");
+    b=`<h3 class="sec">Company branches <span class="small">(optional)</span></h3><p class="small">If your company has no branch you can leave this section empty.</p><p><button class="btn green sm" type="button" data-act="addBranch">+ Add Branch</button></p><table><thead><tr><th>Province</th><th>District</th><th>Local level</th><th>Ward</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="small">No information yet.</td></tr>'}</tbody></table>`;}
+  if(n===3){const rows=S.objs.map((o,i)=>`<tr><td>${esc(o.c||"-")}</td><td>${esc(o.en)}${o.desc?`<br><span class="small">Description: ${esc(o.desc)}</span>`:""}</td><td><button class="btn sec sm" type="button" data-act="descObj" data-i="${i}">${o.desc?"Edit":"Add"} description</button> <button class="btn grey sm" type="button" data-act="delObj" data-i="${i}">Delete</button></td></tr>`).join("");
+    b=`<h3 class="sec">Objective details <button class="btn green sm" type="button" data-act="addObj" style="float:right">+ Add Objectives</button></h3><p class="small">Objectives from your name reservation are shown here. You can add more and add a description to each one.</p><table><thead><tr><th>NSIC code</th><th>NSIC objective (English)</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>`;}
+  if(n===4){const ft=(k,t)=>`<div class="row"><div><label for="f_cap${k}">${t} (Rs.)</label><input id="f_cap${k}" data-f="cap${k}" data-rr="1" type="text" inputmode="numeric" value="${esc(F("cap"+k))}" autocomplete="off"><div class="err">${esc(S.errs["cap"+k]||"")}</div></div><div><label>Number of shares</label><input type="text" readonly value="${sharesOf(F("cap"+k))||""}"></div></div>`;
+    b=`<h3 class="sec">Capital structure</h3><p class="small">A private company enters its authorised, issued and paid-up capital. Type your own practice amounts.</p><div class="row">${inp("capRate","Face value of one share (Rs.)",{rr:1,ph:"Whole rupees"})}</div>${ft("Auth","Authorised capital")}${ft("Issued","Issued capital")}${ft("Paid","Paid-up capital")}`;}
+  if(n===5){const tot=issuedShares(),al=allocated(),pl=+plan().founderCount||0;
+    const rows=S.shs.map((s,i)=>`<tr><td>${esc(s.en)}</td><td>${s.type==="np"?"Nepali":s.type==="nr"?"Non-resident Nepali":"Foreign"}, individual</td><td>${s.shares}</td><td>${esc(s.roles.join(", "))}</td><td><button class="btn grey sm" type="button" data-act="shDel" data-i="${i}">Delete</button></td></tr>`).join("");
+    const bro=S.bod.map((d,i)=>`<tr><td>${esc(d.name)}</td><td>${d.years}</td><td>${d.ver?'<span class="badge ok">Phone verified</span>':`<button class="btn sec sm" type="button" data-act="verPhone" data-i="${i}">Verify phone no.</button>`}</td><td><button class="btn grey sm" type="button" data-act="dirDel" data-i="${i}">Delete</button></td></tr>`).join("");
+    b=`<h3 class="sec">Company shareholders <button class="btn green sm" type="button" data-act="shOpen" style="float:right">+ Add New Shareholder</button></h3>
+    <div class="pills"><span class="pill a">Total issued shares: ${tot||"N/A"}</span><span class="pill b">Shareholders' total shares: ${al}</span><span class="pill c">Remaining to allot: ${tot?tot-al:"N/A"}</span></div>${pl?`<p class="small">Your plan on the Start page: ${pl} founder(s).</p>`:""}
+    <table><thead><tr><th>Shareholder</th><th>Residence / entity</th><th>Shares</th><th>Roles</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="small">No information yet.</td></tr>'}</tbody></table>
+    <h3 class="sec" style="margin-top:1rem">Board of directors <span class="small">(declared: ${esc(F("bodCount")||"not set")}; at least one director's phone number must be verified)</span> <button class="btn green sm" type="button" data-act="dirOpen" style="float:right">+ Add Director</button></h3>
+    <table><thead><tr><th>Director</th><th>Term (years)</th><th>Phone</th><th>Action</th></tr></thead><tbody>${bro||'<tr><td colspan="4" class="small">No information yet.</td></tr>'}</tbody></table>`;}
+  if(n===6)b=`<h3 class="sec">Drafter (legal practitioner)</h3><div class="row">${inp("drEn","Name (English)")}${inp("drNe","Name (Nepali)")}${inp("drPhone","Contact number")}</div><div class="row">${sel("drIdType","ID document type",["Citizenship","Passport","Bar Council ID"])}${inp("drIdNo","ID number")}${inp("drPost","Designation")}</div>`;
+  if(n===7)b=`<h3 class="sec">Generate documents</h3><p class="small">The portal writes these Nepali documents from the details you entered. Preview each one. Empty fields show as yellow brackets. Add each to My files so you can attach it in the next step.</p>
+    <div class="row" style="align-items:end">${inp("docDate","Date written on the documents (BS)",{rr:1,ph:"YYYY-MM-DD"})}<div style="flex:0 0 auto"><a class="btn sec" href="generator.html" target="_blank" rel="noopener" style="margin-bottom:1rem">Open the Document Studio</a></div></div>
+    <p class="small">Need the witness address, advocate licence or governance fields? Fill them in the Document Studio. Then come back and press Add to My files again.</p><div class="cards">${KINDS_GEN.map(genCard).join("")}</div>`;
+  if(n===8){const rows=SLOTS.map((s,i)=>`<tr><td>${i+1}</td><td>${s.t}</td><td>PDF, 5 MB</td><td>${S.ups[s.id]?`<span class="badge ok">${esc(S.ups[s.id])}</span>`:'<span class="badge no">N/A</span>'}</td><td>${s.req?"Yes":"No"}</td><td><button class="btn sec sm" type="button" data-act="upSlot" data-s="${s.id}">Upload</button></td></tr>`).join("");
+    const tray=trayFiles().map(f=>`<tr><td>${esc(f.name)}</td><td>${f.source==="generated"?"Generated":"Practice"}${f.source==="generated"&&f.complete===false?' <span class="badge no">empty fields</span>':""}</td><td>${esc(kindLabel(f.kind))}${f.ownerNid?" ("+esc(ownerName(f.ownerNid))+")":""}</td><td><button class="btn grey sm" type="button" data-act="rmFile" data-id="${esc(f.id)}">Remove</button></td></tr>`).join("");
+    b=`<h3 class="sec">Document details</h3><table><thead><tr><th>#</th><th>Document type</th><th>Size</th><th>File</th><th>File required?</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>
+    <h3 class="sec" style="margin-top:1rem">My files <button class="btn green sm" type="button" data-act="upSlot" data-s="" style="float:right">+ Add a practice file</button></h3><table><thead><tr><th>File</th><th>Source</th><th>Type</th><th></th></tr></thead><tbody>${tray||'<tr><td colspan="4" class="small">Nothing here yet. Generate documents in step 7 or add a practice file.</td></tr>'}</tbody></table>`;}
+  if(n===9){const c=capNums(),f=fee(c.auth),cc=co();
+    b=`<h3 class="sec">Revenue information</h3><div class="panel"><table><tr><th>Amount</th><th>Revenue type</th><th>Basis</th></tr><tr><td>${inr(f.amt)}</td><td>FLAT</td><td>Authorised capital ${inr(c.auth)}${f.confirmed?"":" (indicative slab, check the OCR schedule)"}</td></tr></table><p class="small">You pay this after the OCR approves your application for review.</p></div>
+    <h3 class="sec">Application preview</h3><div class="panel small"><b>${esc(dispEn())}</b><br>Office: Ward ${esc(F("addrward"))}, ${esc(F("addrlocal"))}, ${esc(F("addrdist"))}<br>Directors declared: ${esc(F("bodCount"))} | Added: ${S.bod.length}<br>Objectives: ${S.objs.map(o=>esc(o.c||o.en)).join(", ")}<br>Capital: authorised ${inr(c.auth)}, issued ${inr(c.issued)}, paid-up ${inr(c.paid)}<br>Shareholders: ${S.shs.map(s=>esc(s.en)+" ("+s.shares+")").join(", ")}<br>Legal practitioner: ${esc(F("drEn"))}<br>Documents attached: ${Object.keys(S.ups).length}</div>`;}
+  const last=n===9;
+  return chrome()+`<div class="pbody"><h1 class="pt">Company Registration <span class="small">| ${esc(dispEn())} <span class="badge draft">DRAFT</span></span></h1>${stepper()}<div class="panel">${b}</div>
+   <p><button class="btn grey" type="button" data-act="back2dash">Cancel</button> ${n>1?'<button class="btn grey" type="button" data-act="prev">Previous</button> ':""}<button class="btn" type="button" data-act="${last?"submitReg":"next"}">${last?"Submit":"Next"}</button></p></div>`;}
+function scrStatus(){
+  const m={submitted:["SUBMITTED","sub","Your application has been submitted and is waiting for review."],paid:["PAID, UNDER REVIEW","sub","Your payment is verified. The OCR is completing its review."],approved:["APPROVED","ok","Your company is registered."]}[S.stage]||["SUBMITTED","sub",""];
+  return chrome()+`<div class="pbody"><h1 class="pt">Company Registration status</h1><div class="panel"><p><b>${esc(dispEn())}</b> <span class="badge ${m[1]}">${m[0]}</span></p><p>${m[2]}</p><p class="small">Use the OCR desk button in the coach panel to move this application on. In real life you wait for the OCR.</p><button class="btn" type="button" data-act="back2dash">Back to dashboard</button></div></div>`;}
+function scrQuery(){
+  const up=S.ups.q,names=S.objs.filter(needsOpinion).map(o=>o.c?o.c+" "+o.en:o.en).join("; ");
+  return chrome()+`<div class="pbody"><h1 class="pt">Additional Requested Document <span class="badge no">DOCUMENT REQUESTED</span></h1><div class="panel"><p><b>Message from the OCR</b></p><p>Please obtain the opinion and response of the concerned body for this objective and upload it with your application: ${esc(names)}.</p><p class="small">The OCR asks for this when an objective needs the view of another body. Industries such as education, health and mining usually need a licence from their own regulator as well.</p>
+  <table><thead><tr><th>Document type</th><th>Size</th><th>File</th><th>File required?</th><th>Action</th></tr></thead><tbody><tr><td>Opinion and response</td><td>5 MB</td><td>${up?`<span class="badge ok">${esc(up)}</span>`:'<span class="badge no">N/A</span>'}</td><td>Yes</td><td><button class="btn sec sm" type="button" data-act="upSlot" data-s="q">Upload</button></td></tr></tbody></table>
+  <p style="margin-top:1rem"><button class="btn grey" type="button" data-act="back2dash">Back</button> <button class="btn" type="button" data-act="qSubmit">Submit document</button></p></div></div>`;}
+function scrPay(){
+  const f=fee(capNums().auth);
+  return chrome()+`<div class="pbody"><h1 class="pt">Application No. ${esc(S.appNo)} | Payment <span class="badge draft">PAYMENT PENDING</span></h1><div class="cards" style="grid-template-columns:1fr 1fr">
+  <div class="panel"><h3 class="sec">Payment details</h3><p class="small">Please check your company's details before you pay.</p><p>Company: <b>${esc(dispEn())}</b><br>Address: ${esc(F("addrlocal"))}, ${esc(F("addrdist"))}<br>Amount to pay: <b>${inr(f.amt)}</b></p></div>
+  <div class="panel"><h3 class="sec">Payment method</h3>${sel("payBank","Bank",CFG.banks)}<label>Choose how to pay</label><div class="toggle"><button type="button" data-act="pm" data-v="on" class="${S.pay.how==="on"?"on":""}">Online payment</button><button type="button" data-act="pm" data-v="off" class="${S.pay.how==="off"?"on":""}">Offline payment</button></div><p style="margin-top:.8rem"><button class="btn" type="button" data-act="ebp" style="width:100%">Generate EBP code</button></p><p class="small">EBP is the portal's electronic bill payment code. The payment here is simulated. No money moves.</p></div></div>
+  <p><button class="btn grey" type="button" data-act="back2dash">Back</button></p></div>`;}
+function scrDone(){
+  const list=S.prompts.length?`<ul>${S.prompts.map(m=>`<li><span class="badge ${m.kind==="bad"?"no":"sub"}">${m.kind==="bad"?"Rule":"Note"}</span> <b>${esc(m.title)}</b> ${esc(m.explain)}${m.law?` <span class="small">(${esc(m.law)})</span>`:""}</li>`).join("")}</ul>`:"<p>The portal raised no prompts. Your entries followed the rules.</p>";
+  return chrome()+`<div class="pbody final"><div class="panel"><h2>Phase 2 complete</h2><p>You completed the nine registration steps, generated and attached your Nepali documents, paid the fee and received the certificate. Your company now exists as a separate legal person. Phase 3 covers what must be done after registration.</p>
+  <p><a class="btn" href="OCR_Simulation_Phase3_Post_Registration.html">Continue to Phase 3</a> <a class="btn sec" href="OCR_Simulation_Start_Here.html">Home</a> <a class="btn sec" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a></p>
+  <h3>What the portal flagged and why</h3>${list}
+  <h3>Take-away points</h3><ul><li>Reserve the name first and register within the name window. The OCR portal shows 90 days.</li><li>The objectives from the reservation carry into registration and cannot be deleted there. Choose them with care.</li><li>Capital must run in order: paid-up cannot exceed issued, and issued cannot exceed authorised.</li><li>Every subscriber needs a witness. At least one director's phone must be verified.</li><li>The certificate says that objectives needing approval or a licence need it from the competent authority. That is a separate step you handle with that authority.</li><li>Registration is under section 5 of the Companies Act, 2063.</li></ul>
+  <p><button class="btn sec" type="button" data-act="restart">Run it again</button></p></div></div>`;}
+
+/* ===================== OVERLAYS ===================== */
+const ov=(h,c)=>`<div class="overlay" data-act="ovbg"><div class="modal ${c||""}" role="dialog" aria-modal="true">${h}</div></div>`;
+function renderOverlay(){
+  if(!OV)return"";
+  if(OV.type==="inbox"){const l=S.mails.length?S.mails.map((m,i)=>`<p><button class="btn sec" type="button" data-act="openMail" data-i="${i}" style="width:100%;text-align:left">${m.read?"":"<b>New: </b>"}${esc(m.subject)}<br><small>${esc(m.from)}</small></button></p>`).join(""):'<p class="small">No messages yet.</p>';
+    let body=l;if(OV.open!=null&&S.mails[OV.open]){const m=S.mails[OV.open];body=`<p><button class="btn grey sm" type="button" data-act="mailBack">Back to inbox</button></p><div class="doc"><b>${esc(m.subject)}</b><br>From: ${esc(m.from)}<hr>${m.html}</div>`;}
+    return ov(`<h3>Practice inbox</h3><p class="small">Stands in for your real email and phone. Not part of the portal.</p>${body}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button>${(S.otp&&S.otpFor!=null&&S.bod[S.otpFor]&&!S.bod[S.otpFor].ver)?`<button class="btn" type="button" data-act="openOtp">Enter OTP</button>`:""}</div>`,"wide");}
+  if(OV.type==="obj"){const q=(OV.q||"").toLowerCase();const rows=OCR.NSIC.filter(o=>!q||o[0].indexOf(q)>=0||o[1].toLowerCase().indexOf(q)>=0).map(o=>`<tr><td><input type="checkbox" data-pick="${o[0]}" ${OV.pick.indexOf(o[0])>=0?"checked":""} ${S.objs.some(x=>x.c===o[0])?"disabled":""} aria-label="Select ${o[0]}"></td><td>${o[0]}</td><td>${esc(o[1])}</td></tr>`).join("");
+    return ov(`<h3>Select company objectives</h3><input id="oq" type="text" placeholder="Search all columns..." value="${esc(OV.q||"")}" autocomplete="off"><div style="max-height:16rem;overflow:auto"><table><thead><tr><th></th><th>NSIC code</th><th>NSIC objective (English)</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="small">Data not found.</td></tr>'}</tbody></table></div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="objSave">Save</button></div>`,"wide");}
+  if(OV.type==="desc"){const o=S.objs[OV.i];return ov(`<h3>Objective description</h3><p class="small">${esc(o.c)}: ${esc(o.en)}</p><label for="dt">Description</label><textarea id="dt" rows="4">${esc(OV.text||"")}</textarea><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="descSave">Save</button></div>`);}
+  if(OV.type==="branch")return ov(`<h3>Add branch</h3>${addr("br")}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="brSave">Save</button></div>`,"wide");
+  if(OV.type==="file")return renderFile();
+  if(OV.type==="gen"){const k=OV.k,d=OCRDocs.generate(k);return ov(`<h3>${esc(d.label)}</h3><p class="small">Practice draft in Nepali. Check every clause against the Companies Act, 2063 before any real filing.</p>${genWarn(d)}<div class="docprev" lang="ne">${OCRDocs.highlight(d.text)}</div><div class="acts"><a class="btn sec" href="generator.html" target="_blank" rel="noopener">Open the Document Studio</a><button class="btn sec" type="button" data-act="genDl" data-k="${k}" data-fmt="doc">Download .DOC</button><button class="btn sec" type="button" data-act="genDl" data-k="${k}" data-fmt="txt">Download .TXT</button><button class="btn green" type="button" data-act="genAdd" data-k="${k}">Add to My files</button><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");}
+  if(OV.type==="genConf")return ov(`<div style="font-size:2rem">&#9888;&#65039;</div><h3>Continue with these registration documents?</h3><p>The portal lets you download the Articles of Association (AOA), the Memorandum of Association (MOA) and the company registration application.</p><p>Add the finished ones to My files. You attach them in the next step. Documents with empty fields will be refused there.</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="genOk">Confirm</button></div>`,"c");
+  if(OV.type==="ebp")return ov(`<h3>Your EBP number is ${esc(OV.no)}</h3><p>Click continue to further process your payment.</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="ebpOk">Continue</button></div>`,"c");
+  if(OV.type==="subConf")return ov(`<div style="font-size:2rem">&#8505;&#65039;</div><h3>Confirmation!</h3><p>Are you sure you want to submit your application? You cannot change it after you confirm.</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="subOk">Confirm</button></div>`,"c");
+  if(OV.type==="docs"){return ov(`<h3>Signed documents</h3><table><thead><tr><th>Document</th><th>File</th><th></th></tr></thead><tbody>${[["Registration Certificate","certificate.pdf","cert"],["PAN Letter Documents","company_pan_letter.pdf","pan"],["Company Registration Letter Documents","letter.pdf","letter"],["MOA","MOA.pdf","moa"],["AOA","AOA.pdf","aoa"]].map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td><button class="btn sec sm" type="button" data-act="docView" data-k="${d[2]}">View</button></td></tr>`).join("")}</tbody></table><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`,"wide");}
+  if(OV.type==="cert"){const t=OV.k==="cert"?`<div class="doc"><div class="wm">PRACTICE COPY. NOT A REAL CERTIFICATE.</div><h4>Office of the Company Registrar<br>Certificate of Incorporation of Company</h4><p>Registration No.: ${esc(S.regNo)}</p><p>This Certificate of Incorporation has been issued to M/s ${esc(dispEn())}, a private limited company incorporated on ${esc(S.regDate)} under sub-section (1) of section 5 of the Companies Act, 2063.</p><p><b>Condition:</b> For objectives that need approval or a licence, the registered company must obtain it from the competent authority.</p></div>`:OV.k==="pan"?`<div class="doc"><div class="wm">PRACTICE COPY</div><h4>PAN letter</h4><p>The company's Permanent Account Number is registered with the tax office as part of the online registration. In the real portal this letter shows the PAN.</p></div>`:OV.k==="letter"?`<div class="doc"><div class="wm">PRACTICE COPY</div><h4>Company registration letter</h4><p>${esc(dispEn())} is registered. Keep this letter with your company records.</p></div>`:docPrev(OV.k);
+    return ov(`<h3>Document viewer</h3>${t}<div class="acts"><button class="btn grey" type="button" data-act="docsBack">Back</button></div>`,"wide");}
+  if(OV.type==="dir"){const el=S.shs.filter(s=>s.roles.indexOf("Director")>=0&&!S.bod.some(d=>d.nid===s.nid));
+    return ov(`<h3>Add new director</h3><label for="dn">Shareholder name</label><select id="dn" data-f="dirName"><option value="">Choose Option...</option>${el.map(s=>`<option value="${esc(s.nid)}" ${F("dirName")===s.nid?"selected":""}>${esc(s.en)}</option>`).join("")}</select><div class="err">${esc(S.errs.dirName||"")}</div><div class="row">${inp("dirFrom","Working period from",{t:"date"})}${inp("dirTo","Working period to",{t:"date"})}</div><p class="small">The working period must be between 1 and 4 years.</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="dirSave">Save</button></div>`);}
+  if(OV.type==="otp"){const sh=S.shs.find(s=>S.bod[S.otpFor]&&s.nid===S.bod[S.otpFor].nid);const d=sh?digits(sh.phone):"";
+    return ov(`<h3>Verify phone number</h3><p>Enter the OTP sent to the director's phone${d?" ("+esc(d.slice(0,2)+"******"+d.slice(-2))+")":""}. The code is in your practice inbox.</p><input id="otpv" type="text" inputmode="numeric" maxlength="6" style="width:10rem;letter-spacing:.3rem" autocomplete="off"><div class="err" id="otpe"></div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn sec" type="button" data-act="inbox">Open Practice Inbox</button><button class="btn" type="button" data-act="otpOk">Verify Phone No.</button></div>`,"c");}
+  if(OV.type==="sh")return renderSh();
+  return"";
+}
+function renderFile(){
+  const p=OV.pf,files=trayFiles(),slot=OV.slot;
+  const list=files.length?files.map(f=>{const body=`${esc(f.name)} <span class="badge ${f.source==="generated"?"sub":"draft"}">${f.source==="generated"?"Generated":"Practice"}</span>${f.source==="generated"&&f.complete===false?' <span class="badge no">Empty fields</span>':""} <span class="small">${esc(kindLabel(f.kind))}${f.ownerNid?", owner: "+esc(ownerName(f.ownerNid)):""}</span>`;
+    return slot?`<button type="button" data-act="filePick" data-id="${esc(f.id)}">${body}</button>`:`<div class="nofile">${body}</div>`;}).join(""):'<p class="small">My files is empty. Generate a document in step 7 or add a practice file below.</p>';
+  const kd=PF_KINDS.find(k=>k.k===p.kind),owners=S.shs.map(s=>[s.nid,s.en]);
+  if(S.sh&&S.sh.vnid&&!owners.some(o=>o[0]===S.sh.vnid))owners.push([S.sh.vnid,F("shEn")||S.sh.vnid]);
+  owners.push(["other","Someone who is not a founder"]);
+  const form=`<div class="addfile"><h3 class="sec">Add a practice file</h3><p class="small">Choose what kind of document it stands for. You may pick a file from your computer. Only its name is used. Nothing is read or sent.</p>
+   <label for="pfKind">Document type</label><select id="pfKind"><option value="">Choose Option...</option>${PF_KINDS.map(k=>`<option value="${k.k}" ${p.kind===k.k?"selected":""}>${esc(k.t)}</option>`).join("")}</select>
+   ${kd&&kd.own?`<label for="pfOwn">Whose document is it?</label><select id="pfOwn"><option value="">Choose Option...</option>${owners.map(o=>`<option value="${esc(o[0])}" ${p.own===o[0]?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`:""}
+   <label for="pfFile">File from your computer <span class="small">(optional)</span></label><input id="pfFile" type="file"><label for="pfName">Or type a file name <span class="small">(optional)</span></label><input id="pfName" type="text" value="${esc(p.tname||"")}" autocomplete="off"><div class="err">${esc(p.err||"")}</div><p><button class="btn green sm" type="button" data-act="pfAdd">Add to My files</button></p></div>`;
+  return ov(`<h3>${slot?"Choose a file to upload":"My files"}</h3><p class="small">${slot?"Pick a file from My files. The portal checks it against this slot.":"Files you can attach in the portal."}</p><div class="filelist">${list}</div>${form}<div class="acts"><button class="btn grey" type="button" data-act="fileCancel">${slot?"Cancel":"Close"}</button></div>`,"wide");}
+function renderSh(){
+  const h=S.sh,t=h.tab,fr=h.type==="fr",verified=h.vnid&&h.vnid===F("shNid").trim();
+  const tabs=["General information","Contact information","Witness details","Nominee","Required documents"].map((x,i)=>`<button type="button" data-act="shTab" data-t="${i+1}" class="${t===i+1?"on":""}">${x}</button>`).join("");
+  let b="";
+  if(t===1){b=`<label>Shareholder type</label><div class="toggle"><button type="button" data-act="shType" data-v="np" class="${h.type==="np"?"on":""}">Nepali</button><button type="button" data-act="shType" data-v="nr" class="${h.type==="nr"?"on":""}">Non-resident Nepali</button><button type="button" data-act="shType" data-v="fr" class="${h.type==="fr"?"on":""}">Foreign</button></div><div class="toggle"><button type="button" data-act="shEnt" data-v="ind" class="${h.ent==="ind"?"on":""}">Individual</button><button type="button" data-act="shEnt" data-v="co" class="${h.ent==="co"?"on":""}">Company</button></div>
+   <div class="row" style="align-items:end"><div>${inp("shNid",fr?"Passport number":"NID number",{ph:fr?"":"XXX-XXX-XXX-X"})}</div><div style="flex:0 0 auto"><button class="btn" type="button" data-act="nidVer" style="margin-bottom:1rem">${fr?"Confirm passport number":"Verify NID number"}</button></div></div>
+   ${verified?`<p class="small">The real portal fetches these details from the national ID system. Here, type your own practice details.</p>
+   <div class="row">${inp("shEn","Full name (English)")}${inp("shNe","Full name (Nepali)",{opt:fr})}</div>
+   <div class="row">${inp("shFather","Father's name",{opt:fr})}${inp("shGf","Grandfather's name",{opt:fr})}</div>
+   <div class="row">${inp("shDob","Date of birth",{t:"date"})}${sel("shGender","Gender",["Female","Male","Other"])}</div>
+   <div class="row">${inp("shCit",fr?"Passport details (country of issue in the next box)":"Citizenship number")}${fr?inp("shCitDist","Issuing country"):sel("shCitDist","Citizenship issued district",ALLD)}</div>`:'<p class="small">Verify the number to open the details.</p>'}
+   <h3 class="sec" style="margin-top:.8rem">Shareholder role</h3><div>${["Director","Promoter","Shareholder","Authorised signatory"].map(r=>`<label style="display:inline-flex;gap:.3rem;margin-right:1rem;color:var(--ink)"><input type="checkbox" data-role="${r}" ${h.roles.indexOf(r)>=0?"checked":""}> ${r}</label>`).join("")}</div>
+   <div class="row"><div><label>Share type</label><input type="text" readonly value="Ordinary (general) share"></div>${inp("shShares","Number of shares")}</div>`;}
+  if(t===2)b=`<h3 class="sec">Permanent address</h3>${addr("sc")}<div class="row">${inp("sctole","Tole / street",{opt:1})}${inp("scphone","Mobile phone",{opt:1})}${inp("scemail","Email",{opt:1,t:"email",ph:"name@yourcompany.example"})}</div><p class="small">A director needs a valid 10-digit mobile number. The OTP goes to it.</p>`;
+  if(t===3)b=`<h3 class="sec">Witness details</h3><table><thead><tr><th>Name</th><th>ID type</th><th>ID no.</th><th>ID file</th></tr></thead><tbody>${h.wit.map(w=>`<tr><td>${esc(w.name)}</td><td>${esc(w.idtype)}</td><td>${esc(w.idno)}</td><td>${esc(w.file)}</td></tr>`).join("")||'<tr><td colspan="4" class="small">No witness yet.</td></tr>'}</tbody></table><div class="row">${inp("witName","Witness full name")}${sel("witIdType","ID type",["Citizenship","Passport","National ID"])}${inp("witIdNo","ID number")}</div><p><button class="btn sec sm" type="button" data-act="upSlot" data-s="wit">Upload witness ID${h.witFile?": "+esc(h.witFile):""}</button> <button class="btn green sm" type="button" data-act="witAdd">Add witness</button></p>`;
+  if(t===4)b=`<h3 class="sec">Nominee <span class="small">(optional)</span></h3><p class="small">A nominee is the person who would take over the shares if the shareholder dies. You can leave this section empty.</p><div class="row">${inp("nomName","Nominee name",{opt:1})}${inp("nomRel","Relationship",{opt:1})}</div>`;
+  if(t===5)b=`<h3 class="sec">Required documents</h3><p class="small">Upload at least one identity document for this shareholder. A foreign shareholder needs the passport.</p><table><tbody>${SHDOCS.map(d=>`<tr><td>${d.t}</td><td>${h.docs[d.id]?`<span class="badge ok">${esc(h.docs[d.id].name)}</span>`:'<span class="badge no">N/A</span>'}</td><td><button class="btn sec sm" type="button" data-act="upSlot" data-s="${d.id}">Upload</button></td></tr>`).join("")}</tbody></table>`;
+  return ov(`<h3>Add new shareholder</h3><div class="tabs">${tabs}</div>${b}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button>${t>1?'<button class="btn grey" type="button" data-act="shPrev">Previous</button>':""}${t<5?'<button class="btn" type="button" data-act="shNext">Next</button>':'<button class="btn green" type="button" data-act="shSave">Update shareholder</button>'}</div>`,"wide");
+}
+
+/* ===================== COACH ===================== */
+const TASK={dash:()=>S.stage==="draft"?"Open the Company Registration card and click Continue.":S.stage==="pay"?"Pay the registration fee.":S.stage==="approved"?"Your company is registered. Open the signed documents, then start post-registration.":"Follow your application. Use the OCR desk when you are ready.",
+ pick:()=>"Type the Phase 1 facts the portal needs.",query:()=>"Upload the document the OCR asked for.",status:()=>"Your application is with the OCR. Use the OCR desk.",pay:()=>"Choose a bank and how to pay, then generate the EBP code.",done:()=>"Phase 2 complete.",already:()=>"Phase 2 is complete.",
+ wiz:()=>"Step "+S.step+" of 9: "+STEPN[S.step-1]+"."};
+const HELP={1:"Type the office address of your practice company. Choose how many directors it will have, from 1 to 11.",2:"A branch is optional. Skip it if the company has none.",3:"Reserved objectives cannot be deleted. You can add more, or add a short description to each.",4:"Type the face value of one share, then the three capital amounts. Paid-up cannot exceed issued, and issued cannot exceed authorised. Each amount must divide into whole shares.",5:"Add every founder. Their shares must add up to the issued shares exactly. Add the directors from your shareholders and verify at least one phone number.",6:"Type the legal practitioner who drafts and lodges the documents.",7:"Preview each document. Fill empty fields in the Document Studio. Then use Add to My files.",8:"Match each file to its slot. Finish generated documents first. Add practice files for the rest.",9:"Check the preview and the fee, then click Submit.",pay:"Pick a bank, choose Online or Offline, then click Generate EBP code.",query:"Add the opinion letter as a practice file, then upload it.",dash:"Click Continue on the Company Registration card.",pick:"Fill every box and tick at least one objective."};
+function summary(){
+  const c=co(),p=plan(),cp=capNums(),r=[];
+  r.push(["Company",esc(dispEn())+"<br>"+esc(dispNe())]);r.push(["Type",esc(c.type)]);
+  r.push(["Objectives",S.objs.map(o=>esc(o.c?o.c+" "+o.en:o.en)).join("; ")]);
+  if(p.founderCount)r.push(["Founders (plan)",p.founderCount+(p.foreignFounders?", with a foreign founder":"")]);
+  if(F("addrdist"))r.push(["Office",esc([F("addrtole"),F("addrlocal"),F("addrdist")].filter(Boolean).join(", "))]);
+  if(F("bodCount"))r.push(["Directors declared",esc(F("bodCount"))]);
+  if(cp.auth)r.push(["Capital","Authorised "+inr(cp.auth)+(cp.issued?", issued "+inr(cp.issued):"")+(cp.paid?", paid-up "+inr(cp.paid):"")+(cp.rate?". "+inr(cp.rate)+" a share.":"")]);
+  if(S.shs.length)r.push(["Shareholders",S.shs.map(s=>esc(s.en)+" ("+s.shares+")").join(", ")]);
+  if(F("drEn"))r.push(["Legal practitioner",esc(F("drEn"))]);
+  return `<table class="sumbox">${r.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join("")}</table>`;}
+function renderCoach(){
+  const ocr=(S.screen==="status"||S.screen==="dash")&&["submitted","paid"].indexOf(S.stage)>=0?`<div class="card"><b>OCR desk</b><p class="small" style="margin:.2rem 0">In real life you wait. Here, you decide when the OCR acts.</p><button type="button" class="btn" data-act="ocrAct">${S.stage==="submitted"?"Let the OCR review":"Let the OCR approve"}</button></div>`:"";
+  const steps=PROG.map((t,i)=>`<li class="${i<S.prog?"done":i===S.prog?"now":""}"><span class="dot"></span><span>${i+1}. ${esc(t)}</span></li>`).join("");
+  const fb=S.feedback.slice(0,4).map(f=>`<div class="fb ${f.kind}"><b>${esc(f.title)}</b>${esc(f.explain)}${f.law?`<div class="law">${esc(f.law)}</div>`:""}</div>`).join("");
+  $("#coach").innerHTML=`<div class="card"><h2>Your practice details</h2><p style="margin:.2rem 0">Phase 2 starts where Phase 1 ended. These are the details you typed. The portal checks them against the law and the portal rules.</p>${needsPickup()?"":summary()}</div>
+   <div class="card task"><h2>Your task now</h2><p style="margin:.2rem 0">${esc((TASK[S.screen]||TASK.dash)())}</p><button type="button" class="hintbtn" data-act="help">Show a hint</button><div class="small" style="margin-top:.4rem">${S.helpShown?esc(S.helpShown):""}</div></div>
+   ${ocr}${fb?`<div class="card"><h2>Prompts</h2>${fb}</div>`:""}<div class="card"><h2>Progress</h2><ul class="steps">${steps}</ul></div>`;
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  syncP2();
+  const fn={pick:scrPick,already:scrAlready,dash:scrDash,wiz:wiz,status:scrStatus,query:scrQuery,pay:scrPay,done:scrDone}[S.screen]||scrDash;
+  $("#portal").innerHTML=fn();renderLayer();renderCoach();
+  const oq=$("#oq");if(oq&&OV&&OV.focusQ){oq.focus();oq.setSelectionRange(oq.value.length,oq.value.length);}
+}
+function go(s){S.screen=s;S.errs={};S.helpShown="";OV=null;render();window.scrollTo(0,0);}
+/* The witness typed in the last run is copied into the Studio's overrides. Clear that copy so a new run starts clean. */
+function clearAutoWitness(){
+  const o=OCR.get(),w=((o.p2||{}).witnesses||[])[0],g=o.gen||{};if(!w)return;
+  const gp={};if(g.witnessName===w.name)gp.witnessName="";if(g.witnessCit===w.idno)gp.witnessCit="";
+  if(Object.keys(gp).length)OCR.patch("gen",gp);}
+function boot(){
+  S=fresh();OV=null;
+  if(OCR.isDone(2)&&(OCR.get().p2||{}).regNo)S.screen="already";
+  else{clearAutoWitness();OCR.set("p2",{});OCR.patch("gen",{objectives:null});if(needsPickup()){S.screen="pick";const c=co();S.F.pkEn=c.en;S.F.pkNe=c.ne;S.F.pkType=c.type;}}
+  render();
+}
+
+/* ===================== VALIDATION ===================== */
+function fail(title,explain,law){bad(title,explain,law);render();return false;}
+function genProblem(f){
+  if(!f||f.source!=="generated"||!OCRDocs.KINDS[f.kind])return null;
+  syncP2();const d=OCRDocs.generate(f.kind);
+  if(d.missing.length)return{t:"Document is not finished: "+f.name,m:"This generated document still has "+d.missing.length+" empty field(s): "+d.missing.slice(0,5).join(", ")+(d.missing.length>5?"...":"")+". An application with empty placeholders will be sent back. Fill them in the Document Studio, then press Add to My files again.",law:"OCR upload rule: documents must be complete and signed."};
+  if(f.sig&&f.sig!==hash(d.text))return{t:"Document is out of date: "+f.name,m:"You changed your entries after you added this copy to My files. Go back to step 7 and press Add to My files again so the document matches what you typed."};
+  return null;}
+function vStep(n){
+  S.errs={};
+  if(n===1){let ok=addrOK("addr");["addrtole","addrphone"].forEach(k=>{if(!F(k).trim()){S.errs[k]="Required";ok=false;}});if(!F("bodCount")){S.errs.bodCount="Required";ok=false;}
+    if(!ok)return fail("Required fields are empty.","The red messages show what is missing. Optional fields are marked optional.");
+    if(!okPhone(F("addrphone"))){S.errs.addrphone="Use 7 to 10 digits";return fail("Phone number is not valid.","Enter the office phone as 7 to 10 digits. A hyphen or the +977 code is fine.");}
+    if(F("addremail").trim()&&!okEmail(F("addremail"))){S.errs.addremail="Not a valid email";return fail("Email is not valid.","An email needs a name, an @ sign and a domain.");}
+    const bc=+F("bodCount");if(bc<CFG.boardMin||bc>CFG.boardMax)return fail("Board size is outside the limits.","A private company has between "+CFG.boardMin+" and "+CFG.boardMax+" directors.","Companies Act, 2063, section on the board of directors (CHECK the limits in the current Act).");
+    const off=co().office||plan().office||"",pv=F("addrprov");
+    if(off&&((/butwal/i.test(off)&&pv!=="Lumbini Province")||(/kathmandu/i.test(off)&&pv==="Lumbini Province")))info("Check the OCR office for this address.","You chose the "+off+" OCR office earlier, but the registered office is in "+F("addrdist")+" ("+pv+"). The registered office decides which OCR office handles the file. Make sure the two match.","CHECK the districts each OCR office covers.");}
+  if(n===3){if(!S.objs.length)return fail("No objectives.","A company needs at least one objective. The reserved ones cannot be removed.");}
+  if(n===4){const c=capNums();
+    if(!c.rate){S.errs.capRate="Enter the face value";return fail("Face value is missing.","Enter the value of one share. Every capital amount is divided by it to get the number of shares.");}
+    if(c.rate<1||c.rate%1!==0){S.errs.capRate="Use whole rupees";return fail("Face value must be a whole number of rupees.","Use whole rupees, for example 10 or 100.");}
+    if(c.auth<=0||c.issued<=0||c.paid<=0){["Auth","Issued","Paid"].forEach(k=>{if(!(nn(F("cap"+k))>0))S.errs["cap"+k]="Enter an amount above zero";});return fail("Capital fields are empty or not above zero.","Enter the authorised, issued and paid-up capital as positive amounts. Capital cannot be zero or negative.");}
+    S.F.capAuth=String(c.auth);S.F.capIssued=String(c.issued);S.F.capPaid=String(c.paid);S.F.capRate=String(c.rate);
+    if(c.issued>c.auth){S.errs.capIssued="Issued capital cannot be more than authorised capital.";return fail("Issued capital is higher than authorised capital.","You cannot issue more than the MOA authorises. Issued capital can never be greater than authorised capital.","OCR manual: issued capital should not be greater than authorised capital. Companies Act, 2063: shares are issued within the authorised capital.");}
+    if(c.paid>c.issued){S.errs.capPaid="Paid-up capital cannot be more than issued capital.";return fail("Paid-up capital is higher than issued capital.","Shareholders can pay only for shares that have been issued.","OCR manual: paid-up capital should not exceed authorised or issued capital.");}
+    if(c.auth%c.rate||c.issued%c.rate||c.paid%c.rate)return fail("Capital does not divide into whole shares.","Each amount must be a whole number of shares at the face value you typed ("+inr(c.rate)+").");
+    info("Authorised capital sets your fee.","The registration fee depends on authorised capital. At "+inr(c.auth)+" the indicative fee is "+inr(fee(c.auth).amt)+".");}
+  if(n===5){const tot=issuedShares(),al=allocated(),pl=+plan().founderCount||0;
+    if(!S.shs.length)return fail("No shareholders added.","Add every founder with the Add New Shareholder button. A company cannot exist without subscribers to its shares.");
+    if(isSingle()&&S.shs.length!==1)return fail("A single-proprietor company has one shareholder.","Your company type says Single Proprietor, but you added "+S.shs.length+". Keep one shareholder, or change the company type in Phase 1.","Companies Act, 2063 (one-person private company). CHECK the section.");
+    if(isMulti()&&S.shs.length<2)return fail("A multiple-proprietor company needs at least two shareholders.","Your company type says Multiple Proprietor, but you added only one. Add the other founders, or change the type in Phase 1.");
+    if(S.shs.length>CFG.maxShareholders)return fail("Too many shareholders for a private company.","A private company can have at most "+CFG.maxShareholders+" shareholders.","Companies Act, 2063, definition of a private company.");
+    if(pl&&S.shs.length!==pl)return fail("Shareholders do not match your plan.","On the Start page you planned "+pl+" founder(s) but you added "+S.shs.length+". Add or delete shareholders to match, or change the plan on the Home page.");
+    if(al!==tot)return fail("Allotted shares do not match issued shares.","Every issued share must be allotted to a shareholder. You issued "+tot+" shares and allotted "+al+". The red pill shows how many are left.");
+    const elig=S.shs.filter(s=>s.roles.indexOf("Director")>=0).length,bc=+F("bodCount");
+    if(bc>elig)return fail("Not enough shareholders with the Director role.","Step 1 says "+bc+" director(s), but only "+elig+" shareholder(s) have the Director role. Directors are chosen from the shareholders. Delete and re-add a shareholder with the Director role, or change the number in step 1.");
+    if(S.bod.length!==bc)return fail("Directors added do not match the number declared.","Step 1 says "+bc+" directors but you added "+S.bod.length+". The two must match.");
+    if(!S.bod.some(d=>d.ver))return fail("No director phone number is verified.","The portal needs at least one director's phone number verified by OTP.","OCR manual, section 1.5: at least one BOD phone number must be verified.");
+    const hasFr=S.shs.some(s=>s.type==="fr");
+    if(plan().foreignFounders===true&&!hasFr)info("Your plan has a foreign founder.","On the Start page you said a founder is foreign, but every shareholder here is Nepali. If that is a change of plan, fine. If not, add the foreign shareholder.");
+    if(plan().foreignFounders===false&&hasFr)info("Your plan had no foreign founder.","A foreign shareholder changes the company type to Foreign Investment and needs more approvals. Check that this is what you want.");}
+  if(n===6){let ok=true;["drEn","drNe","drPhone","drIdType","drIdNo","drPost"].forEach(k=>{if(!F(k).trim()){S.errs[k]="Required";ok=false;}});if(!ok)return fail("Legal practitioner details are incomplete.","Every field in this step is required. The portal needs the details of the person who drafts and lodges the documents.");
+    if(!isNe(F("drNe"))){S.errs.drNe="Write the name in Nepali (Devanagari)";return fail("Nepali name is not in Nepali script.","The Nepali name must be written in Devanagari letters.");}
+    if(!okPhone(F("drPhone"))){S.errs.drPhone="Use 7 to 10 digits";return fail("Contact number is not valid.","Enter 7 to 10 digits.");}
+    if(F("drIdType")!=="Bar Council ID")info("The drafter should be a legal practitioner.","The Bar Council ID is the identity that proves the drafter is a licensed advocate. You chose "+F("drIdType")+". You must still upload the Bar Council ID in step 8.");}
+  if(n===7){
+    if(!F("docDate").trim()){S.errs.docDate="Required";return fail("The date on the documents is empty.","The MOA, AOA and application carry a date. Type it before you continue.");}
+    if(!(S.gen.aoa&&S.gen.moa&&S.gen.app))return fail("You have not previewed all three documents.","Preview the AOA, the MOA and the application. These documents are what the founders sign, so read them first.");
+    const open=KINDS_GEN.map(k=>OCRDocs.generate(k)).filter(d=>d.missing.length);
+    if(open.length)info("Some documents still have empty fields.",open.map(d=>d.label+" ("+d.missing.length+")").join("; ")+". You can continue, but step 8 will refuse a document with empty fields.");}
+  if(n===8){
+    SLOTS.forEach(s=>{const nm=S.ups[s.id];if(nm&&!trayFile(nm))delete S.ups[s.id];});
+    const miss=SLOTS.filter(s=>s.req&&!S.ups[s.id]);if(miss.length)return fail("Required files are missing.","Upload: "+miss.map(m=>m.t).join(", ")+".");
+    for(const s of SLOTS){const nm=S.ups[s.id];if(!nm)continue;const g=genProblem(trayFile(nm));if(g)return fail(g.t,g.m,g.law);}}
+  return true;
+}
+
+/* ===================== ACTIONS ===================== */
+function fileOK(slot,f){
+  if(!/\.pdf$/i.test(f.name))return{t:"Not a PDF: "+f.name,m:"The portal accepts PDF files only, up to 5 MB each.",law:"OCR portal upload rule."};
+  let r=null;
+  if(slot==="wit"){if(f.kind!=="wit")r={t:"Wrong file chosen: "+f.name,m:"That is "+aKind(f.kind)+". This slot needs the witness's own identity document."};}
+  else if(slot==="q"){if(f.kind!=="opinion")r={t:"Wrong file chosen: "+f.name,m:"The OCR asked for the opinion and response of the concerned body. That file is "+aKind(f.kind)+"."};}
+  else if(SHDOCS.some(d=>d.id===slot)){const d=SHDOCS.find(x=>x.id===slot),nid=F("shNid").trim();
+    if(d.ok.indexOf(f.kind)<0)r={t:"Wrong file chosen: "+f.name,m:"That file is "+aKind(f.kind)+". This slot is for: "+d.t+"."};
+    else if(OWNK.indexOf(f.kind)>=0&&!f.ownerNid)r={t:"This file has no owner.",m:"Add it again as a practice file and say whose document it is."};
+    else if(OWNK.indexOf(f.kind)>=0&&f.ownerNid!==nid)r={t:"That file belongs to a different person.",m:"This file is marked as belonging to "+ownerName(f.ownerNid)+", not to the shareholder you are adding. Each shareholder needs their own identity document.",law:"Companies Act, 2063: each subscriber is identified by their own document."};}
+  else{const s=SLOTS.find(x=>x.id===slot);if(s.ok.indexOf("*")<0&&s.ok.indexOf(f.kind)<0)r={t:"Wrong file chosen: "+f.name,m:`That file is ${aKind(f.kind)}. It does not belong in "${s.t}".`};}
+  if(r)return r;
+  return genProblem(f);}
+function doneOv(){OV=null;render();}
+const A={
+  help(){S.helpShown=HELP[S.screen==="wiz"?S.step:S.screen]||"";renderCoach();},
+  closeOv(){OV=null;render();},
+  openOtp(){OV={type:"otp"};render();},
+  ovbg(el,ev){if(ev.target===el){OV=OV.back||null;render();}},
+  inbox(){OV={type:"inbox",open:null};renderLayer();},
+  openMail(el){OV.open=+el.dataset.i;S.mails[OV.open].read=true;render();},
+  mailBack(){OV.open=null;renderLayer();},
+  nameInfo(){const l=nameLeft();toast(l===null?"Name reservation approved. Registration must be completed in time.":l<=0?"The reserved name has expired.":"Name reservation approved. "+l+(l===1?" day":" days")+" left.",l!==null&&l<=0);},
+  openReg(){const l=nameLeft();if(l!==null&&l<=0){bad("The reserved name has expired.","A reserved name is held for "+CFG.nameWindow+" days. After that you must reserve a name again. Go back to Phase 1.","OCR portal: name reservation window.");return;}
+    S.started=true;prog(1);S.step=Math.max(S.step,1);go("wiz");},
+  back2dash(){go("dash");},
+  prev(){S.step=Math.max(1,S.step-1);S.errs={};render();},
+  next(){const n=S.step;if(!vStep(n))return;prog(n+1);
+    if(n===7){OV={type:"genConf"};render();return;}
+    if(n===2&&!S.branches.length)info("No branch needed.","Branches are optional. A company with no branch simply moves on.");
+    S.step=n+1;render();window.scrollTo(0,0);},
+  /* pick up from here */
+  pkSave(){S.errs={};const en=F("pkEn").trim(),ne=F("pkNe").trim(),ty=F("pkType"),ob=S.pkObjs||[];
+    if(!en)S.errs.pkEn="Required";if(!ne)S.errs.pkNe="Required";else if(!isNe(ne))S.errs.pkNe="Write the name in Nepali (Devanagari)";if(!ty)S.errs.pkType="Required";if(!ob.length)S.errs.pkObj="Choose at least one objective";
+    if(Object.keys(S.errs).length){bad("Some facts are missing.","The portal needs the company name in English and Nepali, the company type and at least one objective before you can register.");render();return;}
+    OCR.patch("p1",{companyNameEn:en,companyNameNe:ne,typeLabel:ty,objectives:ob.map(c=>{const x=OCR.nsicFind(c);return{code:c,en:x?x[1]:c};})});
+    S.objs=co().objs.map(objOf);go("dash");},
+  /* branches */
+  addBranch(){["brprov","brdist","brlocal","brward"].forEach(k=>delete S.F[k]);S.errs={};OV={type:"branch"};render();},
+  brSave(){S.errs={};if(!addrOK("br")){renderLayer();return;}S.branches.push({prov:F("brprov"),dist:F("brdist"),local:F("brlocal").trim(),ward:F("brward")});OV=null;toast("Branch added successfully !!");render();},
+  delBranch(el){S.branches.splice(+el.dataset.i,1);render();},
+  /* objectives */
+  addObj(){OV={type:"obj",pick:[],q:""};render();},
+  objSave(){const add=OV.pick;OV=null;const sec=plan().sector,before=S.objs.map(o=>String(o.c).slice(0,2));
+    add.forEach(c=>{const x=OCR.nsicFind(c);S.objs.push({c:c,en:x?x[1]:c,desc:"",res:0});});
+    let flagged=false;
+    add.forEach(c=>{const t=nsicTags(c);
+      if(sec&&sec!=="other"&&t&&t.indexOf(sec)<0){flagged=true;bad("Objective does not match your sector: "+c,"Your plan says the business is in the "+((OCR.SECTORS.find(s=>s.id===sec)||{}).label||sec)+" sector. Add only what the company will really do. The objectives go into the MOA.","Companies Act, 2063, s.18 (MOA) and s.21 (changing it).");}
+      else if(!sec||sec==="other"){if(before.length&&before.indexOf(c.slice(0,2))<0){info("Objective is in a different line of business: "+c,"It is in a different NSIC division from your reserved objectives. Add it only if the company will really do this work. Objectives go into the MOA.","Companies Act, 2063, s.18 (MOA).");}}});
+    if(add.some(c=>{const x=OCR.nsicFind(c);return x&&needsOpinion({c:c});}))info("Some objectives may need approval.","An objective in education, health or mining usually needs the opinion of the concerned body. The OCR may ask for it. You can upload it in step 8 to avoid the request.","Industry licensing rules (CHECK which objectives need approval).");
+    if(add.length&&!flagged)good("Objective added.","Objectives you add now can be deleted later. The ones from the reservation cannot.");
+    render();},
+  delObj(el){const o=S.objs[+el.dataset.i];
+    if(o.res){bad("Reserved objectives cannot be deleted.","Objectives added at name reservation stay in the registration. To change them you would have to go back through the OCR.","OCR manual, section 1.3.5.");return;}
+    S.objs.splice(+el.dataset.i,1);render();},
+  descObj(el){const o=S.objs[+el.dataset.i];OV={type:"desc",i:+el.dataset.i,text:o.desc};render();},
+  descSave(){S.objs[OV.i].desc=$("#dt").value.trim();OV=null;toast("Objective description saved successfully !!");render();},
+  /* shareholders */
+  shOpen(){
+    if(isSingle()&&S.shs.length>=1){bad("A single-proprietor company has one shareholder.","Your company type says Single Proprietor, so only one shareholder can be added.","Companies Act, 2063 (one-person private company). CHECK the section.");return;}
+    if(S.shs.length>=CFG.maxShareholders){bad("Too many shareholders for a private company.","A private company can have at most "+CFG.maxShareholders+" shareholders.");return;}
+    if(issuedShares()&&allocated()>=issuedShares()){bad("All issued shares are already allotted.","There is nothing left to allot. Delete a shareholder or raise the issued capital in step 4.");return;}
+    S.sh={tab:1,type:"np",ent:"ind",vnid:"",roles:[],wit:[],witFile:"",docs:{}};["shNid","shEn","shNe","shFather","shGf","shDob","shGender","shCit","shCitDist","shShares","sctole","scphone","scemail","scprov","scdist","sclocal","scward","witName","witIdType","witIdNo","nomName","nomRel"].forEach(k=>delete S.F[k]);S.errs={};OV={type:"sh"};render();},
+  shType(el){const v=el.dataset.v;
+    if(v==="fr"&&nepOnly()){bad("Foreign shareholder in an all-Nepali company.","Your company type is All Nepali Ownership. A foreign shareholder needs the Foreign Investment type and approval under the foreign investment law. Change the type in Phase 1, or add a Nepali shareholder.","Foreign Investment and Technology Transfer Act, 2075 (CHECK).");return;}
+    if(S.sh.type!==v){S.sh.type=v;S.sh.vnid="";delete S.F.shNid;}renderLayer();},
+  shEnt(el){if(el.dataset.v==="co"){bad("Company shareholders are not practised here.","A company holds shares through its registration number and a board decision. Add the individual founders in this simulation.");return;}S.sh.ent="ind";renderLayer();},
+  nidVer(){const v=F("shNid").trim(),fr=S.sh.type==="fr";S.errs={};
+    if(fr){if(!v){S.errs.shNid="Enter the passport number";bad("Passport number is empty.","Type the passport number of the foreign shareholder.");renderLayer();return;}}
+    else if(!/^\d{3}-\d{3}-\d{3}-\d$/.test(v)){S.errs.shNid="Use the pattern XXX-XXX-XXX-X";bad("NID number is not in the right pattern.","A National ID number has ten digits in the pattern XXX-XXX-XXX-X.");renderLayer();return;}
+    if(S.shs.some(s=>s.nid===v)){S.errs.shNid="This shareholder is already added.";bad("This shareholder is already added.","The same person cannot subscribe twice. Delete the first entry if you need to change it.");renderLayer();return;}
+    S.sh.vnid=v;toast(fr?"Passport number noted.":"NID number accepted.");renderLayer();},
+  shTab(el){const target=+el.dataset.t;S.errs={};while(S.sh.tab<target){const before=S.sh.tab;A.shNext();if(S.sh.tab===before)return;}S.sh.tab=target;renderLayer();},
+  shPrev(){S.sh.tab--;S.errs={};renderLayer();},
+  shNext(){const h=S.sh;S.errs={};const t=h.tab,fr=h.type==="fr";
+    if(t===1){
+      if(!h.vnid||h.vnid!==F("shNid").trim()){S.errs.shNid="Verify first.";fail2("ID not verified.","Verify the "+(fr?"passport":"NID")+" number, then type the person's details.");return;}
+      const req=fr?["shEn","shDob","shGender","shCit","shCitDist"]:["shEn","shNe","shFather","shGf","shDob","shGender","shCit","shCitDist"];
+      const miss=req.filter(k=>!F(k).trim());miss.forEach(k=>{S.errs[k]="Required";});
+      if(miss.length){fail2("Shareholder details are incomplete.","Fill every box in the General information tab.");return;}
+      if(F("shNe").trim()&&!isNe(F("shNe"))){S.errs.shNe="Write the name in Nepali (Devanagari)";fail2("Nepali name is not in Nepali script.","The Nepali name must be written in Devanagari letters.");return;}
+      const age=ageOn(F("shDob"));
+      if(age<0){S.errs.shDob="Enter a valid date";fail2("Date of birth is not valid.","Enter a real date of birth.");return;}
+      if(age<18){S.errs.shDob="Must be 18 or older";fail2("Subscriber is under 18.","A subscriber to the MOA must be an adult of at least 18 years.","Companies Act, 2063 and the Contract Act. CHECK the section.");return;}
+      if(S.shs.some(s=>s.cit===F("shCit").trim())){S.errs.shCit="Already used by another shareholder";fail2("Citizenship number already used.","Two shareholders cannot have the same citizenship number. Check what you typed.");return;}
+      if(!h.roles.length){fail2("No role chosen.","Choose at least one role for this person.");return;}
+      if(h.roles.indexOf("Shareholder")<0){fail2("Shareholder role is missing.","This person subscribes to shares, so tick the Shareholder role.");return;}
+      const sh=+F("shShares"),rem=issuedShares()-allocated();
+      if(!F("shShares").trim()||sh<1||sh%1!==0){S.errs.shShares="Enter a whole number of shares";fail2("Number of shares is not valid.","Type a whole number of shares, at least 1. Each shareholder must hold at least one share.");return;}
+      if(sh>rem){S.errs.shShares="Only "+rem+" shares are left to allot";fail2("Shares exceed what is left.",`Only ${rem} issued shares remain to be allotted.`);return;}
+      if(h.roles.indexOf("Promoter")<0)info("Subscribers are promoters.","Those who sign the MOA are the promoters of the company. You did not tick Promoter for this person. Check that this is what you mean.","Companies Act, 2063, definition of promoter (CHECK).");}
+    if(t===2){if(!addrOK("sc")){fail2("Contact information is incomplete.","Enter the permanent address of the shareholder.");return;}
+      if(F("scphone").trim()&&!okMobile(F("scphone"))){S.errs.scphone="Use a 10-digit mobile number starting 96, 97 or 98";fail2("Mobile number is not valid.","A mobile number has 10 digits and starts with 96, 97 or 98.");return;}
+      if(F("scemail").trim()&&!okEmail(F("scemail"))){S.errs.scemail="Not a valid email";fail2("Email is not valid.","An email needs a name, an @ sign and a domain.");return;}
+      if((h.roles.indexOf("Director")>=0||h.roles.indexOf("Authorised signatory")>=0)&&!okMobile(F("scphone"))){S.errs.scphone="A director needs a valid mobile number";fail2("A director needs a mobile number.","Directors and authorised signatories receive the OTP on their phone. Enter a valid 10-digit mobile number.","OCR manual, section 1.5.");return;}}
+    if(t===3){if(!h.wit.length){fail2("No witness added.","Each shareholder who signs the MOA needs a witness, with an ID document uploaded.","Companies Act, 2063: subscribers sign the MOA in the presence of a witness.");return;}}
+    h.tab++;renderLayer();},
+  witAdd(){const h=S.sh;S.errs={};["witName","witIdType","witIdNo"].forEach(k=>{if(!F(k).trim())S.errs[k]="Required";});
+    if(Object.keys(S.errs).length){renderLayer();return;}
+    const nm=F("witName").trim().toLowerCase(),idn=F("witIdNo").trim().toLowerCase();
+    if(nm===F("shEn").trim().toLowerCase()||nm===F("shNe").trim().toLowerCase()||idn===F("shCit").trim().toLowerCase()||idn===F("shNid").trim().toLowerCase()){S.errs.witName="The witness cannot be the subscriber";bad("A subscriber cannot witness their own signature.","The witness must be a different person from the subscriber.","Companies Act, 2063: subscribers sign the MOA in the presence of a witness.");renderLayer();return;}
+    if(!h.witFile){bad("Witness ID not uploaded.","Upload the witness's identity document before you add the witness.");renderLayer();return;}
+    h.wit.push({name:F("witName").trim(),idtype:F("witIdType"),idno:F("witIdNo").trim(),file:h.witFile});h.witFile="";["witName","witIdType","witIdNo"].forEach(k=>delete S.F[k]);toast("Witness added successfully !!");renderLayer();},
+  shSave(){const h=S.sh,fr=h.type==="fr";
+    for(const t of [1,2,3]){h.tab=t;A.shNext();if(h.tab===t)return;}
+    h.tab=5;const docs=Object.keys(h.docs).map(k=>h.docs[k]);
+    if(!docs.length){fail2("No identity document uploaded.","Upload at least one identity document for the shareholder.");return;}
+    if(fr&&!docs.some(d=>d.kind==="pp")){fail2("A foreign shareholder needs a passport copy.","Upload the passport copy in the Passport slot.");return;}
+    if(!fr&&!docs.some(d=>d.kind==="cit"||d.kind==="nid")){fail2("No citizenship or NID copy.","A Nepali shareholder is identified by a citizenship certificate or a National ID card. Upload one of them.");return;}
+    S.shs.push({nid:h.vnid,type:h.type,en:F("shEn").trim(),ne:F("shNe").trim(),father:F("shFather").trim(),gf:F("shGf").trim(),dob:F("shDob"),gender:F("shGender"),cit:F("shCit").trim(),citDist:F("shCitDist"),prov:F("scprov"),dist:F("scdist"),local:F("sclocal").trim(),ward:F("scward"),tole:F("sctole").trim(),phone:F("scphone").trim(),email:F("scemail").trim(),roles:h.roles.slice(),shares:+F("shShares"),wit:h.wit.slice(),docs:Object.assign({},h.docs)});
+    OV=null;toast("Shareholder added successfully !!");
+    const pl=+plan().founderCount||0;if(pl&&S.shs.length===pl)good("All "+pl+(pl===1?" founder":" founders")+" added.","Now add the directors and verify one phone number.","");render();},
+  shDel(el){S.shs.splice(+el.dataset.i,1);S.bod=S.bod.filter(d=>S.shs.some(s=>s.nid===d.nid));render();},
+  dirOpen(){if(!S.shs.length){bad("Add the shareholders first.","Directors are chosen from the shareholders you have added.");return;}delete S.F.dirName;delete S.F.dirFrom;delete S.F.dirTo;S.errs={};OV={type:"dir"};render();},
+  dirSave(){S.errs={};if(!F("dirName"))S.errs.dirName="Choose a shareholder";if(!F("dirFrom"))S.errs.dirFrom="Required";if(!F("dirTo"))S.errs.dirTo="Required";
+    if(Object.keys(S.errs).length){renderLayer();return;}
+    const days=Math.round((new Date(F("dirTo"))-new Date(F("dirFrom")))/864e5);
+    if(isNaN(days)||days<CFG.termMinDays){S.errs.dirTo="The term must be at least 1 year";bad("Director term is too short.","The working period must be at least one year. Check the dates.");renderLayer();return;}
+    if(days>CFG.termMaxDays){S.errs.dirTo="The term cannot be more than 4 years";bad("Director term is too long.","A director's term cannot be more than four years. Check the dates.","Companies Act, 2063, section on the term of directors (CHECK).");renderLayer();return;}
+    const sh=S.shs.find(s=>s.nid===F("dirName"));
+    S.bod.push({nid:sh.nid,name:sh.en,from:F("dirFrom"),to:F("dirTo"),years:Math.round(days/36.525)/10,ver:false});OV=null;toast("Director added successfully !!");render();},
+  dirDel(el){S.bod.splice(+el.dataset.i,1);render();},
+  verPhone(el){const i=+el.dataset.i,d=S.bod[i],sh=S.shs.find(s=>s.nid===d.nid);
+    if(!sh||!okMobile(sh.phone)){bad("This director has no valid mobile number.","The OTP goes to the director's mobile. Delete the shareholder and add them again with a valid 10-digit mobile number.","OCR manual, section 1.5.");return;}
+    if(S.otp&&S.otpFor===i&&!d.ver){OV={type:"otp"};render();return;}S.otp=String(Math.floor(100000+Math.random()*900000));S.otpFor=i;
+    S.mails.push({read:false,subject:"SMS: OCR phone verification code",from:"OCR e-Service (practice SMS)",html:`<p>Your OTP to verify the director's phone number is:</p><p style="font-size:1.5rem;font-weight:700;letter-spacing:.3rem">${S.otp} <button type="button" class="btn sec sm" style="letter-spacing:0;vertical-align:middle;margin-left:.5rem" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.otp}');this.textContent='Copied!'">Copy OTP</button></p>`});
+    OV={type:"otp"};toast("OTP sent. Check your practice inbox.");render();},
+  otpOk(){const v=$("#otpv").value.trim();if(v!==S.otp){$("#otpe").textContent="Invalid OTP.";bad("Wrong OTP.","Open the practice inbox and copy the six digits exactly.");return;}
+    S.bod[S.otpFor].ver=true;OV=null;toast("Phone number verified successfully !!");render();},
+  /* My files and uploads */
+  upSlot(el){OV={type:"file",slot:el.dataset.s,back:OV,pf:{kind:"",own:"",tname:"",fname:"",err:""}};renderLayer();},
+  fileCancel(){OV=OV.back;render();},
+  rmFile(el){OCR.removeFile(el.dataset.id);render();},
+  pfAdd(){const p=OV.pf;p.err="";const kd=PF_KINDS.find(k=>k.k===p.kind);
+    if(!kd){p.err="Choose a document type";renderLayer();return;}
+    if(kd.own&&!p.own){p.err="Say whose document it is";renderLayer();return;}
+    const fi=$("#pfFile");const picked=fi&&fi.files&&fi.files[0]?fi.files[0].name:"";
+    let name=picked||String(p.tname||"").trim();
+    if(!name)name=kd.b+(kd.own&&p.own!=="other"?"_"+p.own:kd.own?"_other":"")+".pdf";
+    const rec={name:name,kind:kd.k,source:"practice"};if(kd.own)rec.ownerNid=p.own;
+    OCR.addFile(rec);p.kind="";p.own="";p.tname="";toast("Added to My files: "+name);renderLayer();},
+  filePick(el){const f=trayFiles().find(x=>x.id===el.dataset.id);if(!f||!OV.slot)return;const slot=OV.slot,back=OV.back;const m=fileOK(slot,f);OV=back;
+    if(m){bad(m.t,m.m,m.law);render();return;}
+    if(slot==="wit")S.sh.witFile=f.name;else if(SHDOCS.some(d=>d.id===slot))S.sh.docs[slot]={name:f.name,kind:f.kind};else S.ups[slot]=f.name;
+    toast("Document uploaded successfully !!");render();},
+  /* generate documents */
+  genPrev(el){const k=el.dataset.k;syncP2();S.gen[k]=1;const d=OCRDocs.generate(k);
+    if(d.missing.length)info("This document has empty fields: "+d.label,"Empty fields: "+d.missing.join(", ")+". Fill them in the Document Studio before you attach it.");
+    OV={type:"gen",k};render();},
+  genDl(el){const k=el.dataset.k;syncP2();S.gen[k]=1;try{OCRDocs.download(k,el.dataset.fmt==="txt"?"txt":"doc");}catch(e){}toast("Document downloaded.");if(OV&&OV.type!=="gen")render();else renderLayer();},
+  genAdd(el){const k=el.dataset.k;syncP2();S.gen[k]=1;const f=OCRDocs.addToFiles(k),d=OCRDocs.generate(k);OCR.addFile({name:f.name,sig:hash(d.text)});
+    if(d.missing.length)info("Added with empty fields: "+d.label,"It is in My files, but step 8 will refuse it until the empty fields are filled: "+d.missing.join(", ")+".");
+    else good("Added to My files: "+d.label,"The document is complete. Attach it in step 8.");
+    toast("Added to My files: "+f.name);if(OV&&OV.type==="gen")renderLayer();render();},
+  genOk(){OV=null;S.step=8;prog(8);render();},
+  submitReg(){for(const n of [1,3,4,5,6,7,8]){if(!vStep(n)){if(S.step!==n){S.step=n;render();}return;}}OV={type:"subConf"};render();},
+  subOk(){OV=null;S.stage="submitted";S.appNo="SIM-"+String(Math.floor(1000+Math.random()*8999));prog(10);toast("Company registration submitted successfully !!");go("status");},
+  /* OCR */
+  ocrAct(){
+    if(S.stage==="submitted"){
+      const need=S.objs.filter(needsOpinion);
+      if(need.length&&S.ups.op){info("No extra document needed.","You uploaded the opinion of the concerned body at step 8, so the OCR had nothing more to ask.");S.stage="pay";prog(11);go("pay");return;}
+      if(need.length){S.stage="query";prog(10);info("The OCR asked for an extra document.","Objective "+need.map(o=>o.c||o.en).join(", ")+" needs the view of a concerned body. If you had the opinion letter ready at step 8, the OCR would not need to ask.");go("query");return;}
+      info("No extra document needed.","None of your objectives needs another body's approval, so the OCR had nothing more to ask.");S.stage="pay";prog(11);go("pay");return;}
+    if(S.stage==="paid"){S.stage="approved";const d=new Date();S.regNo=String(Math.floor(100000+Math.random()*899999));S.regISO=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");S.regDate=fmtDate(d);prog(13);
+      good("Company registered.","The Registrar approved the application and issued the certificate. The certificate carries a condition about approvals and licences.","Companies Act, 2063, s.5: the Registrar registers the company and issues the certificate.");
+      syncP2();OCR.markDone(2);go("dash");}},
+  openStatus(){go("status");},
+  openQuery(){go("query");},
+  openPay(){go("pay");},
+  qSubmit(){if(!S.ups.q){bad("The requested document is missing.","Upload the opinion and response before you submit.");return;}S.stage="pay";prog(11);toast("Additional document submitted successfully !!");go("pay");},
+  pm(el){S.pay.how=el.dataset.v;render();},
+  ebp(){if(!F("payBank")){bad("No bank chosen.","Select the bank you will pay through.");return;}if(!S.pay.how){bad("No payment method chosen.","Choose online or offline payment before you generate the EBP code.");return;}
+    S.pay.no="EBP-"+String(Math.floor(1000000+Math.random()*8999999));OV={type:"ebp",no:S.pay.no};render();},
+  ebpOk(){OV=null;if(S.pay.how==="off")info("Offline payment.","On the real portal you would print the payment voucher and pay at the bank counter. The portal then confirms the payment.");toast("Payment verified successfully !!");S.stage="paid";prog(12);go("status");},
+  signedDocs(){OV={type:"docs"};render();},
+  docView(el){OV={type:"cert",k:el.dataset.k};render();},
+  docsBack(){OV={type:"docs"};render();},
+  toPhase3(){go("done");},
+  restart(){if(window.confirm("Restart Phase 2? This clears your Phase 2 entries, later phases, My files and your Document Studio edits."))A.restartNow();},
+  restartNow(){OCR.resetFrom(2);OCR.set("gen",{});boot();}
+};
+function fail2(title,explain,law){bad(title,explain,law);renderLayer();}
+document.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;if(a==="ovbg"&&ev.target!==el)return;if(A[a])A[a](el,ev);});
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.id==="oq"&&OV&&OV.type==="obj"){OV.q=t.value;OV.focusQ=true;renderLayer();const q=$("#oq");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}return;}
+  if(t.id==="pfName"&&OV&&OV.pf){OV.pf.tname=t.value;return;}
+  if(t.dataset.f)S.F[t.dataset.f]=t.value;});
+document.addEventListener("change",ev=>{const t=ev.target;
+  if(t.dataset.pick){const p=OV.pick,c=t.dataset.pick,i=p.indexOf(c);if(t.checked){if(i<0)p.push(c);}else if(i>=0)p.splice(i,1);return;}
+  if(t.dataset.pkobj){S.pkObjs=S.pkObjs||[];const c=t.dataset.pkobj,i=S.pkObjs.indexOf(c);if(t.checked){if(i<0)S.pkObjs.push(c);}else if(i>=0)S.pkObjs.splice(i,1);return;}
+  if(t.dataset.role){const r=S.sh.roles,x=t.dataset.role,i=r.indexOf(x);if(t.checked){if(i<0)r.push(x);}else if(i>=0)r.splice(i,1);return;}
+  if(t.id==="pfKind"&&OV&&OV.pf){OV.pf.kind=t.value;OV.pf.own="";OV.pf.err="";renderLayer();return;}
+  if(t.id==="pfOwn"&&OV&&OV.pf){OV.pf.own=t.value;return;}
+  const n=t.dataset.f;if(!n)return;S.F[n]=t.value;
+  if(/prov$/.test(n)){S.F[n.replace("prov","dist")]="";}
+  if(/prov$/.test(n)||/dist$/.test(n)||t.dataset.rr||n==="dirName"){if(OV&&["sh","dir","branch"].indexOf(OV.type)>=0)renderLayer();else render();}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&OV){OV=OV.back||null;if(OV)renderLayer();else render();}});
+$("#resetBtn").addEventListener("click",()=>A.restart());
+let fs=18;$("#fsUp").addEventListener("click",()=>{fs=Math.min(26,fs+2);document.documentElement.style.setProperty("--fs",fs+"px");});
+$("#fsDown").addEventListener("click",()=>{fs=Math.max(14,fs-2);document.documentElement.style.setProperty("--fs",fs+"px");});
+window.addEventListener("focus",()=>{if(S&&S.started&&S.screen==="wiz"&&!OV)render();});
+boot();
+</script>
+</body>
+</html>

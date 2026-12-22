@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Company Registration Simulator: Phase 1</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#4a4a4a; --line:#cfd6e0; --bg:#ffffff; --soft:#f3f5f9;
+  --navy:#12306a; --blue:#1d4ea8; --green:#1b7a3d; --red:#b3261e; --amber:#fff4d6; --amberline:#e0b84a;
+  --fs:18px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.banner{background:var(--amber);border-bottom:1px solid var(--amberline);padding:.4rem 1rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.banner b{color:#6b4a00}
+.banner .tools{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.banner button{border:1px solid #b08a1f;background:#fff;border-radius:6px;padding:.15rem .6rem;font-size:.8rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:0;min-height:calc(100vh - 2.4rem)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.portal{border-right:1px solid var(--line);min-width:0}
+.coach{background:var(--soft);padding:1rem;overflow:auto;max-height:calc(100vh - 2.4rem);position:sticky;top:0}
+@media(max-width:1000px){.coach{position:static;max-height:none;border-top:1px solid var(--line)}}
+.coach h2{font-size:1rem;margin:.2rem 0 .4rem;color:var(--navy)}
+.coach .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;margin-bottom:.8rem;font-size:.9rem}
+.coach .task{border-left:4px solid var(--blue)}
+.coach ul{margin:.3rem 0 0 1.1rem;padding:0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:.5rem;align-items:flex-start;padding:.15rem 0;font-size:.85rem;color:var(--muted)}
+.steps li .dot{flex:0 0 1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--line);margin-top:.15rem;background:#fff}
+.steps li.done{color:var(--ink)}
+.steps li.done .dot{background:var(--green);border-color:var(--green)}
+.steps li.now{color:var(--ink);font-weight:600}
+.steps li.now .dot{border-color:var(--blue);background:#dbe7ff}
+.fb{border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.88rem}
+.fb.bad{background:#fdeceb;border:1px solid #efb5b1}
+.fb.good{background:#e8f5ec;border:1px solid #a9d6b7}
+.fb.info{background:#e9f0fd;border:1px solid #b6caf0}
+.fb b{display:block;margin-bottom:.1rem}
+.law{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.hintbtn{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:6px;padding:.25rem .7rem}
+.hintbtn[disabled]{opacity:.4;cursor:not-allowed}
+.toollink{color:#fff;font-size:.85rem;margin-right:.6rem}
+.score span b{font-size:1.1rem}
+
+/* portal replica */
+.ptop{background:var(--navy);color:#fff;display:flex;align-items:center;gap:1rem;padding:.55rem 1.2rem}
+.ptop .logo{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.ptop .nav{display:flex;gap:1.2rem;margin-left:1.5rem;font-size:.85rem;opacity:.9}
+.ptop .right{margin-left:auto;display:flex;gap:.8rem;align-items:center;font-size:.85rem}
+.ptop button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:.15rem .6rem}
+.crest{width:2rem;height:2rem}
+.pbody{padding:1.2rem 1.6rem 3rem;max-width:62rem;margin:0 auto}
+h1.pt{font-size:1.15rem;margin:.2rem 0 .8rem;color:var(--navy)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;background:#fff;margin-bottom:1rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0 .2rem}
+input[type=text],input[type=email],input[type=password],input[type=tel],select{width:100%;padding:.55rem .65rem;border:1px solid #aab4c3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #9db9ee;border-color:var(--blue)}
+.err{color:var(--red);font-size:.8rem;margin-top:.15rem;min-height:1rem}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:.5rem 1.1rem;font-weight:600}
+.btn.sec{background:#fff;color:var(--blue)}
+.btn.green{background:var(--green);border-color:var(--green)}
+.btn.grey{background:#e6e9ef;color:#333;border-color:#c5cad4}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+.row>*{flex:1 1 12rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
+.tile{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;background:#fff;text-align:left}
+.tile:hover{border-color:var(--blue);background:#f5f8ff}
+.tile b{display:block;color:var(--navy);margin-bottom:.15rem}
+.tile small{color:var(--muted)}
+.loginwrap{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:800px){.loginwrap{grid-template-columns:1fr}}
+.hero{background:linear-gradient(135deg,#dbe6f7,#f3f6fb);border-radius:10px;min-height:9rem;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:600;text-align:center;padding:1rem;margin-bottom:.8rem}
+.toggle{display:inline-flex;border:1px solid #aab4c3;border-radius:999px;overflow:hidden}
+.toggle button{border:0;background:#fff;padding:.3rem 1.1rem}
+.toggle button.on{background:var(--blue);color:#fff}
+.suffixrow{display:flex;align-items:stretch}
+.suffixrow input{border-top-right-radius:0;border-bottom-right-radius:0}
+.suffixrow span{border:1px solid #aab4c3;border-left:0;background:var(--soft);padding:.55rem .6rem;border-radius:0 6px 6px 0;white-space:nowrap;color:var(--muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;border:1px solid}
+.badge.draft{background:#fff1d6;border-color:#e0a82b;color:#7a5200}
+.badge.sub{background:#e0ecff;border-color:#8fb0ee;color:#1d4ea8}
+.badge.ok{background:#dff3e5;border-color:#7fc596;color:#1b6a35}
+.badge.no{background:#fdeceb;border-color:#e8a29d;color:#9b1c14}
+.toast{position:fixed;top:3.2rem;right:1rem;background:#fff;border:1px solid #9ad0ab;border-left:5px solid var(--green);border-radius:8px;padding:.6rem .9rem;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:60;max-width:20rem;font-size:.9rem}
+.toast.bad{border-color:#efb5b1;border-left-color:var(--red)}
+.overlay{position:fixed;inset:0;background:rgba(20,30,50,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal{background:#fff;border-radius:10px;max-width:34rem;width:100%;max-height:90vh;overflow:auto;padding:1.2rem 1.4rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal.wide{max-width:50rem;text-align:left}
+.modal h3{margin:.2rem 0 .5rem}
+.modal .icon{font-size:2rem}
+.modal .acts{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem}
+.simlist{text-align:left;margin:.6rem 0;max-height:14rem;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.simlist div{padding:.5rem .7rem;border-bottom:1px solid var(--line);font-size:.85rem}
+.mail{max-width:38rem;margin:0 auto;text-align:left;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;background:#fff}
+.mail .meta{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:.6rem;padding-bottom:.4rem}
+.otp{font-size:1.6rem;letter-spacing:.3rem;font-weight:700;color:var(--navy)}
+.otpbox{display:flex;gap:.4rem;justify-content:center;margin:.6rem 0}
+.otpbox input{width:2.6rem;text-align:center;font-size:1.3rem;padding:.4rem 0}
+.welcome{text-align:center;padding:1rem 0 .4rem}
+.welcome h1{font-size:1.5rem;margin:.4rem 0 .2rem;color:var(--navy)}
+.welcome p{color:var(--muted);max-width:34rem;margin:0 auto}
+.usercard{border-left:5px solid var(--blue);background:var(--soft);border-radius:8px;padding:.7rem 1rem;margin:1rem 0}
+.small{font-size:.8rem;color:var(--muted)}
+.red{color:var(--red)}
+.final h2{color:var(--navy)}
+.final ul{padding-left:1.2rem}
+@media print{.coach,.banner{display:none}.layout{display:block}}
+</style>
+<script src="ocr_core.js"></script>
+<script src="docgen.js"></script>
+</head>
+<body>
+<div class="banner" role="note">
+  <span><b>Practice simulation, Phase 1.</b> Not the real OCR portal. Type made-up practice details. Nothing leaves your browser.</span>
+  <span class="tools">
+    <a href="OCR_Simulation_Start_Here.html" class="toollink">Home</a>
+    <a href="generator.html" target="_blank" rel="noopener" class="toollink">Document Studio</a>
+    <span>Text:</span>
+    <button id="fsDown" type="button" aria-label="Smaller text">A-</button>
+    <button id="fsUp" type="button" aria-label="Larger text">A+</button>
+    <button id="resetBtn" type="button">Restart</button>
+  </span>
+</div>
+<div class="layout">
+  <main class="portal" id="portal" aria-live="polite"></main>
+  <aside class="coach" id="coach" aria-label="Coach panel"></aside>
+</div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG: everything a lecturer might want to change is here.
+   Items marked CHECK are not confirmed against the live portal.
+   ============================================================ */
+const CFG = {
+  suffixEn:"Private Limited", suffixNe:"प्राइभेट लिमिटेड",
+  usernameMin:4, usernameMax:16,          // from the portal video
+  passwordMin:4,                           // portal message: at least 4 characters
+  nameValidityDays:90,                     // OCR portal manual and portal dashboard
+  offices:["Kathmandu","Butwal"],         // CHECK: only these two were seen in the video
+  existing: OCR.REGISTRY,
+  blacklist: OCR.BLACKLIST,
+  groups:{"6120":{en:"Everest Group",ne:"एभरेस्ट ग्रुप",type:"Private"},"6121":{en:"Annapurna Group",ne:"अन्नपूर्ण ग्रुप",type:"Private"},"6122":{en:"Koshi Group",ne:"कोशी ग्रुप",type:"Private"}},
+  types:[
+    {id:"npo",   label:"Profit Non-Distributing (मुनाफा वितरण नगर्ने)"},
+    {id:"sole",  label:"Private>>Sole Ownership (प्राइभेट>>एकल)"},
+    {id:"alln",  label:"Private>>Multiple Proprietor>>All Nepali Ownership (प्राइभेट>>बहुल>>सबै नेपाली स्वामित्व)"}, // CHECK: wording inferred, not visible in the video
+    {id:"jv",    label:"Private>>Multiple Proprietor>>Joint Venture Between Nepali and Foreign Investor (प्राइभेट>>बहुल>>नेपाली र विदेशी बिचको संयुक्त उपक्रम (जे.भी.))"},
+    {id:"fo",    label:"Private>>Multiple Proprietor>>All Foreign Ownership (प्राइभेट>>बहुल>>सम्पूर्ण विदेशी स्वामित्व)"},
+    {id:"pubg",  label:"Public>>Governmental>>All Governmental ownership (पब्लिक>>सरकारी>>सम्पूर्ण सरकारी स्वामित्व)"},
+    {id:"pubj",  label:"Public>>Non Governmental>>Joint Venture Between Nepali and Foreign company (पब्लिक>>गैर सरकारी>>नेपाली र विदेशी कम्पनी बीचको संयुक्त उपक्रम (जे.भी.))"}
+  ],
+  nsic: OCR.NSIC
+};
+
+/* The learner's plan (from the Start page) decides which company type is right. */
+function PLAN(){ return OCR.get().plan||{}; }
+function rightType(){
+  const p=PLAN();
+  if(p.forProfit===false) return "npo";
+  if(p.allForeign) return "fo";
+  if(p.foreignFounders) return "jv";
+  return Number(p.founderCount)===1?"sole":"alln";
+}
+function typeCheck(id){
+  const p=PLAN(), n=Number(p.founderCount)||0;
+  if(id===rightType()) return {ok:true};
+  const why={
+    npo:"A profit non-distributing company is a not-for-profit form. Your plan says the company will share profit with its owners.",
+    sole:"Sole ownership means one owner. Your plan has "+n+" founders"+(p.foreignFounders?" and includes foreign investors":"")+".",
+    alln:p.foreignFounders?"All Nepali ownership does not fit. Your plan includes foreign investors.":"All Nepali ownership is for several Nepali founders. Check the number of founders in your plan.",
+    jv:p.foreignFounders?"A joint venture needs both Nepali and foreign investors. Your plan has only foreign founders.":"There is no foreign investor in your plan. A joint venture between Nepali and foreign investors would also bring FITTA approvals.",
+    fo:"All foreign ownership means every owner is foreign. Your plan has Nepali founders.",
+    pubg:"A governmental company is owned by the state. Your plan is a business started by private founders.",
+    pubj:"A public company can offer shares to the public. This simulator follows private companies."
+  };
+  if(p.forProfit===false&&id!=="npo") return {ok:false,why:"Your plan says the company will not distribute profit, which is the profit non-distributing form."};
+  return {ok:false,why:why[id]};
+}
+function sectorLabel(){ const s=OCR.SECTORS.find(x=>x.id===PLAN().sector); return s?s.label:""; }
+function savePhase1(){
+  const t=CFG.types.find(x=>x.id===S.name.type);
+  OCR.patch("p1",{username:S.user&&S.user.username,email:S.user&&S.user.email,mobile:S.user&&S.user.mobile,office:S.name.office,
+    companyNameEn:S.name.en,companyNameNe:S.name.ne,typeId:S.name.type,typeLabel:t?t.label.split(" (")[0]:"",
+    objectives:S.name.objectives.map(c=>{const o=OCR.nsicFind(c);return {code:c,en:o?o[1]:""};}),
+    companyEmail:S.companyEmail,sectorLabel:sectorLabel(),nameApprovedISO:S.approvedISO||""});
+}
+if(!(PLAN().founderCount>0)){ window.location.replace("OCR_Simulation_Start_Here.html#plan"); }
+
+/* ============================ STATE ============================ */
+let S;
+function fresh(){
+  return {
+    screen:"ocrhome", step:0,
+    user:null,            // {username,email,mobile,office,rep,password,passwordSet}
+    loggedIn:false,
+    mails:[], inboxOpen:false, openMail:null,
+    name:{group:null,groupNo:"",groupHit:null,type:"",en:"",ne:"",similarContinued:false,similarList:[],objectives:[],office:"",attempts:0},
+    nameStatus:null,      // null | draft | submitted | rejected | approved
+    rejectRemark:"",
+    resubmitted:false,
+    emailVerified:false, companyEmail:"", otp:"",
+    prompts:[], feedback:[], seenModalFor:null, toast:null, approvedISO:""
+  };
+}
+
+/* ======================== HELPERS ======================== */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STEPS = [
+  "Open the OCR site and find new company registration",
+  "Create the company user account",
+  "Open your email and set a new password",
+  "Log in",
+  "Reserve the company name",
+  "Choose the business objectives",
+  "Save or submit the name reservation",
+  "OCR decision on the name",
+  "Verify the official company email",
+  "Ready for company registration (Phase 2)"
+];
+function setStep(n){ if(n>S.step){S.step=n;} }
+function toast(msg,bad){ S.toast={msg,bad}; renderLayer(); clearTimeout(toast.t); toast.t=setTimeout(()=>{S.toast=null;renderLayer();},3200); }
+function renderLayer(){ $("#layer").innerHTML=(OV?renderOverlay():"")+(S.toast?`<div class="toast ${S.toast.bad?"bad":""}" role="status">${esc(S.toast.msg)}</div>`:""); }
+function mistake(title,explain,law){
+  S.prompts.push({title,explain});
+  S.feedback.unshift({kind:"bad",title,explain,law});
+  renderCoach();
+}
+function good(title,explain,law){ S.feedback.unshift({kind:"good",title,explain,law}); }
+function info(title,explain,law){ S.feedback.unshift({kind:"info",title,explain,law}); }
+function norm(s){return s.toLowerCase().replace(/[^a-z\s]/g," ").replace(/\b(pvt|ltd|limited|private|public)\b/g," ").replace(/\s+/g," ").trim();}
+function randOtp(){ return String(Math.floor(100000+Math.random()*900000)); }
+
+const HINTS = {
+  ocrhome:"On the OCR website, use the link for new company registration (the online service).",
+  login:"You do not have an account yet. Look for the card or button that creates a company user account.",
+  signup:"Choose a username of 4 to 16 characters, an email address, a 10 digit mobile number and the office that serves your company.",
+  created:"The portal wants you to change the password it emailed you. Open your practice inbox (top right of the portal).",
+  reset:"Click the link in the Login Details email, then choose a new password and repeat it exactly.",
+  login2:"Log in with your username and the new password you just chose.",
+  dash:"Find the Name Reservation card and click Get Started.",
+  name:"Answer the group question and choose the company type that matches the founders in your plan. Then enter your preferred name and see what the portal says.",
+  objectives:"Choose only activities the company will really do. Use the search box.",
+  submitted:"Your part is done for now. Use the OCR desk button in the coach panel to see the decision.",
+  rejected:"Read the remarks, then edit the application and submit again.",
+  approved:"The name is approved. The portal now asks for an official company email. Click Get Started on Email Verification.",
+  done:"Phase 1 is complete."
+};
+
+/* ======================== PORTAL SHELL ======================== */
+function crest(){return '<svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 5v11c0 9-6 15-15 18C11 34 5 28 5 19V8z" fill="#fff" stroke="#9db9ee" stroke-width="2"/><path d="M12 24l6-9 4 6 3-4 5 7z" fill="#12306a"/></svg>';}
+function topbar(){
+  const u=S.loggedIn&&S.user?S.user.username:"";
+  return `<div class="ptop"><div class="logo">${crest()} <span>OCR Online Portal <small style="opacity:.8">(training simulation)</small></span></div>
+  ${S.loggedIn?'<div class="nav"><span>Dashboard</span><span>Documents</span></div>':''}
+  <div class="right"><button type="button" data-act="inbox">Practice inbox${S.mails.some(m=>!m.read)?' (new)':''}</button>${S.loggedIn?`<span>${esc(u)}</span><button type="button" data-act="logout">Log out</button>`:''}</div></div>`;
+}
+function pageLogin(){ // used for ocrhome too
+  return topbar();
+}
+
+/* ======================== SCREENS ======================== */
+function scrOcrHome(){
+  return topbar()+`<div class="pbody">
+   <div class="hero">Office of the Company Registrar (training copy of the public website)</div>
+   <div class="panel">
+     <p><b>Online services</b></p>
+     <div class="cards">
+       <button class="tile" data-act="go" data-to="login" type="button"><b>New company registration</b><small>Click here to apply for a new company registration through the online service.</small></button>
+       <button class="tile" data-act="wrong" data-w="search" type="button"><b>Search for a company</b><small>Click here to look up a registered company.</small></button>
+       <button class="tile" data-act="wrong" data-w="old" type="button"><b>Register an old company</b><small>Click here for a company registered under the old system.</small></button>
+     </div>
+   </div></div>`;
+}
+function scrLogin(){
+  return topbar()+`<div class="pbody"><div class="loginwrap">
+   <div>
+     <div class="hero">Welcome to OCR e-Services</div>
+     <div class="cards">
+       <button class="tile" data-act="wrong" data-w="retrieve" type="button"><b>Retrieve your company details from old system</b><small>Click here to migrate data from old system.</small></button>
+       <button class="tile" data-act="wrong" data-w="forgot" type="button"><b>Forgot Password</b><small>To get password for already registered user.</small></button>
+       <button class="tile" data-act="wrong" data-w="manual" type="button"><b>User Manual</b><small>User manual for the system.</small></button>
+     </div>
+   </div>
+   <div class="panel">
+     <h1 class="pt">Welcome to OCR e-Services</h1>
+     <label for="lu">Username / Email</label><input id="lu" type="text" autocomplete="off">
+     <label for="lp">Password</label><input id="lp" type="password" autocomplete="off">
+     <div class="err" id="lerr"></div>
+     <p><button class="btn" type="button" data-act="login">Login</button></p>
+     <p><button class="btn sec" type="button" data-act="go" data-to="signup">Create Company User Account</button></p>
+   </div></div></div>`;
+}
+function scrSignup(){
+  const o=CFG.offices.map(x=>`<option>${x}</option>`).join("");
+  return topbar()+`<div class="pbody"><div class="panel" style="max-width:30rem;margin:auto">
+   <h1 class="pt">Welcome to OCR e-Services</h1><p class="small">Enter your details below to create an account.</p>
+   <label for="su">Username</label><input id="su" type="text" autocomplete="off"><div class="err" id="e_su"></div>
+   <label for="se">Email</label><input id="se" type="email" autocomplete="off"><div class="err" id="e_se"></div>
+   <label for="sm">Mobile No.</label><input id="sm" type="tel" autocomplete="off"><div class="err" id="e_sm"></div>
+   <label for="so">Choose Office</label><select id="so"><option value="">Choose Option...</option>${o}</select><div class="err" id="e_so"></div>
+   <label style="display:flex;gap:.5rem;align-items:center;color:var(--ink)"><input id="sr" type="checkbox"> is Company Representative</label>
+   <p><button class="btn" type="button" data-act="signup">Create Company User Account</button>
+   <button class="btn grey" type="button" data-act="go" data-to="login">Back to Login</button></p>
+  </div></div>`;
+}
+function scrCreated(){
+  const m=S.user.email.replace(/^(.).*(@.*)$/,"$1***$2");
+  return topbar()+`<div class="pbody"><div class="panel" style="max-width:34rem;margin:2rem auto;text-align:center">
+   <p><b>Your account has been created.</b></p>
+   <p>Before logging in, we require you to change the password sent to you through email to ${esc(m)}.</p>
+   <p><button class="btn" type="button" data-act="go" data-to="login">Login</button></p>
+  </div></div>`;
+}
+function scrReset(){
+  return topbar()+`<div class="pbody"><div class="panel" style="max-width:26rem;margin:2rem auto">
+   <h1 class="pt">Reset Password</h1>
+   <label for="rp1">New Password</label><input id="rp1" type="password"><div class="err" id="e_rp1"></div>
+   <label for="rp2">Confirm Password</label><input id="rp2" type="password"><div class="err" id="e_rp2"></div>
+   <p><button class="btn" type="button" data-act="reset">Reset Password</button> <button class="btn grey" type="button" data-act="go" data-to="login">Back to Login</button></p>
+  </div></div>`;
+}
+function dashCard(){
+  const st=S.nameStatus;
+  const badge= st==="draft"?'<span class="badge draft">DRAFT</span>': st==="submitted"?'<span class="badge sub">SUBMITTED</span>': st==="rejected"?'<span class="badge no">REJECTED</span>': st==="approved"?'<span class="badge ok">APPROVED</span>':'';
+  const cta = !st?'<button class="btn sec" type="button" data-act="startName">Get Started</button>'
+    : st==="draft"?'<button class="btn sec" type="button" data-act="startName">Continue</button>'
+    : st==="submitted"?'<button class="btn sec" type="button" data-act="viewSub">View Details</button>'
+    : st==="rejected"?'<button class="btn sec" type="button" data-act="viewRej">View Remarks</button>'
+    : '<button class="btn sec" type="button" data-act="viewSub">View Details</button>';
+  const days = st==="approved"?`<p class="red small">${CFG.nameValidityDays} days remaining before reserved name expires.</p>`:'';
+  return `<div class="panel"><p><b>Name Reservation</b> ${badge}</p><p class="small">It is a process through which individuals or entities can secure a specific name for their business, organisation, or project.</p>${days}${cta}</div>`;
+}
+function scrDash(){
+  let user="";
+  if(S.nameStatus==="approved"){
+    const n=S.name; const t=CFG.types.find(x=>x.id===n.type);
+    user=`<div class="usercard"><b>${esc(n.en)} ${CFG.suffixEn}</b> (${esc(n.ne)} ${CFG.suffixNe})<br><span class="small">Company Type: ${esc(t.label.split(" (")[0])} &nbsp;|&nbsp; Branch Office: ${esc(n.office)} &nbsp;|&nbsp; Registration No.: N/A</span></div>`;
+  }
+  let second="";
+  if(S.nameStatus==="approved"&&!S.emailVerified){
+    second=`<div class="panel"><p><b>Email Verification</b></p><p class="small">To proceed with registration it is mandatory to update your account email, you can either create new email similar to your reserved name or continue with the same.</p><button class="btn sec" type="button" data-act="emailStart">Get Started</button></div>`;
+  } else if(S.emailVerified){
+    second=`<div class="panel"><p><b>Company Registration</b> <span class="badge draft">DRAFT</span></p><p class="small">Please provide your company details to initiate the company registration process.</p><button class="btn sec" type="button" data-act="toPhase2">Continue</button></div>`;
+  }
+  return topbar()+`<div class="pbody"><div class="welcome"><h1>Welcome to Office of the Company Registrar</h1><p>Forming a company name is an important step for aspiring business owners, and we'd love to make your dream a reality for you.</p></div>${user}<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">${dashCard()}${second}</div></div>`;
+}
+function typeOptions(sel){
+  return `<option value="">Choose Option...</option>`+CFG.types.map(t=>`<option value="${t.id}" ${sel===t.id?"selected":""}>${esc(t.label)}</option>`).join("");
+}
+function scrName(){
+  const n=S.name;
+  const grp = n.group===true;
+  return topbar()+`<div class="pbody"><h1 class="pt">Company Name Reservation</h1>
+  <div class="panel"><p><b>Reserve Name Details</b></p>
+   <p class="small">Enter your proposed name to check if it's available to register as a business name.</p>
+   <p>Is your company part of a group?</p>
+   <div class="toggle" role="group"><button type="button" data-act="grp" data-v="1" class="${grp?"on":""}">Yes</button><button type="button" data-act="grp" data-v="0" class="${n.group===false?"on":""}">No</button></div>
+   ${grp?`<div class="row"><div><label for="gno">Company / Group Registration No.</label><input id="gno" type="text" value="${esc(n.groupNo)}"></div>
+      <div><label>Registered Company Name (in English)</label><input type="text" readonly value="${n.groupHit?esc(n.groupHit.en):""}"></div></div>
+      <p><button class="btn sec" type="button" data-act="grpLookup">Look up group</button></p>`:''}
+   <label for="ct">Company Type</label><select id="ct">${typeOptions(n.type)}</select>
+   <div class="row"><div><label for="ne">Company Name (In English)</label><div class="suffixrow"><input id="ne" type="text" value="${esc(n.en)}" autocomplete="off"><span>${CFG.suffixEn}</span></div><div class="err" id="e_ne"></div></div>
+   <div><label for="nn">Company Name (In Nepali)</label><div class="suffixrow"><input id="nn" type="text" value="${esc(n.ne)}" autocomplete="off"><span>${CFG.suffixNe}</span></div><div class="err" id="e_nn"></div></div></div>
+   <p style="margin-top:1rem"><button class="btn grey" type="button" data-act="go" data-to="dash">Cancel</button> <button class="btn" type="button" data-act="check">Continue</button> <button class="btn sec" type="button" data-act="blk">Black Listed Words</button></p>
+  </div></div>`;
+}
+function scrObjectives(){
+  const n=S.name, t=CFG.types.find(x=>x.id===n.type);
+  const rows=n.objectives.map(c=>{const o=CFG.nsic.find(x=>x[0]===c);return `<tr><td>${o[0]}</td><td>${esc(o[1])}</td><td><button type="button" class="btn grey" data-act="delObj" data-c="${o[0]}" aria-label="Delete ${o[0]}">Delete</button></td></tr>`}).join("");
+  return topbar()+`<div class="pbody"><h1 class="pt">Company Name Reservation</h1>
+  <div class="panel"><p><b>Name Details</b> <button type="button" class="btn sec" data-act="editName" style="float:right;padding:.1rem .6rem">Edit</button></p>
+   <div class="row small"><div>Is your company part of a group?<br><b>${n.group?"Yes":"No"}</b></div><div>Company Name (In Nepali)<br><b>${esc(n.ne)} ${CFG.suffixNe}</b></div><div>Company Name (In English)<br><b>${esc(n.en)} ${CFG.suffixEn}</b></div><div>Company Type<br><b>${esc(t.label.split(" (")[0])}</b></div></div></div>
+  <div class="panel"><p><b>Objective Details</b> <button type="button" class="btn green" data-act="addObj" style="float:right">+ Add Objectives</button></p>
+   <table><thead><tr><th>NSIC Code</th><th>NSIC Objective (In English)</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="small">No information yet.</td></tr>'}</tbody></table></div>
+  <p><button class="btn grey" type="button" data-act="go" data-to="dash">Cancel</button> <button class="btn sec" type="button" data-act="saveDraft">Save As Draft</button> <button class="btn" type="button" data-act="submitName">Submit</button></p></div>`;
+}
+function scrSubmitted(){
+  const n=S.name;
+  return topbar()+`<div class="pbody"><h1 class="pt">Company Name Reservation</h1>
+  <div class="fb info"><b>Submitted!</b>Your application has been submitted. Application submitted to: ${esc(n.office)} (Branch Office)</div>
+  <div class="panel"><p><b>${esc(n.en)} ${CFG.suffixEn}</b> (${esc(n.ne)} ${CFG.suffixNe})</p>
+   <p class="small">Objectives: ${n.objectives.map(c=>c).join(", ")}</p>
+   <p>Status: <span class="badge sub">SUBMITTED</span></p>
+   <p class="small">Under review at the OCR. Use the OCR desk button in the coach panel to move the simulation forward.</p>
+   <button class="btn" type="button" data-act="go" data-to="dash">Back to dashboard</button></div></div>`;
+}
+function scrRejected(){
+  return topbar()+`<div class="pbody"><h1 class="pt">Company Name Reservation</h1>
+  <div class="panel"><p>Status: <span class="badge no">REJECTED</span></p>
+   <p><b>Remarks from the OCR</b></p><p class="fb bad">${esc(S.rejectRemark)}</p>
+   <p class="small">You can correct the name or the objectives and apply again. Your earlier details are kept.</p>
+   <button class="btn" type="button" data-act="editName">Edit and apply again</button> <button class="btn grey" type="button" data-act="go" data-to="dash">Back to dashboard</button></div></div>`;
+}
+function scrDone(){
+  const list=S.prompts.length?`<ul>${S.prompts.map(m=>`<li><b>${esc(m.title)}</b> ${esc(m.explain)}</li>`).join("")}</ul>`:"<p>The portal raised no prompts this time.</p>";
+  const lnk="display:inline-block;color:#fff;text-decoration:none;padding:.5rem 1rem;border-radius:6px;font-weight:600;margin-right:.5rem";
+  return topbar()+`<div class="pbody final"><div class="panel"><h2>Phase 1 complete</h2>
+  <p>You created an account, verified your email, reserved a company name, chose objectives and got the OCR's approval. Your reserved name expires in ${CFG.nameValidityDays} days if the company is not registered, so Phase 2 (the registration form) is next.</p>
+  <p style="margin:1rem 0"><a href="OCR_Simulation_Phase2_Company_Registration.html" style="${lnk};background:#1d4ea8">Continue to Phase 2</a><a href="OCR_Simulation_Start_Here.html" style="${lnk};background:#4b5563">Home</a><button class="btn sec" type="button" data-act="restart">Run Phase 1 again</button></p>
+  <h3>What the portal flagged and why</h3>${list}
+  <h3>Take-away points</h3><ul>
+   <li>Reserve the name first. Do not sign or trade as the company before registration (Companies Act, s.17 and s.5).</li>
+   <li>The OCR can refuse a name that matches or is confusingly close to an existing company (s.6).</li>
+   <li>Your objectives go into the MOA and you must change them by special resolution later (s.21), so choose what you will really do.</li>
+   <li>A reserved name is held for ${CFG.nameValidityDays} days according to the OCR portal.</li></ul>
+  </div></div>`;
+}
+const SCREENS={ocrhome:scrOcrHome,login:scrLogin,login2:scrLogin,signup:scrSignup,created:scrCreated,reset:scrReset,dash:scrDash,name:scrName,objectives:scrObjectives,submitted:scrSubmitted,rejected:scrRejected,done:scrDone};
+
+/* ======================== OVERLAYS ======================== */
+function overlay(html,wide){return `<div class="overlay" data-act="ovbg"><div class="modal ${wide?'wide':''}" role="dialog" aria-modal="true">${html}</div></div>`;}
+let OV=null; // {type,...}
+function renderOverlay(){
+  if(!OV) return "";
+  if(OV.type==="inbox"){
+    const list=S.mails.length?S.mails.map((m,i)=>`<div class="simlist" style="margin:.3rem 0"><div><button class="btn sec" type="button" data-act="openMail" data-i="${i}" style="width:100%;text-align:left">${m.read?"":"<b>New: </b>"}${esc(m.subject)}<br><small>${esc(m.from)}</small></button></div></div>`).join(""):'<p class="small">No messages yet.</p>';
+    let body=list;
+    if(S.openMail!=null&&S.mails[S.openMail]){const m=S.mails[S.openMail];body=`<p><button class="btn grey" type="button" data-act="mailBack">Back to inbox</button></p><div class="mail"><div class="meta"><b>${esc(m.subject)}</b><br>From: ${esc(m.from)}<br>To: ${esc(m.to)}</div>${m.html}</div>`;}
+    return overlay(`<h3>Practice inbox</h3><p class="small">This stands in for the email account you would use in real life. It is not part of the portal.</p>${body}<div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button>${(!S.emailVerified&&S.otp)?`<button class="btn" type="button" data-act="openOtp">Enter OTP</button>`:""}</div>`,true);
+  }
+  if(OV.type==="avail") return overlay(`<div class="icon">&#9989;</div><h3>Company Name Available!</h3><p>No name with exact match to your proposed name was found, but reservation will be confirmed after further verification according to the Act and Directives.</p><div class="acts"><button class="btn green" type="button" data-act="nameContinue">Continue Registration Process</button></div>`);
+  if(OV.type==="similar") return overlay(`<h3>Company Name Available, but similar names exist</h3><p class="small">These registered companies have names like yours:</p><div class="simlist">${OV.list.map(x=>`<div><b>${esc(x)}</b><br><span class="small">Company Type: Private | Kathmandu</span></div>`).join("")}</div><div class="acts"><button class="btn green" type="button" data-act="nameContinueSimilar">Continue Registration Process</button><button class="btn" type="button" data-act="tryAgain">Try Again with Next Company Name</button></div>`);
+  if(OV.type==="taken") return overlay(`<div class="icon">&#10060;</div><h3>Company Name is Not Available!</h3><p>The name selected for the reservation is not available since it is already registered. Please try again with alternative name.</p><div class="acts"><button class="btn" type="button" data-act="tryAgain">Try Again with Next Company Name</button></div>`);
+  if(OV.type==="black") return overlay(`<div class="icon">&#10060;</div><h3>Company name selected is listed on blacklist.</h3><p>The name you choose has been in the black list, please choose another name.</p><div class="acts"><button class="btn" type="button" data-act="tryAgain">Try Again with Next Company Name</button></div>`);
+  if(OV.type==="blklist") return overlay(`<h3>Black Listed Words (sample)</h3><p class="small">Training sample only. The real portal has its own list.</p><p>${CFG.blacklist.map(w=>`<span class="badge no" style="margin:.15rem">${esc(w)}</span>`).join(" ")}</p><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Close</button></div>`);
+  if(OV.type==="obj"){
+    const q=(OV.q||"").toLowerCase();
+    const rows=CFG.nsic.filter(o=>!q||o[0].includes(q)||o[1].toLowerCase().includes(q)).map(o=>`<tr><td><input type="checkbox" data-act="pick" data-c="${o[0]}" ${OV.pick.includes(o[0])?"checked":""} aria-label="Select ${o[0]}"></td><td>${o[0]}</td><td>${esc(o[1])}</td></tr>`).join("");
+    return overlay(`<h3>Select Company Objectives</h3><input id="oq" type="text" placeholder="Search all columns..." value="${esc(OV.q||"")}" autocomplete="off">
+      <div class="simlist" style="max-height:18rem"><table><thead><tr><th></th><th>NSIC Code</th><th>NSIC Objective (In English)</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="small">Data not found.</td></tr>'}</tbody></table></div>
+      <p class="small">Selected: ${OV.pick.length?OV.pick.join(", "):"none"}. The training list has ${CFG.nsic.length} sample objectives; the real portal has 400 or more.</p>
+      <div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn green" type="button" data-act="objSave">Save</button></div>`,true);
+  }
+  if(OV.type==="office"){
+    const o=CFG.offices.map(x=>`<option ${x===S.name.office?"selected":""}>${x}</option>`).join("");
+    return overlay(`<div class="icon">&#8505;&#65039;</div><h3>${OV.draft?"Save As Draft?":"Confirmation!"}</h3><p>${OV.draft?"Are you sure you want to save this application as draft?":"Are you sure you want to submit? You cannot undo this after confirmation."}</p><label for="off" style="text-align:left">Choose Office To Submit Application</label><select id="off">${o}</select><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn" type="button" data-act="officeOk">Confirm</button></div>`);
+  }
+  if(OV.type==="emailUpd") return overlay(`<div class="icon">&#9888;&#65039;</div><h3>Important Company Email Update</h3><p>We require you to update your account email to your company's official email address before proceeding with the company registration. If you are already using the official email address, you can continue with that email.</p><label for="ce" style="text-align:left">Official Company Email</label><div class="row"><input id="ce" type="email" placeholder="name@yourcompany.example" autocomplete="off"><button class="btn sec" type="button" data-act="emailVerify" style="flex:0 0 auto">Verify</button></div><div class="err" id="e_ce"></div><p class="small">Or</p><div class="acts"><button class="btn" type="button" data-act="emailAlready" style="width:100%">Already Using Company Email</button></div>`);
+  if(OV.type==="otp") return overlay(`<div class="icon">&#9993;&#65039;</div><h3>Verify Email Address</h3><p>Please enter the OTP that we sent to your company email ${esc(S.companyEmail)}.</p><p class="small">The code is in your practice inbox.</p><div class="otpbox"><input id="otp" type="text" inputmode="numeric" maxlength="6" style="width:11rem;letter-spacing:.4rem" autocomplete="off"></div><div class="err" id="e_otp"></div><div class="acts"><button class="btn grey" type="button" data-act="closeOv">Cancel</button><button class="btn sec" type="button" data-act="inbox">Open Practice Inbox</button><button class="btn" type="button" data-act="otpOk">Verify</button></div>`);
+  if(OV.type==="logout") return overlay(`<h3>Logging Out</h3><p>Hello user, you'll be logged out soon. You must log in to continue the company registration.</p><div class="acts"><button class="btn" type="button" data-act="logoutGo">Go To Login Screen</button></div>`);
+  return "";
+}
+
+/* ======================== COACH PANEL ======================== */
+function coachTask(){
+  const m={ocrhome:"Open the OCR site and click the link for new company registration.",login:"You have no account yet. Create a company user account.",signup:"Fill in the form with your own practice details and create the account.",created:"Open the practice inbox and find the email with your login details.",reset:"Set a new password using the link in the email.",login2:"Log in with your username and new password.",dash:S.nameStatus==="approved"?"Your name is approved. Start the email verification.":S.nameStatus?"Follow the status of your name reservation.":"Start the Name Reservation.",name:"Enter your preferred company name and see what the portal says.",objectives:"Add objectives that match the business, then save as draft or submit.",submitted:"Your application is with the OCR. Ask the OCR desk for its decision.",rejected:"Read the OCR's remarks and fix the problem.",login2:"Log in with your username and your new password.",done:"Phase 1 complete."};
+  return m[S.screen]||"";
+}
+function renderCoach(){
+  const steps=STEPS.map((t,i)=>`<li class="${i<S.step?"done":i===S.step?"now":""}"><span class="dot"></span><span>${i+1}. ${esc(t)}</span></li>`).join("");
+  const p=PLAN();
+  const fb=S.feedback.slice(0,4).map(f=>`<div class="fb ${f.kind}"><b>${esc(f.title)}</b>${esc(f.explain)}${f.law?`<div class="law">${esc(f.law)}</div>`:""}</div>`).join("");
+  const ocr = (S.screen==="submitted"||(S.screen==="dash"&&S.nameStatus==="submitted"))?`<div class="card"><b>OCR desk</b><p class="small" style="margin:.2rem 0">In real life you wait. In the simulation, you decide when the OCR responds.</p><button type="button" class="btn" data-act="ocrDecide">Let the OCR decide</button></div>`:"";
+  const foreign=p.allForeign?" (all foreign)":p.foreignFounders?" (some foreign)":" (all Nepali citizens)";
+  const reg=CFG.existing.map(x=>`<li>${esc(x)}</li>`).join("");
+  const grps=Object.keys(CFG.groups).map(k=>`<li>${k}: ${esc(CFG.groups[k].en)}</li>`).join("");
+  $("#coach").innerHTML=`
+   <div class="card"><h2>Your plan</h2>
+     <ul class="small"><li>Founders: <b>${esc(p.founderCount||"")}</b>${foreign}</li><li>Part of a group: <b>${p.inGroup?"Yes":"No"}</b></li><li>Profit shared with owners: <b>${p.forProfit===false?"No":"Yes"}</b></li><li>Business: <b>${esc(sectorLabel())}</b></li><li>Office: <b>${esc(p.office||"")}</b></li></ul>
+     <p class="small"><a href="OCR_Simulation_Start_Here.html#plan">Change my plan</a></p>
+     <details class="small"><summary>Practice registry (see which names clash)</summary><p style="margin:.3rem 0">Fictional companies already registered:</p><ul>${reg}</ul><p style="margin:.3rem 0">Group registration numbers:</p><ul>${grps}</ul></details></div>
+   <div class="card task"><h2>Your task now</h2><p style="margin:.2rem 0">${esc(coachTask())}</p>
+     <button type="button" class="hintbtn" data-act="hint">Show a hint</button>
+     <div id="hintOut" class="small" style="margin-top:.4rem">${S.hintShown?esc(S.hintShown):""}</div></div>
+   ${ocr}
+   <div class="card"><h2>Prompts</h2>${fb||'<p class="small">Prompts appear here when something needs your attention.</p>'}</div>
+   <div class="card"><h2>Progress</h2><ul class="steps">${steps}</ul></div>`;
+}
+
+/* ======================== RENDER ======================== */
+let FORCE=false, LASTSCREEN=null;
+function render(){
+  const fn=SCREENS[S.screen]||scrOcrHome;
+  const keep=document.activeElement&&document.activeElement.id;
+  const same=(LASTSCREEN===S.screen)&&!FORCE;
+  const vals={}; if(same) document.querySelectorAll("#portal input,#portal select").forEach(e=>{if(e.id)vals[e.id]=e.type==="checkbox"?e.checked:e.value;});
+  $("#portal").innerHTML=fn();
+  Object.entries(vals).forEach(([id,v])=>{const e=document.getElementById(id);if(e){if(e.type==="checkbox")e.checked=v;else e.value=v;}});
+  LASTSCREEN=S.screen;
+  renderLayer();
+  renderCoach();
+  const oq=document.getElementById("oq"); if(oq&&keep==="oq"){oq.focus();oq.setSelectionRange(oq.value.length,oq.value.length);}
+  const bd=document.body; bd.dataset.screen=S.screen;
+}
+
+/* ======================== ACTIONS ======================== */
+function go(to){ S.screen=to; OV=null; S.hintShown=""; render(); window.scrollTo(0,0); }
+function val(id){const e=document.getElementById(id);return e?e.value.trim():"";}
+const A={
+  go(el){
+    const to=el.dataset.to;
+    if(to==="signup"){setStep(1);}
+    if(to==="login"&&S.screen==="ocrhome"){setStep(1);}
+    if(to==="login"&&S.user&&S.user.passwordSet&&S.screen==="reset"){S.screen="login2";S.hintShown="";render();return;}
+    if(to==="login"&&S.user&&S.user.passwordSet) {S.screen="login2";S.hintShown="";render();return;}
+    go(to);
+  },
+  wrong(el){
+    const w=el.dataset.w;
+    const msg={
+      search:["That searches for companies that already exist.","You need to create a new registration, not look one up."],
+      old:["That option is for companies on the old system.","Yours is a brand new company, so use new company registration."],
+      retrieve:["That card migrates a company that exists in the old system.","Your company does not exist yet. You need a new user account."],
+      forgot:["That is for people who already have an account.","You have not created one yet."],
+      manual:["The user manual is useful, but it does not create your account.","Use Create Company User Account."]
+    }[w];
+    mistake("Wrong option: "+msg[0],msg[1]);
+  },
+  login(){
+    const u=val("lu"),p=document.getElementById("lp").value;
+    const e=$("#lerr");
+    if(!u||!p){e.textContent="Enter your username and password.";return;}
+    if(!S.user||(u!==S.user.username&&u!==S.user.email)){e.textContent="Invalid username or password.";return;}
+    if(!S.user.passwordSet){mistake("You tried to log in before changing the emailed password.","The portal says to change the password sent to you by email before the first login. Open your practice inbox and use the link in the Login Details email.");e.textContent="Please change your password first, using the link in your email.";return;}
+    if(p!==S.user.password){e.textContent="Invalid username or password.";return;}
+    S.loggedIn=true; setStep(4); toast("Logged in successfully!"); go("dash");
+  },
+  signup(){
+    const U=val("su"),E=val("se"),M=val("sm"),O=val("so"),R=document.getElementById("sr").checked;
+    let bad=false; const set=(id,t)=>{const e=document.getElementById("e_"+id);if(e)e.textContent=t;if(t)bad=true;};
+    set("su",(U.length<CFG.usernameMin||U.length>CFG.usernameMax)?`Username must be between ${CFG.usernameMin} to ${CFG.usernameMax} characters long!`:"");
+    set("se",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(E)?"":"Please enter a valid email address!");
+    set("sm",/^\d{10}$/.test(M)?"":"Please enter valid Mobile No.!");
+    set("so",O?"":"Please choose an office.");
+    if(bad){mistake("The form was not accepted.","Read the red messages under each field. The username must be 4 to 16 characters and the mobile number must be a full 10 digit number.");return;}
+    if(O!==PLAN().office){mistake("Check the office you chose.",`Your plan puts the company in ${PLAN().office}. The office you pick receives the application, so choose the one that serves ${PLAN().office}.`);return;}
+    S.user={username:U,email:E,mobile:M,office:O,rep:R,password:null,passwordSet:false};
+    S.mails.push({read:false,subject:"Login Details",from:"no-reply@ocr.example (training)",to:E,
+      html:`<p>Thank you for creating account with Office of the Company Registrar e-Services. Your account has been successfully created.</p><p><b>Username:</b> ${esc(U)}</p><p><button class="btn" type="button" data-act="resetLink">Click here to change your Password</button></p><p class="small">This message is system generated. Please do not reply to this email.</p>`});
+    setStep(2); toast("Account created."); go("created");
+  },
+  resetLink(){OV=null;S.openMail=null;setStep(2);go("reset");},
+  reset(){
+    const a=document.getElementById("rp1").value,b=document.getElementById("rp2").value;
+    let bad=false;const set=(id,t)=>{document.getElementById("e_"+id).textContent=t;if(t)bad=true;};
+    set("rp1",a.length<CFG.passwordMin?`New password should be of at least ${CFG.passwordMin} characters!`:"");
+    set("rp2",a!==b?"New password and confirm password must be same!":"");
+    if(bad){mistake("The password was not accepted.","Use at least 4 characters and type the same password in both boxes.");return;}
+    S.user.password=a; S.user.passwordSet=true; setStep(3);
+    if(a.length<8) info("Tip for the real world","The portal accepted a short password. On the real portal, use a long one that you do not use anywhere else.");
+    toast("Password changed successfully !!"); S.screen="login2"; render();
+  },
+  inbox(){OV={type:"inbox"};S.openMail=null;render();},
+  openMail(el){const i=+el.dataset.i;S.openMail=i;S.mails[i].read=true;render();},
+  mailBack(){S.openMail=null;render();},
+  closeOv(){OV=null;render();},
+  openOtp(){OV={type:"otp"};render();},
+  ovbg(el,ev){ if(ev.target===el){OV=null;render();} },
+  logout(){S.loggedIn=false;go("login2");},
+  startName(){
+    if(S.nameStatus==="draft"){go("objectives");return;}
+    S.name.group=null; go("name");
+  },
+  grp(el){S.name.group=el.dataset.v==="1";S.name.type=val("ct")||S.name.type;S.name.en=val("ne");S.name.ne=val("nn");render();},
+  grpLookup(){
+    const n=val("gno"); S.name.groupNo=n; S.name.groupHit=CFG.groups[n]||null;
+    if(!S.name.groupHit){toast("No company found with that registration number.",true);} else {toast("Group company found.");}
+    S.name.type=val("ct")||S.name.type;S.name.en=val("ne");S.name.ne=val("nn");render();
+  },
+  blk(){S.name.type=val("ct");S.name.en=val("ne");S.name.ne=val("nn");OV={type:"blklist"};render();},
+  check(){
+    const n=S.name; n.type=val("ct"); n.en=val("ne"); n.ne=val("nn");
+    let bad=false; const set=(id,t)=>{const e=document.getElementById("e_"+id);if(e)e.textContent=t;if(t)bad=true;};
+    if(n.group===null){mistake("Answer the group question first.","The portal asks whether your company is part of a group. Choose Yes or No.");return;}
+    if(!n.type){mistake("Choose a company type.","The company type decides which registration route and documents the portal asks for.");return;}
+    set("ne",/^[A-Za-z\s]+$/.test(n.en)?(/\b(private|pvt|limited|ltd)\b/i.test(n.en)?"The portal adds Private Limited by itself. Do not type it.":""):"Only alphabets are allowed for this field");
+    set("nn",/[ऀ-ॿ]/.test(n.ne)?"":"Enter the name in Nepali (Unicode).");
+    if(bad){mistake("The name fields were not accepted.","The English name takes letters and spaces only, and the Nepali name must be typed in Nepali Unicode. Use a Nepali Unicode keyboard or a transliteration tool for the Nepali text.");return;}
+    n.attempts++;
+    // scenario checks, group
+    if(n.group===true&&!PLAN().inGroup){
+      mistake("Check the group answer.","Your plan says this company stands alone. Only a company that belongs to a group of companies answers Yes, and then it must give the group's registration number.");
+      return;
+    }
+    if(n.group===false&&PLAN().inGroup){
+      mistake("Check the group answer.","Your plan says the company is part of a group. Answer Yes and look up the group's registration number (see the practice registry in the coach panel).");
+      return;
+    }
+    if(n.group===true&&!n.groupHit){
+      mistake("Look up the group first.","When the company is part of a group, enter the group's registration number and use Look up group before you continue.");
+      return;
+    }
+    const t=CFG.types.find(x=>x.id===n.type);
+    const tc=typeCheck(t.id);
+    if(!tc.ok){mistake("Check the company type: "+t.label.split(" (")[0],tc.why);return;}
+    const key=norm(n.en);
+    const words=key.split(" ");
+    if(CFG.blacklist.some(w=>words.includes(w))){OV={type:"black"};render();mistake("Blacklisted word in the name.","Some words cannot be used in a company name. The portal checks the name against its Black Listed Words.","Companies Act, 2063, s.6: a name can be refused if it is against the law or the public interest.");return;}
+    if(CFG.existing.some(e=>norm(e)===key)){OV={type:"taken"};S.feedback.unshift({kind:"bad",title:"Name not available.",explain:"An identical name is already registered. Try your next choice.",law:"Companies Act, 2063, s.6: the OCR may refuse a name that is the same as an existing company."});S.prompts.push({title:"Tried a name that is already registered ("+n.en+").",explain:"Check availability early and keep two or three alternatives ready."});render();return;}
+    const sim=CFG.existing.filter(e=>{const a=norm(e);return a.split(" ")[0]===words[0]||a.includes(key)||key.includes(a);});
+    if(sim.length){S.name.similarList=sim;OV={type:"similar",list:sim};render();return;}
+    OV={type:"avail"}; render();
+  },
+  tryAgain(){OV=null;S.name.en="";S.name.ne="";FORCE=true;render();FORCE=false;},
+  nameContinue(){
+    OV=null; S.name.similarContinued=false;
+    good("Name check passed.","No identical or similar name was found. The portal still says the reservation is confirmed only after further verification.","Companies Act, 2063, s.6: the OCR looks at the name again when it reviews the application.");
+    toast("Company Name checked successfully !!"); setStep(5); go("objectives");
+  },
+  nameContinueSimilar(){
+    OV=null; S.name.similarContinued=true;
+    info("You continued with a similar name.","The portal lets you continue, but the OCR can still refuse the name. Watch what happens at the OCR decision.","Companies Act, 2063, s.6: a name confusingly similar to an existing company is a ground for refusal.");
+    toast("Company Name checked successfully !!"); setStep(5); go("objectives");
+  },
+  editName(){go("name");},
+  addObj(){OV={type:"obj",pick:[...S.name.objectives],q:""};render();},
+  pick(el){const c=el.dataset.c;const p=OV.pick;const i=p.indexOf(c);if(el.checked){if(i<0)p.push(c);}else if(i>=0)p.splice(i,1);render();},
+  objSave(){
+    S.name.objectives=[...OV.pick]; OV=null;
+    const sec=PLAN().sector;
+    const wrong=sec&&sec!=="other"?S.name.objectives.filter(c=>{const o=OCR.nsicFind(c);return o&&o[2].split("|").indexOf(sec)<0;}):[];
+    if(wrong.length){mistake("Some objectives do not match your business ("+sectorLabel()+"): "+wrong.join(", "),"Choose only what the company will really do. Objectives go into the MOA, and changing them later needs a special resolution.","Companies Act, 2063, s.18 and s.21.");}
+    else if(S.name.objectives.length){good("Objectives match your business.","They fit "+(sectorLabel()||"your plan")+". Do not add everything, because every objective becomes part of the MOA.","Companies Act, 2063, s.18 (MOA) and s.21 (changing it).");}
+    setStep(6); render();
+  },
+  delObj(el){S.name.objectives=S.name.objectives.filter(c=>c!==el.dataset.c);render();},
+  saveDraft(){OV={type:"office",draft:true};render();},
+  submitName(){
+    if(!S.name.objectives.length){toast("Please select objective",true);mistake("Submitted with no objective.","The portal needs at least one objective before you can save or submit. The objectives show what the company will do.");return;}
+    OV={type:"office",draft:false};render();
+  },
+  officeOk(){
+    const o=val("off"); S.name.office=o;
+    const draft=OV.draft; OV=null;
+    if(o!==PLAN().office){render();mistake("Check the office.",`Your plan puts the company in ${PLAN().office}, so the application goes to the ${PLAN().office} office.`);return;}
+    if(draft){S.nameStatus="draft";setStep(6);toast("Name Reservation created successfully !!");go("dash");info("Saved as draft.","You can come back and continue. The name is not held for you until the OCR approves it.");return;}
+    S.nameStatus="submitted"; setStep(7); toast("Name Reservation submitted successfully !!"); go("submitted");
+  },
+  viewSub(){go("submitted");},
+  viewRej(){go("rejected");},
+  ocrDecide(){
+    if(S.nameStatus!=="submitted")return;
+    if(S.name.similarContinued){
+      S.nameStatus="rejected";
+      S.rejectRemark=`The proposed name "${S.name.en} ${CFG.suffixEn}" is confusingly similar to: ${S.name.similarList.join(", ")}. Please propose a different name.`;
+      mistake("The OCR rejected the name.","You continued with a name that the portal flagged as similar. The OCR refused it for confusing similarity.","Companies Act, 2063, s.6(1): a name that is the same as, or confusingly like, an existing company can be refused. The OCR gives reasons and you can apply again.");
+      setStep(7); go("rejected"); return;
+    }
+    S.nameStatus="approved"; S.approvedISO=new Date().toISOString(); setStep(8); savePhase1();
+    good("Name approved.","Your name is reserved. The clock is now running: the OCR portal says the company must be registered within "+CFG.nameValidityDays+" days or another person can take the name.","OCR online registration manual: complete registration within 90 days of the name approval.");
+    go("dash");
+  },
+  emailStart(){OV={type:"emailUpd"};render();},
+  emailVerify(){
+    const e=val("ce");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){document.getElementById("e_ce").textContent="Please enter a valid email address!";return;}
+    if(S.otp && S.companyEmail===e){ OV={type:"otp"}; render(); return; }
+    S.companyEmail=e; S.otp=randOtp();
+    S.mails.push({read:false,subject:"Email Verification OTP Code",from:"no-reply@ocr.example (training)",to:e,html:`<p>Welcome to OCR E-Service. Your email change request has been recorded. Please use the OTP to change for email.</p><p class="otp">${S.otp} <button type="button" class="btn sec" style="font-size:.78rem;padding:.2rem .55rem;vertical-align:middle;margin-left:.5rem" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'${S.otp}\');this.textContent=\'Copied!\'">Copy OTP</button></p><p class="small">This message is system generated.</p>`});
+    OV={type:"otp"}; toast("OTP Email created successfully !!");
+  },
+  emailAlready(){
+    if(S.otp && S.companyEmail===S.user.email){ OV={type:"otp"}; render(); return; }
+    S.companyEmail=S.user.email; S.otp=randOtp();
+    S.mails.push({read:false,subject:"Email Verification OTP Code",from:"no-reply@ocr.example (training)",to:S.user.email,html:`<p>Welcome to OCR E-Service. Your email change request has been recorded. Please use the OTP to change for email.</p><p class="otp">${S.otp} <button type="button" class="btn sec" style="font-size:.78rem;padding:.2rem .55rem;vertical-align:middle;margin-left:.5rem" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'${S.otp}\');this.textContent=\'Copied!\'">Copy OTP</button></p><p class="small">This message is system generated.</p>`});
+    OV={type:"otp"}; toast("OTP Email created successfully !!");
+  },
+  otpOk(){
+    const c=val("otp");
+    if(c!==S.otp){document.getElementById("e_otp").textContent="Invalid OTP. Check your practice inbox and try again.";mistake("Wrong OTP.","The code in the email must be typed exactly. Open the practice inbox and copy the six digits.");return;}
+    S.emailVerified=true; setStep(9); savePhase1(); toast("OTP Email approved successfully !!");
+    OV={type:"logout"}; render();
+  },
+  logoutGo(){S.loggedIn=false;OV=null;toast("Logged out successfully !!");S.screen="login2";render();},
+  toPhase2(){setStep(10);savePhase1();OCR.markDone(1);go("done");},
+  hint(){S.hintShown=HINTS[S.screen]||"";render();},
+  copy(el){navigator.clipboard&&navigator.clipboard.writeText(el.dataset.t).then(()=>toast("Copied: "+el.dataset.t)).catch(()=>toast("Select and copy the text by hand."));},
+  restart(){OCR.resetFrom(1);S=fresh();OV=null;render();}
+};
+document.addEventListener("click",ev=>{
+  const el=ev.target.closest("[data-act]"); if(!el) return;
+  const a=el.dataset.act; if(a==="pick") return; // handled on change
+  if(a==="ovbg"&&ev.target!==el) return;
+  if(A[a]){A[a](el,ev);}
+});
+document.addEventListener("change",ev=>{const el=ev.target.closest("[data-act=pick]");if(el)A.pick(el);});
+document.addEventListener("input",ev=>{if(ev.target.id==="oq"&&OV&&OV.type==="obj"){OV.q=ev.target.value;render();}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&OV){OV=null;render();}});
+$("#resetBtn").addEventListener("click",()=>{if(confirm("Restart Phase 1? Your Phase 1 entries and later phases will be cleared.")){OCR.resetFrom(1);S=fresh();OV=null;render();}});
+let fs=18;
+$("#fsUp").addEventListener("click",()=>{fs=Math.min(26,fs+2);document.documentElement.style.setProperty("--fs",fs+"px");});
+$("#fsDown").addEventListener("click",()=>{fs=Math.max(14,fs-2);document.documentElement.style.setProperty("--fs",fs+"px");});
+S=fresh(); render();
+</script>
+
+
+</body>
+</html>

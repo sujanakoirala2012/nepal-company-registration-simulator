@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepal Company Registration Simulator: Start Here</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#4a4a4a;--line:#cfd6e0;--bg:#fff;--soft:#f3f5f9;--navy:#12306a;--blue:#1d4ea8;--green:#1b7a3d;--amber:#fff4d6;--amberline:#e0b84a;--fs:18px}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}
+.banner{background:var(--amber);border-bottom:1px solid var(--amberline);padding:.45rem 1rem;font-size:.85rem}
+.banner b{color:#6b4a00}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+h1{font-size:1.6rem;color:var(--navy);margin:.2rem 0 .3rem}
+.lead{color:var(--muted);margin:0 0 1.2rem}
+h2{font-size:1.05rem;color:var(--navy);margin:1.6rem 0 .6rem}
+.phase{display:grid;grid-template-columns:3rem 1fr auto;gap:.9rem;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:.7rem 0;background:#fff}
+.phase .n{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.phase h3{margin:0 0 .15rem;font-size:1rem}
+.phase p{margin:0;font-size:.85rem;color:var(--muted)}
+.phase .time{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.go{background:var(--blue);color:#fff;text-decoration:none;border-radius:6px;padding:.45rem 1.1rem;font-weight:600;white-space:nowrap}
+.go:focus,.go:hover{outline:2px solid #9db9ee}
+@media(max-width:600px){.phase{grid-template-columns:3rem 1fr}.phase .go{grid-column:1/-1;text-align:center}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;font-size:.9rem}
+.box ul{margin:.3rem 0 0 1.1rem;padding:0}
+.tools{display:flex;gap:.5rem;margin-top:.8rem;align-items:center;font-size:.8rem}
+.tools button{border:1px solid #aab4c3;background:#fff;border-radius:6px;padding:.15rem .6rem;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+</style>
+<style>
+.planbox{background:#eef4ff;border:1px solid #b8cef5;border-radius:10px;padding:1rem;margin:1rem 0}
+.planbox .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.planbox label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:.2rem}
+.planbox input,.planbox select{width:100%;padding:.4rem .6rem;border:1px solid #aab4c3;border-radius:6px;font:inherit;background:#fff}
+.planbox .err{color:#b91c1c;font-size:.82rem;min-height:1.1rem}
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.75rem;font-weight:700;background:#dcfce7;color:#166534}
+.go.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.go.done{background:#4b5563}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+.btnrow button{border:none;cursor:pointer;font:inherit}
+.small{font-size:.82rem;color:var(--muted)}
+</style>
+<script src="ocr_core.js"></script>
+</head>
+<body>
+<div class="banner" role="note"><b>Practice simulation.</b> This is not the real Office of the Company Registrar (OCR) portal. Type made-up practice details. Everything stays in your browser.</div>
+<main>
+  <h1>Nepal Company Registration Simulator</h1>
+  <p class="lead">Practise the online steps to register a private limited company in Nepal, from creating an account to the three-month update. You type your own practice details. The simulator checks them against the rules and explains anything that is wrong. The Nepali documents the portal asks for are generated from your entries. Made for educators, students and professionals who want to learn how Nepal's company registration system works before they use it.</p>
+
+  <h2 id="plan">1. Plan your practice company</h2>
+  <div class="planbox">
+    <p class="small" style="margin-top:0">These answers decide which company type, objectives and office the simulator treats as correct. You can change them at any time.</p>
+    <div class="row">
+      <div><label for="pFounders">Number of founders</label><input id="pFounders" type="number" min="1" max="101" inputmode="numeric"><div class="err" id="e_pFounders"></div></div>
+      <div><label for="pNat">Nationality of the founders</label><select id="pNat"><option value="">Choose option...</option><option value="np">All Nepali citizens</option><option value="some">Some Nepali, some foreign</option><option value="all">All foreign</option></select><div class="err" id="e_pNat"></div></div>
+      <div><label for="pProfit">Will the company share profit with its owners?</label><select id="pProfit"><option value="">Choose option...</option><option value="yes">Yes</option><option value="no">No, it is not for profit</option></select><div class="err" id="e_pProfit"></div></div>
+      <div><label for="pGroup">Is it part of an existing group of companies?</label><select id="pGroup"><option value="">Choose option...</option><option value="no">No, it stands alone</option><option value="yes">Yes</option></select><div class="err" id="e_pGroup"></div><div class="small" id="groupNote" style="display:none">Practice group numbers: 6120 (Everest Group), 6121 (Annapurna Group), 6122 (Koshi Group).</div></div>
+      <div><label for="pSector">Main business</label><select id="pSector"></select><div class="err" id="e_pSector"></div></div>
+      <div><label for="pOffice">Where will the registered office be?</label><select id="pOffice"><option value="">Choose option...</option><option>Kathmandu</option><option>Butwal</option></select><div class="err" id="e_pOffice"></div></div>
+    </div>
+    <div class="btnrow"><button type="button" class="go" id="savePlan">Save my plan</button><span id="planMsg" class="small"></span></div>
+  </div>
+
+  <h2>2. Work through the phases</h2>
+  <p class="small">Do them in order. Each phase starts with what you entered in the one before.</p>
+  <div class="phase"><div class="n">1</div><div><h3>Account and name reservation</h3><p>Create an account, log in, reserve the company name, choose objectives, and wait for approval.</p><div class="time">About 15 minutes <span class="state" data-n="1"></span></div></div><a class="go" href="OCR_Simulation_Phase1_Account_and_Name_Reservation.html">Start Phase 1</a></div>
+  <div class="phase"><div class="n">2</div><div><h3>Company registration</h3><p>Nine steps: general information, capital, shareholders and directors, generated documents, upload, fee and the certificate.</p><div class="time">About 30 minutes <span class="state" data-n="2"></span></div></div><a class="go" href="OCR_Simulation_Phase2_Company_Registration.html">Start Phase 2</a></div>
+  <div class="phase"><div class="n">3</div><div><h3>Post-registration activities</h3><p>Initial update and share allotment: decision, auditor, payments, share numbers, registers.</p><div class="time">About 20 minutes <span class="state" data-n="3"></span></div></div><a class="go" href="OCR_Simulation_Phase3_Post_Registration.html">Start Phase 3</a></div>
+  <div class="phase"><div class="n">4</div><div><h3>Three-month update</h3><p>Update the registered office address, check for a fine, submit, pay and collect the signed letter.</p><div class="time">About 15 minutes <span class="state" data-n="4"></span></div></div><a class="go" href="OCR_Simulation_Phase4_Three_Month_Update.html">Start Phase 4</a></div>
+
+  <h2>Document Studio</h2>
+  <div class="phase"><div class="n">&#9998;</div><div><h3>Generate the Nepali documents</h3><p>Application, MOA, AOA, minutes, share register and OCR cover letter, written in Nepali Unicode from your entries. Download them as .DOC or .TXT, or attach them in the portal phases.</p></div><a class="go sec" href="generator.html" target="_blank" rel="noopener">Open Document Studio</a></div>
+
+  <h2>How it works</h2>
+  <div class="box"><ul>
+    <li><b>Your details:</b> type your own made-up details. Do not enter real personal data.</li>
+    <li><b>Prompts, not scores:</b> when something is wrong, the portal explains the rule behind it. There is no score and nothing is sent to anyone.</li>
+    <li><b>Hints:</b> every screen has a free hint button.</li>
+    <li><b>Traps are on purpose:</b> a similar company name, the wrong document in a slot, a late filing.</li>
+    <li><b>Private by design:</b> your entries are stored in this browser only (local storage). Use "Clear all practice data" below to remove them.</li>
+  </ul></div>
+
+  <h2>Keep in mind</h2>
+  <table><thead><tr><th>Item</th><th>Note</th></tr></thead><tbody>
+    <tr><td>Fees</td><td>Only the first registration fee slab (capital up to Rs 1,00,000) is confirmed. Higher slabs and fine amounts are not modelled as official figures.</td></tr>
+    <tr><td>Source</td><td>Screens were rebuilt from the OCR portal training videos (2024). The live portal may have changed.</td></tr>
+    <tr><td>Law</td><td>Rules referenced come from the Companies Act 2063 and the OCR manual. Check section numbers against the official text before relying on them.</td></tr>
+    <tr><td>Documents</td><td>Generated documents are practice drafts. Check every clause against the Act and the current OCR forms before any real filing.</td></tr>
+    <tr><td>Registry</td><td>The registered companies, objectives list, black-listed words and offices are fictional training data, not the official lists.</td></tr>
+  </tbody></table>
+
+  <div class="tools"><span>Text size:</span><button id="dn" type="button" aria-label="Smaller text">A-</button><button id="up" type="button" aria-label="Larger text">A+</button><button id="clearAll" type="button">Clear all practice data</button></div>
+</main>
+<script>
+(function(){
+  var fs=18;function setFs(){document.documentElement.style.setProperty("--fs",fs+"px");}
+  document.getElementById("up").addEventListener("click",function(){fs=Math.min(26,fs+2);setFs();});
+  document.getElementById("dn").addEventListener("click",function(){fs=Math.max(14,fs-2);setFs();});
+
+  var $=function(id){return document.getElementById(id);};
+  var sec=$("pSector");
+  sec.innerHTML='<option value="">Choose option...</option>'+OCR.SECTORS.map(function(s){return '<option value="'+s.id+'">'+OCR.esc(s.label)+'</option>';}).join("");
+
+  function load(){
+    var p=OCR.get().plan||{};
+    if(p.founderCount) $("pFounders").value=p.founderCount;
+    $("pNat").value=p.allForeign?"all":p.foreignFounders?"some":(p.founderCount?"np":"");
+    $("pProfit").value=p.forProfit===false?"no":(p.founderCount?"yes":"");
+    $("pGroup").value=p.inGroup?"yes":(p.founderCount?"no":"");
+    $("pSector").value=p.sector||"";
+    $("pOffice").value=p.office||"";
+    $("groupNote").style.display=$("pGroup").value==="yes"?"block":"none";
+    if(p.founderCount) $("planMsg").textContent="Plan saved.";
+  }
+  $("pGroup").addEventListener("change",function(){$("groupNote").style.display=this.value==="yes"?"block":"none";});
+
+  $("savePlan").addEventListener("click",function(){
+    var bad=false;function err(id,t){$("e_"+id).textContent=t;if(t)bad=true;}
+    var n=Number($("pFounders").value);
+    err("pFounders",(Number.isInteger(n)&&n>=1&&n<=101)?"":"Enter a whole number from 1 to 101. A private company can have at most 101 shareholders.");
+    err("pNat",$("pNat").value?"":"Choose an option.");
+    err("pProfit",$("pProfit").value?"":"Choose an option.");
+    err("pGroup",$("pGroup").value?"":"Choose an option.");
+    err("pSector",$("pSector").value?"":"Choose an option.");
+    err("pOffice",$("pOffice").value?"":"Choose an option.");
+    if(!bad&&n===1&&$("pNat").value==="some"){err("pNat","One founder cannot be both Nepali and foreign. Change the number of founders or the nationality.");}
+    if(bad){$("planMsg").textContent="Fix the messages above.";return;}
+    var nat=$("pNat").value, sel=OCR.SECTORS.filter(function(s){return s.id===$("pSector").value;})[0];
+    OCR.patch("plan",{founderCount:n,foreignFounders:nat!=="np",allForeign:nat==="all",forProfit:$("pProfit").value==="yes",inGroup:$("pGroup").value==="yes",sector:sel.id,sectorLabel:sel.label,office:$("pOffice").value});
+    $("planMsg").textContent="Plan saved. Start Phase 1.";
+  });
+
+  function refresh(){
+    var s=OCR.get();
+    document.querySelectorAll(".state").forEach(function(el){
+      el.innerHTML=s.done[el.dataset.n]?' &middot; <span class="badge">Completed</span>':"";
+    });
+    document.querySelectorAll(".phase a.go").forEach(function(a,i){
+      if(s.done[String(i+1)]){a.textContent="Open Phase "+(i+1)+" again";a.classList.add("done");}
+    });
+  }
+  $("clearAll").addEventListener("click",function(){
+    if(confirm("Clear your plan and all practice data stored in this browser?")){OCR.resetAll();location.reload();}
+  });
+  load();refresh();
+  if(location.hash==="#plan"&&!(OCR.get().plan||{}).founderCount){$("planMsg").textContent="Save your plan first, then start Phase 1.";}
+})();
+</script>
+</body>
+</html>

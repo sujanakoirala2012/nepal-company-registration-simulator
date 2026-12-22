@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Studio: Nepal Company Registration Simulator</title>
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--primary:#1a365d;--primary-hover:#2c5282;--border:#cbd5e0;--text:#1a202c;--muted:#4a5568;--danger:#c53030;--ph-bg:#fefcbf;--ph-text:#744210}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI','Noto Sans Devanagari','Kalimati',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--primary);color:#fff;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:.15rem 0 0;font-size:.85rem;opacity:.9}
+header a{color:#fff}
+button{cursor:pointer;border:1px solid transparent;border-radius:6px;padding:.45rem .85rem;font-size:.85rem;font-weight:600;font-family:inherit}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:#fff;color:var(--primary);border-color:var(--border)}.btn-secondary:hover{background:#edf2f7}
+.btn-danger{background:#fff;color:var(--danger);border-color:#feb2b2}
+.btn-sm{padding:.3rem .6rem;font-size:.78rem}
+.note{background:#fffaf0;border-bottom:1px solid #f6ad55;color:#7b341e;padding:.55rem 1.5rem;font-size:.85rem}
+main{display:grid;grid-template-columns:minmax(340px,470px) 1fr;gap:1.25rem;padding:1.25rem 1.5rem;max-width:1600px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);display:flex;flex-direction:column;max-height:calc(100vh - 150px)}
+.panel-header{padding:.85rem 1.1rem;border-bottom:1px solid var(--border);font-weight:700;font-size:.95rem;background:#f8fafc;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.panel-body{padding:1rem 1.1rem;overflow-y:auto;flex:1}
+.section-title{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);border-bottom:1px solid #e2e8f0;padding-bottom:.3rem;margin:1.1rem 0 .7rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.section-title:first-child{margin-top:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.field{margin-bottom:.7rem}
+.field label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.25rem}
+input,textarea,select{width:100%;padding:.45rem .6rem;border:1px solid var(--border);border-radius:6px;font-size:.88rem;font-family:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px rgba(26,54,93,.12)}
+.item-card{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:.75rem;margin-bottom:.7rem}
+.item-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.8rem;font-weight:700;color:var(--primary)}
+.box{padding:.6rem .8rem;border-radius:6px;font-size:.82rem;margin:.5rem 0 .8rem;border:1px solid #cbd5e0;background:#edf2f7}
+.box.warn{background:#fffaf0;border-color:#f6ad55;color:#7b341e}
+.box.ok{background:#f0fff4;border-color:#9ae6b4;color:#22543d}
+.box.error{background:#fff5f5;border-color:#fc8181;color:var(--danger);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.65rem 1rem 0;border-bottom:1px solid var(--border);background:#f8fafc}
+.tab-btn{background:transparent;border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;padding:.45rem .8rem;font-size:.82rem;color:var(--muted)}
+.tab-btn.active{background:#fff;color:var(--primary);border-color:var(--border);margin-bottom:-1px;padding-bottom:calc(.45rem + 1px)}
+.export-bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.doc-preview{font-family:'Noto Sans Devanagari','Kalimati','Mangal','Segoe UI',serif;font-size:.96rem;line-height:1.75;white-space:pre-wrap;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:1.75rem 2rem;min-height:500px;color:#111}
+.ph{background:var(--ph-bg);color:var(--ph-text);padding:0 3px;border-radius:3px;font-weight:600}
+.hint{font-size:.78rem;color:var(--muted);margin:.1rem 0 .6rem}
+footer{text-align:center;font-size:.78rem;color:var(--muted);padding:.75rem 1rem 1.25rem}
+@media print{header,.note,.form-panel,.tabs,.export-bar,footer{display:none!important}main{display:block;padding:0}.panel{border:none;box-shadow:none;max-height:none}.panel-header{display:none}.panel-body{padding:0;overflow:visible}.doc-preview{border:none;padding:0}}
+</style>
+<script src="ocr_core.js"></script>
+<script src="docgen.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Document Studio</h1>
+    <p>Nepali company documents under the Companies Act, 2063 (कम्पनी ऐन, २०६३). Built from what you entered in the simulator. Nothing leaves your browser.</p>
+  </div>
+  <div><a href="OCR_Simulation_Start_Here.html">Back to the simulator</a></div>
+</header>
+<div class="note"><b>Practice drafts only.</b> Check every clause against the Companies Act, 2063 and the current OCR forms before any real filing. Yellow brackets mark details still missing.</div>
+
+<main>
+  <section class="panel form-panel">
+    <div class="panel-header"><span>Details</span><button type="button" class="btn-secondary btn-sm" id="btnReset">Clear my edits</button></div>
+    <div class="panel-body" id="form"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <span id="docLabel">Live Nepali preview</span>
+      <div class="export-bar">
+        <button type="button" class="btn-secondary btn-sm" id="btnCopy">Copy text</button>
+        <button type="button" class="btn-secondary btn-sm" id="btnDoc">Download .DOC</button>
+        <button type="button" class="btn-secondary btn-sm" id="btnTxt">Download .TXT</button>
+        <button type="button" class="btn-secondary btn-sm" id="btnFiles">Add to My files</button>
+        <button type="button" class="btn-primary btn-sm" id="btnPrint">Print / PDF</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="panel-body">
+      <div id="status"></div>
+      <div class="doc-preview" id="preview"></div>
+    </div>
+  </section>
+</main>
+<footer>The simulator stores your entries in this browser only. "Add to My files" lets you attach the document in the portal phases (treat the downloaded file as your PDF).</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = OCR.esc;
+  var kind = "app";
+  var TABS = ["app", "moa", "aoa", "board", "agm", "sec51", "ocr"];
+
+  /* model key -> where the edit is stored (gen.<key>) */
+  function setGen(k, v) { var o = {}; o[k] = v; OCR.patch("gen", o); }
+  function setPeople(list) { OCR.patch("p2", { people: list }); }
+  function people() { return (OCR.get().p2 || {}).people || []; }
+
+  function field(label, key, value, opts) {
+    opts = opts || {};
+    return '<div class="field"><label for="g_' + key + '">' + label + '</label><input id="g_' + key + '" data-gen="' + key + '" type="' + (opts.type || "text") + '" value="' + esc(value) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + '></div>';
+  }
+
+  function renderForm() {
+    var m = OCRDocs.model(), g = OCR.get().gen || {};
+    var objs = m.objectives.length ? m.objectives : [""];
+    var h = "";
+    h += '<div class="section-title">1. Company</div>';
+    h += field("Company name (Nepali) / कम्पनीको नाम", "companyNameNe", m.cNe);
+    h += field("Company name (English)", "companyNameEn", m.cEn);
+    h += field("Registered office address / रजिष्टर्ड कार्यालय ठेगाना", "address", m.addr);
+    h += '<div class="grid-2">' + field("Nature of business / व्यवसायको प्रकृति", "nature", m.nature) + field("Date (BS) / मिति", "execDate", m.execDate, { ph: "YYYY/MM/DD" }) + "</div>";
+
+    h += '<div class="section-title">2. Capital and shares</div>';
+    h += '<div class="grid-2">' + field("Authorised capital (NPR)", "authCap", m.auth, { type: "number" }) + field("Face value per share (NPR)", "faceValue", m.face, { type: "number" }) + "</div>";
+    h += '<div class="grid-2">' + field("Issued capital (NPR)", "issuedCap", m.issued, { type: "number" }) + field("Paid-up capital (NPR)", "paidCap", m.paid, { type: "number" }) + "</div>";
+    h += '<div id="capCheck"></div>';
+
+    h += '<div class="section-title"><span>3. Objectives (उद्देश्यहरू)</span><button type="button" class="btn-secondary btn-sm" id="addObj">+ Add</button></div>';
+    h += '<p class="hint">Starts from the objectives you reserved in Phase 1. Edits here only change the documents.</p>';
+    h += objs.map(function (o, i) {
+      return '<div class="field" style="display:flex;gap:.4rem;align-items:center"><input data-obj="' + i + '" value="' + esc(o) + '" placeholder="Objective ' + (i + 1) + '">' + (objs.length > 1 ? '<button type="button" class="btn-danger btn-sm" data-rmobj="' + i + '">&times;</button>' : "") + "</div>";
+    }).join("");
+
+    var ppl = people();
+    h += '<div class="section-title"><span>4. Shareholders and directors</span><button type="button" class="btn-secondary btn-sm" id="addSh">+ Add</button></div>';
+    h += '<p class="hint">One person means the single-shareholder documents. Two or more means the multiple-shareholder documents. These are the same people you enter in Phase 2.</p>';
+    if (!ppl.length) h += '<div class="box warn">No shareholders yet. Add one here or enter them in Phase 2.</div>';
+    h += ppl.map(function (p, i) {
+      function pf(lbl, k, t) { return '<div class="field"><label>' + lbl + '</label><input data-sh="' + i + '" data-k="' + k + '"' + (t ? ' type="' + t + '"' : "") + ' value="' + esc(p[k] == null ? "" : p[k]) + '"></div>'; }
+      return '<div class="item-card"><div class="item-card-header"><span>Person #' + (i + 1) + '</span><button type="button" class="btn-danger btn-sm" data-rmsh="' + i + '">Remove</button></div>' +
+        '<div class="grid-2">' + pf("Name (Nepali)", "ne") + pf("Name (English)", "en") + "</div>" +
+        '<div class="grid-2">' + pf("Father's name", "father") + pf("Shares", "shares", "number") + "</div>" +
+        '<div class="grid-2">' + pf("Citizenship no.", "cit") + pf("District", "dist") + "</div>" +
+        '<div class="grid-2">' + pf("Ward", "ward") + pf("Tole / street", "tole") + "</div>" +
+        '<div class="grid-2">' + pf("Phone", "phone") + pf("Email", "email") + "</div>" +
+        pf("Role (for example Chairperson, Director)", "role") + "</div>";
+    }).join("");
+
+    h += '<div class="section-title">5. Witness and drafting advocate</div>';
+    h += '<div class="grid-2">' + field("Witness name / साक्षीको नाम", "witnessName", m.wName) + field("Witness citizenship no. and district", "witnessCit", m.wCit) + "</div>";
+    h += field("Witness address / साक्षीको ठेगाना", "witnessAddr", m.wAddr);
+    h += '<div class="grid-2">' + field("Drafting advocate / मस्यौदाकार", "advocateName", m.aName) + field("Nepal Bar Council licence no.", "advocateLic", m.aLic) + "</div>";
+
+    h += '<div class="section-title">6. Governance (AOA, more than one shareholder)</div>';
+    h += '<div class="grid-2">' + field("Board size / सञ्चालक संख्या", "boardSize", m.boardSize, { type: "number" }) + field("Board term (years) / कार्यकाल", "boardTerm", m.boardTerm, { type: "number" }) + "</div>";
+    h += '<div class="grid-2">' + field("AGM notice days", "agmNotice", m.agmNotice, { type: "number" }) + field("Shareholder quorum %", "quorumPct", m.quorumPct, { type: "number" }) + "</div>";
+    h += '<div class="grid-2">' + field("Board quorum (people)", "boardQuorum", m.boardQuorum, { type: "number" }) +
+      '<div class="field"><label for="g_seal">Company seal</label><select id="g_seal" data-gen="seal"><option value="no"' + (m.seal === "no" ? " selected" : "") + '>Will not use a seal</option><option value="yes"' + (m.seal === "yes" ? " selected" : "") + '>Will use a seal</option></select></div></div>';
+    h += field("Share issue and transfer rule / शेयर जारी तथा हस्तान्तरण व्यवस्था", "transferRule", m.transferRule);
+    h += field("Directors' remuneration / सञ्चालकको पारिश्रमिक", "directorPay", m.directorPay);
+
+    h += '<div class="section-title">7. Annual compliance (minutes, register, cover letter)</div>';
+    h += '<div class="grid-2">' + field("Company registration no. / प्रा.लि.नं.", "regNo", m.regNo) + field("Fiscal year / आ.व.", "fiscalYear", m.fiscalYear, { ph: "YYYY/YY" }) + "</div>";
+    h += '<div class="grid-2">' + field("Next fiscal year / आगामी आ.व.", "nextFiscalYear", m.nextFiscalYear) + field("Board meeting date (BS)", "boardDate", m.boardDate) + "</div>";
+    h += '<div class="grid-2">' + field("AGM date (BS)", "agmDate", m.agmDate) + field("AGM time / समय", "agmTime", m.agmTime) + "</div>";
+    h += field("Auditor / लेखापरीक्षक", "auditorName", m.auditor);
+    h += field("Authorised OCR representative / अख्तियार प्राप्त व्यक्ति", "ocrRep", m.ocrRep);
+    $("form").innerHTML = h;
+    capCheck();
+  }
+
+  function capCheck() {
+    var m = OCRDocs.model(), auth = +m.auth || 0, face = +m.face || 0, iss = +m.issued || 0, paid = +m.paid || 0;
+    var allocated = m.people.reduce(function (a, p) { return a + (Number(p.shares) || 0); }, 0);
+    var issShares = face > 0 ? Math.floor(iss / face) : 0;
+    var e = [], w = [];
+    function n(x) { return x.toLocaleString("en-IN"); }
+    if (!auth && !iss && !paid && !allocated) { $("capCheck").innerHTML = '<div class="box">Enter the capital and the shares to check them.</div>'; return; }
+    if (!(face > 0)) e.push("Enter a face value per share.");
+    if (auth && iss > auth) e.push("Issued capital (NPR " + n(iss) + ") is more than authorised capital (NPR " + n(auth) + ").");
+    if (iss && paid > iss) e.push("Paid-up capital (NPR " + n(paid) + ") is more than issued capital (NPR " + n(iss) + ").");
+    if (face > 0 && auth && auth % face) e.push("Authorised capital is not a whole number of shares at this face value.");
+    if (face > 0 && iss && iss % face) e.push("Issued capital is not a whole number of shares at this face value.");
+    if (issShares && allocated > issShares) e.push("The people listed hold " + n(allocated) + " shares, more than the " + n(issShares) + " issued.");
+    if (m.people.length > 101) e.push("A private company can have at most 101 shareholders.");
+    if (issShares && allocated < issShares) w.push("The people listed hold " + n(allocated) + " of " + n(issShares) + " issued shares. Allocate every issued share.");
+    if (m.people.some(function (p) { return !(Number(p.shares) > 0); })) w.push("Every founder must hold at least one share.");
+    var cls = e.length ? "error" : w.length ? "warn" : "ok";
+    var msg = e.length ? e.concat(w).map(esc).join("<br>") : w.length ? w.map(esc).join("<br>") : "All checks passed. Issued shares: " + n(issShares) + ". Allocated: " + n(allocated) + ".";
+    $("capCheck").innerHTML = '<div class="box ' + cls + '">' + msg + "</div>";
+  }
+
+  function renderTabs() {
+    $("tabs").innerHTML = TABS.map(function (k) {
+      var d = OCRDocs.KINDS[k];
+      return '<button type="button" class="tab-btn ' + (k === kind ? "active" : "") + '" data-tab="' + k + '">' + esc(d.label) + "</button>";
+    }).join("");
+  }
+  function renderDoc() {
+    var d = OCRDocs.generate(kind);
+    $("docLabel").textContent = d.label + (/^(moa|aoa)$/.test(kind) ? (d.single ? " (single shareholder)" : " (more than one shareholder)") : "");
+    $("preview").innerHTML = OCRDocs.highlight(d.text);
+    $("status").innerHTML = d.missing.length
+      ? '<div class="box warn"><b>' + d.missing.length + " detail(s) still missing:</b> " + d.missing.map(esc).join(", ") + ".</div>"
+      : '<div class="box ok">No empty placeholders. Read it once more before you attach it.</div>';
+  }
+
+  /* ---- events ---- */
+  document.addEventListener("input", function (ev) {
+    var el = ev.target;
+    if (el.dataset.gen) { setGen(el.dataset.gen, el.value); capCheck(); renderDoc(); return; }
+    if (el.dataset.obj !== undefined) {
+      var m = OCRDocs.model(), list = (m.objectives.length ? m.objectives : [""]).slice();
+      list[+el.dataset.obj] = el.value; setGen("objectives", list); renderDoc(); return;
+    }
+    if (el.dataset.sh !== undefined) {
+      var ppl = people().slice(); ppl[+el.dataset.sh] = Object.assign({}, ppl[+el.dataset.sh]);
+      ppl[+el.dataset.sh][el.dataset.k] = el.dataset.k === "shares" ? (el.value === "" ? "" : Number(el.value)) : el.value;
+      setPeople(ppl); capCheck(); renderDoc();
+    }
+  });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.dataset.tab) { kind = t.dataset.tab; renderTabs(); renderDoc(); return; }
+    if (t.id === "addObj") { var m = OCRDocs.model(), l = m.objectives.slice(); l.push(""); setGen("objectives", l); renderForm(); renderDoc(); return; }
+    if (t.dataset.rmobj !== undefined) { var m2 = OCRDocs.model(), l2 = m2.objectives.slice(); l2.splice(+t.dataset.rmobj, 1); setGen("objectives", l2); renderForm(); renderDoc(); return; }
+    if (t.id === "addSh") { var p = people().slice(); p.push({ en: "", ne: "", father: "", cit: "", dist: "", ward: "", tole: "", phone: "", email: "", shares: "", role: p.length ? "Director" : "Chairperson" }); setPeople(p); renderForm(); renderDoc(); return; }
+    if (t.dataset.rmsh !== undefined) { var p2 = people().slice(); p2.splice(+t.dataset.rmsh, 1); setPeople(p2); renderForm(); renderDoc(); return; }
+  });
+  $("btnReset").addEventListener("click", function () {
+    if (confirm("Clear the edits you made in the Studio? Details from the portal phases stay.")) { OCR.set("gen", {}); renderForm(); renderDoc(); }
+  });
+  $("btnCopy").addEventListener("click", function () {
+    var txt = OCRDocs.generate(kind).text;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { flash("Copied."); }, function () { flash("Copy was blocked by the browser."); });
+  });
+  $("btnDoc").addEventListener("click", function () { OCRDocs.download(kind, "doc"); });
+  $("btnTxt").addEventListener("click", function () { OCRDocs.download(kind, "txt"); });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  $("btnFiles").addEventListener("click", function () {
+    var f = OCRDocs.addToFiles(kind);
+    flash(f.complete ? "Added to My files." : "Added to My files, but it still has empty placeholders.");
+  });
+  function flash(msg) {
+    var s = $("status"), old = s.innerHTML;
+    s.innerHTML = '<div class="box ok">' + esc(msg) + "</div>";
+    setTimeout(renderDoc, 1800);
+  }
+
+  renderForm(); renderTabs(); renderDoc();
+})();
+</script>
+</body>
+</html>
